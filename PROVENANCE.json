@@ -1,0 +1,2240 @@
+{
+  "classes": {
+    "analysis_producer": "deterministic analysis producer adapted for a release-relative repository path, with its source digest recorded",
+    "banked_input": "byte-identical copy of a banked data artifact",
+    "durable_producer": "byte-identical copy of a producer from the write-once CANON producer lane",
+    "engine_source": "byte-identical copy of a simulation engine or analysis module from the public engine repository",
+    "generated_receipt": "written by reproduce.sh at run time, not provenance bearing",
+    "generation_driver": "byte-identical copy of the campaign or Stage-0 driver that generated a shipped banked artifact",
+    "reference_receipt": "byte-identical copy of a durable producer output, used as the reproduction target",
+    "release_authored": "written for this release"
+  },
+  "counts": {
+    "analysis_producer": 1,
+    "banked_input": 143,
+    "banked_input_bytes": 5462187,
+    "durable_producer": 3,
+    "engine_source": 32,
+    "generation_driver": 8,
+    "reference_receipt": 8,
+    "release_authored": 19,
+    "self_referential_without_recorded_digest": 2,
+    "total_records": 214
+  },
+  "files": [
+    {
+      "bytes": 538,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": ".gitattributes",
+      "role": "git attributes: line-ending normalization disabled so a clone on any platform reproduces the digests in MANIFEST.sha256 and data/SHA256SUMS.txt, LF forced for the shell entry point, banked parquet tables declared binary",
+      "sha256": "009fb8e5915ed96d3eb957b5527d2877a03e288b3df6a47266124431e8051746"
+    },
+    {
+      "bytes": 1472,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": ".github/workflows/ci.yml",
+      "role": "continuous integration: builds the pinned interpreter and libraries outside the checkout, runs the release contract tests, reproduces the 173 frozen values and runs the repository self-audit",
+      "sha256": "e5e9d37fdefc8b3acd141f9615981bb916c477c229ba58cce257b089ea755d18"
+    },
+    {
+      "bytes": 616,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": ".gitignore",
+      "role": "paths git must not track: the reproduce.sh receipt directory, Python caches, local environments and editor artefacts; nothing covered by MANIFEST.sha256 is ignored",
+      "sha256": "e7fd1992bb0997a71a5805e744977fa6ef6bb3b7d1f27fbf81010554c3c8f059"
+    },
+    {
+      "bytes": 2438,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "CITATION.cff",
+      "role": "citation metadata for the software and the dataset",
+      "sha256": "88573fde37574ba5040816a61160c888f8e0430e6ad03a56c70da16fc307abd3"
+    },
+    {
+      "bytes": 1068,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "LICENSE",
+      "role": "MIT License, byte-identical to the public engine repository",
+      "sha256": "9f1abe28a25b5f6f95c58a81a647de3fa72ff6388d228c59bddd079255709989"
+    },
+    {
+      "bytes": null,
+      "class": "release_authored",
+      "note": "self-referential pair: PROVENANCE.json cannot record its own digest or the digest of the manifest that lists it; MANIFEST.sha256 covers PROVENANCE.json and verify/self_audit.py checks the manifest against the tree",
+      "origin": "authored for this release",
+      "path": "MANIFEST.sha256",
+      "role": "SHA-256 of every file in the release",
+      "sha256": null
+    },
+    {
+      "bytes": null,
+      "class": "release_authored",
+      "note": "self-referential pair: PROVENANCE.json cannot record its own digest or the digest of the manifest that lists it; MANIFEST.sha256 covers PROVENANCE.json and verify/self_audit.py checks the manifest against the tree",
+      "origin": "authored for this release",
+      "path": "PROVENANCE.json",
+      "role": "this provenance record",
+      "sha256": null
+    },
+    {
+      "bytes": 1377,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "README.md",
+      "role": "release overview: the headline results, the reproduce command, the repository map and the licence terms",
+      "sha256": "4a15e102545a62c299c361810d3c95e405cfbf48914e3272c5b7103409eba307"
+    },
+    {
+      "bytes": 19204,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "data/SHA256SUMS.txt",
+      "role": "shasum -c checklist for the banked inputs",
+      "sha256": "98de4a36da3dbdae2ffb7786f2fa1cb27b6eab21a4800c608071bad4746f0bf9"
+    },
+    {
+      "bytes": 51020,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/analyses/blind_orient/result.json",
+      "path": "data/analyses/blind_orient_result.json",
+      "role": "blind-orientation ladder receipt: reference-normal, two-family blind, 16-family blind, wrong-orientation reads",
+      "sha256": "27b994d16117a9f79d4990c84d73fd151b481695c28f59cee9ceb2204b5c6271",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 9811,
+      "class": "banked_input",
+      "note": "shipped as supporting evidence; no producer on the reproduce path reads it",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260801T0945_real-colloid-structure-validates-the-field-but-not-the-codimension-effec/artifacts/colloid_work/analysis.json",
+      "path": "data/analyses/colloid_gate_analysis.json",
+      "role": "real-colloid scope-test receipt: the structural field validates, the codimension effect does not transfer",
+      "sha256": "d9922060de287652f582a383714a43825524a3b0ff440dc7e2aca1c67ee45dfe"
+    },
+    {
+      "bytes": 135618,
+      "class": "banked_input",
+      "note": "shipped as supporting evidence; no producer on the reproduce path reads it",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260801T1957_basin-exit-is-necessary-for-resolved-control-in-tested-actuators-not-suf/artifacts/control_price/result.json",
+      "path": "data/analyses/control_price_result.json",
+      "role": "control-price receipt for the basin-exit necessity result",
+      "sha256": "d1f08c5cfce5c7317b0a8fd843019cddfc1033c7674fc469e333e910f2d2d910"
+    },
+    {
+      "bytes": 57123,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260801T1350_signed-failure-profile-is-a-screened-kink-harmonic-mode-energy-does-not/artifacts/critical_mode_gate/result.json",
+      "path": "data/analyses/critical_mode_gate_result.json",
+      "role": "signed transverse kink object receipt: held-out R2, core width, slip fraction",
+      "sha256": "9ac39baf216da9d43a29e9d5fb79062ce7df2507c3964c071153b152108b6a2b",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 183059,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/box_final/results/hitrate_tprep035/dose_rows.parquet",
+      "path": "data/analyses/dose_rows_tprep035.parquet",
+      "role": "deep-anneal dose rows, the source table of the exact-healed mechanics baseline",
+      "sha256": "455933db8b4a4b45c72f9d1c6aab46c077c8c47fd8f27ee6be5d28058a7934d2",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 9838,
+      "class": "banked_input",
+      "note": "shipped as supporting evidence; no producer on the reproduce path reads it",
+      "origin": "/Users/arnavgarg/A071_RESULTS/analyses/matched_verify/70_result.json",
+      "path": "data/analyses/matched_halfspace_result.json",
+      "role": "matched half-space control receipt, pooled and per-condition",
+      "sha256": "a7477087375ee4b8c1805c25d33f29e8faa9143f22af2bbf0613139462051b6f"
+    },
+    {
+      "bytes": 89823,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/parity_analysis/parity_result.json",
+      "path": "data/analyses/parity_result.json",
+      "role": "parity and determinism-floor receipt",
+      "sha256": "8d2c1455a6b6e7df4e1c870e788508787eb49ba5a1d00c5b3eea4b4810d147e2",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 10856,
+      "class": "banked_input",
+      "note": "shipped as supporting evidence; no producer on the reproduce path reads it",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260801T1325_real-3d-sand-has-a-strong-structural-precursor-but-it-is-blob-shaped-rat/artifacts/tomography_gate/result.json",
+      "path": "data/analyses/sand_tomography_gate_result.json",
+      "role": "real three-dimensional sand tomography gate receipt",
+      "sha256": "ab3dee802e4ee24906b0684439e74d111d9fbee2a25b77c9e81210fcb1ea746f"
+    },
+    {
+      "bytes": 188333,
+      "class": "banked_input",
+      "note": "shipped as supporting evidence; no producer on the reproduce path reads it",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0020_coherent-3d-volterra-write-fails-to-create-a-plane-wrapping-transition/artifacts/volterra_3d_gate/result.json",
+      "path": "data/analyses/volterra_3d_gate_result.json",
+      "role": "three-dimensional coherent Volterra write gate receipt",
+      "sha256": "83a5123f87c3f232b1ff3e47d2a06b592b42573e0ee91533aeeebd312a3e096d"
+    },
+    {
+      "bytes": 3406,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/base_n1024_t007_outcome_rows.parquet",
+      "path": "data/m02_bank/base_n1024_t007_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (base_n1024_t007)",
+      "sha256": "6e8ca341389d8b84ee5e5ce5f612e63c78bccbdec75e539bf9be3ccbf7206a59",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 93026,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/base_n1024_t007_plane_scores.parquet",
+      "path": "data/m02_bank/base_n1024_t007_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (base_n1024_t007)",
+      "sha256": "b80f137bf2a7fdb6d99fc4d10b4318495c7b8ff5da0cb9b3b401a5d164f0f42d",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 3406,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t0035_outcome_rows.parquet",
+      "path": "data/m02_bank/depth_t0035_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (depth_t0035)",
+      "sha256": "2e4fde8ff0f79296ae19019a8cceaa2b12f0b26dafc96e3267d5e5880bc4b316",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 86734,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t0035_plane_scores.parquet",
+      "path": "data/m02_bank/depth_t0035_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (depth_t0035)",
+      "sha256": "3253d8481ca5064df1f99bb49d71d478fab160acec7dc734b20244a3c1bb32a3",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 3406,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t005_outcome_rows.parquet",
+      "path": "data/m02_bank/depth_t005_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (depth_t005)",
+      "sha256": "c1fe245c30972803b055eb7cc289735e4840d115648b5565b9a82f4a1247349b",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 89075,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t005_plane_scores.parquet",
+      "path": "data/m02_bank/depth_t005_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (depth_t005)",
+      "sha256": "e7fdfd638bca5edacd3e3dd9378a7b66bc111e14590e188a0b133eba017605d5",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 3405,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t011_outcome_rows.parquet",
+      "path": "data/m02_bank/depth_t011_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (depth_t011)",
+      "sha256": "7d665b66ea724fb93ea891880675dbf7b811b50f9324b655ed65613f9ee208ea",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 93051,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t011_plane_scores.parquet",
+      "path": "data/m02_bank/depth_t011_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (depth_t011)",
+      "sha256": "1a4734c2a8eb34bfb39c4155627112faae17c270f995ca1ac840fad90a9c9622",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 3406,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t035_outcome_rows.parquet",
+      "path": "data/m02_bank/depth_t035_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (depth_t035)",
+      "sha256": "2c3ab3dc9c757144dce7bf0603b84ba1350d7c731a6fad15f6b6c0a4d9405005",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 98151,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/depth_t035_plane_scores.parquet",
+      "path": "data/m02_bank/depth_t035_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (depth_t035)",
+      "sha256": "7b565e9f69b94d2eb20d99f040802c25a94823f8b381352323d49491d4583418",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 3402,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/size_n256_outcome_rows.parquet",
+      "path": "data/m02_bank/size_n256_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (size_n256)",
+      "sha256": "53cea879a33b101d553b54204d2266876d53b238b4b0c627739aca9f32c3fd31",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 89090,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/size_n256_plane_scores.parquet",
+      "path": "data/m02_bank/size_n256_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (size_n256)",
+      "sha256": "9ab062bd6f8a6d979a50857ba92715e1635052accd9568c11d5c2857b808e751",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 3406,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/size_n4096_outcome_rows.parquet",
+      "path": "data/m02_bank/size_n4096_outcome_rows.parquet",
+      "role": "banked displaced-arm outcome row, one per glass (size_n4096)",
+      "sha256": "efdd0c6d904e7f965e61eb8dda8badc8182ee0a6fab3b96cb47b3a59f554bee8",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 84128,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_M02_BANK/size_n4096_plane_scores.parquet",
+      "path": "data/m02_bank/size_n4096_plane_scores.parquet",
+      "role": "banked 32-cell plane-score profile, both families, 60 glasses (size_n4096)",
+      "sha256": "a86b06083c3da4f38372b1db287543c7443923273ff0563549430fae6032f8b0",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 1573,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/determinism_receipt.json",
+      "path": "data/mechanics_price/determinism_receipt.json",
+      "role": "two determinism checks of the deposit: the artifact is byte identical across two analyse runs, and one unedited shear is bitwise reproducible in a fresh single-core process independently of the worker count",
+      "sha256": "6a15d47c66f7ed131b3c5255ba3019e3b115540b8f3163c7c33fbdb2fd9210b1",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 6997,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/run_meta.json",
+      "path": "data/mechanics_price/run_meta.json",
+      "role": "unhashed run record of the deposit: interpreter and library versions, platform, producer digest, and the prepare and shear wall clock of all 32 sheared glasses, which is why no separate per-glass timing file is deposited",
+      "sha256": "c02cd5b563a11269a08c10a98bb622f75dea02dc5d8750a9f1ce03759f9031e8",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1681,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p000_s910000.json",
+      "path": "data/mechanics_price/shears/unedited_p000_s910000.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "8e89f3d5a466c8590d3cce28027fc9dcc1d84a9196f8301024681e8cb9eae8df",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1635,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p001_s911013.json",
+      "path": "data/mechanics_price/shears/unedited_p001_s911013.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "f7b7b09dd159aaec1a78c3de0a9a7ba4e1b905fda662fb3fda276f059aedd1ce",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1655,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p002_s912026.json",
+      "path": "data/mechanics_price/shears/unedited_p002_s912026.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "40d126b4814de85a0600287f4a1397d17b312b434cfb6b84c47c9ad1475eb075",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1634,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p003_s913039.json",
+      "path": "data/mechanics_price/shears/unedited_p003_s913039.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "bd2e3394ff75c33dd6bac8e2c3654743f828b9e65b0f1e4886b287908e35b883",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1623,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p004_s914052.json",
+      "path": "data/mechanics_price/shears/unedited_p004_s914052.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "c47bdd1852e1c63efae5bcad9b4340397012d11b33c13d735e5ac1ee1248ea6b",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1629,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p005_s915065.json",
+      "path": "data/mechanics_price/shears/unedited_p005_s915065.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "40f0bb1f28080f062667d8fcc0cb66f79836759a0baaec6ea8c79d1f7b235542",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1631,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p006_s916078.json",
+      "path": "data/mechanics_price/shears/unedited_p006_s916078.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "fb73c8ecba5461648578c45e139fe61ca377970088574fdcbb4b3d062a0dfcd9",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1699,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p007_s917091.json",
+      "path": "data/mechanics_price/shears/unedited_p007_s917091.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "046d94eccb1c99f5fc6244c658ec24b5e442ab7742d6b3154d839dd43bdbb346",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1628,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p008_s918104.json",
+      "path": "data/mechanics_price/shears/unedited_p008_s918104.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "8df3ef334fca67fa5fc503daba2340ef85b967402a9e5f18249811d2880c2f69",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1626,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p009_s919117.json",
+      "path": "data/mechanics_price/shears/unedited_p009_s919117.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "547c2223bbf7bc767f7b73bf8a821b3d6fd97fa89f9c140db865b8aca074b4fc",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1655,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p010_s920130.json",
+      "path": "data/mechanics_price/shears/unedited_p010_s920130.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "8e9d3c92c54861349b2591c398cb286900e54e465a4f90a244909d963439c388",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1622,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p011_s921143.json",
+      "path": "data/mechanics_price/shears/unedited_p011_s921143.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "719f5c4b045adf6ba224541eb41b6cb5ccdfb54c08eef4c2f3ac198fac23f103",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1674,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p012_s922156.json",
+      "path": "data/mechanics_price/shears/unedited_p012_s922156.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "c9209b8b2643d36fcbf189039a250a77f69852e948c4934d7090ecf504e8a30c",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1628,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p013_s923169.json",
+      "path": "data/mechanics_price/shears/unedited_p013_s923169.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "8da6dbe557a34b838f81888aa953d873e8d014ad311c5f6db8b33f08a93a1f91",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1703,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p014_s924182.json",
+      "path": "data/mechanics_price/shears/unedited_p014_s924182.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "d3a4cab8402c888c015f49c3066d748a29f247c05fba46c8664497341fcc33d8",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1625,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p015_s925195.json",
+      "path": "data/mechanics_price/shears/unedited_p015_s925195.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "2037e91abc8bf6eff6e6e077cc17e065bd71174578cc342e48fcba86f26cb396",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1636,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p016_s926208.json",
+      "path": "data/mechanics_price/shears/unedited_p016_s926208.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "02dfa6227cf18e3f5196f0cfbe8a13e66411d3418d03e68e6188a4b29c2c4465",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1629,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p017_s927221.json",
+      "path": "data/mechanics_price/shears/unedited_p017_s927221.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "4bc7c915e4eedd3338096dbacf18fa61f9524ebac0f1a8c51305ec6d708008f3",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1659,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p018_s928234.json",
+      "path": "data/mechanics_price/shears/unedited_p018_s928234.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "1a961e0d18b7bcab32341d8f9401557a230a6aa9db7494a41166c932829df31e",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1656,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p019_s929247.json",
+      "path": "data/mechanics_price/shears/unedited_p019_s929247.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "02ba6375d110c58f4c29d9ede5c3942b9fa57adaaa9e405750f2888b0d741a1b",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1676,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p020_s930260.json",
+      "path": "data/mechanics_price/shears/unedited_p020_s930260.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "323754786bcea1a5959d623dde30fdef90013ff559d9635a674cc230c750deea",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1631,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p021_s931273.json",
+      "path": "data/mechanics_price/shears/unedited_p021_s931273.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "1c3da66e1eb6a7a3d6f0da7987f68490ba1b27f18e08986c5e5c646e49bb6eba",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1660,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p022_s932286.json",
+      "path": "data/mechanics_price/shears/unedited_p022_s932286.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "f93ab403e378af521f24a4dd61986c472d9551cae7ad867ff9abf3e99ef1f725",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1632,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p023_s933299.json",
+      "path": "data/mechanics_price/shears/unedited_p023_s933299.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "f96deded90e4cdb4282584c9656d26635ca0960717e442c76d6b6c59452b8146",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1625,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p024_s934312.json",
+      "path": "data/mechanics_price/shears/unedited_p024_s934312.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "1159e722d0d60a2589dc00ba8189bd1121e24572a1849c186c0d3821958c9bd5",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1652,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p025_s935325.json",
+      "path": "data/mechanics_price/shears/unedited_p025_s935325.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "63268cbb66f28085b36ca5a0ec4e4e2bf7e9f1129d66458ad6d62d6fcf604092",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1676,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p026_s936338.json",
+      "path": "data/mechanics_price/shears/unedited_p026_s936338.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "495e865da12c1b45df892c984d40d0360b892a72cf21d7ef882c0726456f8b70",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1654,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p027_s937351.json",
+      "path": "data/mechanics_price/shears/unedited_p027_s937351.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "209e335adb18bf33400463d507417a1442bf7459507895239c4669cfc97e2d77",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1630,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p028_s938364.json",
+      "path": "data/mechanics_price/shears/unedited_p028_s938364.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "efc7a3b2bda228e56daf75e974830ef43d7736e0374aedad9e63f6ec0b560426",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1631,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/unedited_p029_s939377.json",
+      "path": "data/mechanics_price/shears/unedited_p029_s939377.json",
+      "role": "unedited reference shear of one prospective parent glass: the denominator of every ratio in the prospective price block",
+      "sha256": "765a632e4dd580cba604a9eee2fbb26992079a6e20c395cf97f5fcd879a6d47d",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 3289,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/validation_p000_s910000.json",
+      "path": "data/mechanics_price/shears/validation_p000_s910000.json",
+      "role": "edited-arm regeneration checkpoint: the three deposited arms of one validation glass, regenerated from scratch by the generation driver",
+      "sha256": "8ffd67020d6d985e84a0c3a0a4634bc81fde5bc67d2d5fecbf1571502c7c5ea3",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 3156,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/shears/validation_p004_s914052.json",
+      "path": "data/mechanics_price/shears/validation_p004_s914052.json",
+      "role": "edited-arm regeneration checkpoint: the three deposited arms of one validation glass, regenerated from scratch by the generation driver",
+      "sha256": "070df47c36d82025fb9cf82298887203b9e1b70fa2c7857a067132fb360b793d",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 170690,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/unedited_mechanics_baseline.json",
+      "path": "data/mechanics_price/unedited_mechanics_baseline.json",
+      "role": "mechanical price of the blind structural selector: the prospective 30-glass block at T_prep 0.07 recomputed by producers/mechanics/recompute_unedited_mechanics_price.py, and the matched 60-glass block at T_prep 0.035 re-read from this payload because its unedited denominator is the oracle lane's own checkpoints, which are outside this release",
+      "sha256": "65b647067fab8e80fa395b0df55fc98e5a9d9f8810b5430a4b4f8c64f799c9cf",
+      "used_by": [
+        "producers/mechanics/recompute_unedited_mechanics_price.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 355402,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/controllability_incumbent_scores.parquet",
+      "path": "data/results/controllability/controllability_incumbent_scores.parquet",
+      "role": "8760 rows: the 256-site undeformed score grid plus tile centres for the same 30 parent glasses",
+      "sha256": "751d0b5aac9177a15e3c036f7c117d367b469b7128871774bdc48020e0795f77",
+      "used_by": [
+        "producers/panels/recompute_matched_volume_blob.py"
+      ]
+    },
+    {
+      "bytes": 302414,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/controllability_map.parquet",
+      "path": "data/results/controllability/controllability_map.parquet",
+      "role": "1080 nested intervention rows over 30 parent glasses: outcome chi, tile centres, reference band geometry",
+      "sha256": "4544b9a42e0be24394abd864a89b15bd41f88012a45e232ed76f9a05ebb22608",
+      "used_by": [
+        "producers/panels/recompute_matched_volume_blob.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 171988,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/base_n1024_t007.parquet",
+      "path": "data/results/plane_selection_scaleup/base_n1024_t007.parquet",
+      "role": "prospective scale-up outcome rows, 180 rows / 60 glasses (base_n1024_t007)",
+      "sha256": "59503677320432a4fcd8d909f9571a2d0e84b1a83742d56e82c7d8bf28b31eaa",
+      "used_by": [
+        "producers/panels/recompute_annealing_capture_ladder.py"
+      ]
+    },
+    {
+      "bytes": 83760,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/base_n1024_t007_plane_scores.parquet",
+      "path": "data/results/plane_selection_scaleup/base_n1024_t007_plane_scores.parquet",
+      "role": "release-tree plane-score copy, cross-checked value-identical to the bank (base_n1024_t007)",
+      "sha256": "8733cb6c73081c41e170371315b4f51bbb623e8812251254611af2b0bc159dae",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 166033,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/repo_results/plane_selection_scaleup/depth_t0035.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t0035.parquet",
+      "role": "prospective scale-up outcome rows for the deepest anneal rung, absent from the public release tree and read from the consolidated archive",
+      "sha256": "42a414204b7433d7d2b6e4a0725cde36e8345b069ad4ab564bb808641b600219",
+      "used_by": [
+        "producers/panels/recompute_annealing_capture_ladder.py"
+      ]
+    },
+    {
+      "bytes": 171697,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/depth_t005.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t005.parquet",
+      "role": "prospective scale-up outcome rows, 180 rows / 60 glasses (depth_t005)",
+      "sha256": "7ed3093a12e78c2c24eac9ca51f492915aa12b942217832a23b03de34e8ac413",
+      "used_by": [
+        "producers/panels/recompute_annealing_capture_ladder.py"
+      ]
+    },
+    {
+      "bytes": 82276,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/depth_t005_plane_scores.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t005_plane_scores.parquet",
+      "role": "release-tree plane-score copy, cross-checked value-identical to the bank (depth_t005)",
+      "sha256": "5bf023c4a79eb221699b16149b1c4a7236e722c63ec48467f6b7d35ac4201467",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 171790,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/depth_t011.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t011.parquet",
+      "role": "prospective scale-up outcome rows, 180 rows / 60 glasses (depth_t011)",
+      "sha256": "c3b1de300030c6286b4cd7bf99c7e6dd63300d34f63f2455c52326dec2a299ed",
+      "used_by": [
+        "producers/panels/recompute_annealing_capture_ladder.py"
+      ]
+    },
+    {
+      "bytes": 83922,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/depth_t011_plane_scores.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t011_plane_scores.parquet",
+      "role": "release-tree plane-score copy, cross-checked value-identical to the bank (depth_t011)",
+      "sha256": "d2cb3967af1caa3e907c548a08d0d02fcd7ae7995ebe4b608cf2ad49d6c0728f",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 174012,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/depth_t035.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t035.parquet",
+      "role": "prospective scale-up outcome rows, 180 rows / 60 glasses (depth_t035)",
+      "sha256": "017a6c45164be5c610b971578be4328c92887c99b5f9076a76db623030928c26",
+      "used_by": [
+        "producers/panels/recompute_annealing_capture_ladder.py"
+      ]
+    },
+    {
+      "bytes": 87537,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/depth_t035_plane_scores.parquet",
+      "path": "data/results/plane_selection_scaleup/depth_t035_plane_scores.parquet",
+      "role": "release-tree plane-score copy, cross-checked value-identical to the bank (depth_t035)",
+      "sha256": "ec8a84a44afe4549b4556b90a74643ff80c1bb5c8738d536f9b5c857672c29c9",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 81985,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selection_scaleup/size_n256_plane_scores.parquet",
+      "path": "data/results/plane_selection_scaleup/size_n256_plane_scores.parquet",
+      "role": "release-tree plane-score copy, cross-checked value-identical to the bank (size_n256)",
+      "sha256": "5ce78a9eef12a2ace297eadc9a565f24b41996b692b4edff8e643a706c53a663",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 126248,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/BrittleDuct/results/plane_selector.parquet",
+      "path": "data/results/plane_selector.parquet",
+      "role": "prospective 30-glass plane-selection intervention, 3 arms per glass",
+      "sha256": "15beb244c75b3063e7fae559679780e0bfa4dcbfdb4c5d6c1d9a3af421217175",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 7011,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/consolidation/ceiling/glass_comparison.parquet",
+      "path": "data/stage0/consolidation_ceiling/glass_comparison.parquet",
+      "role": "per-glass oracle, blind and low-softness absolute placement error for the 60-glass deep cohort; the paired oracle minus blind gap and its bootstrap interval are recomputed from it",
+      "sha256": "b7c8d9f66c89fe996e7164a65efd9a432e53f0ce5c87a58d9ea6fb63fc8821bf",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 7129,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/consolidation/ceiling/result.json",
+      "path": "data/stage0/consolidation_ceiling/result.json",
+      "role": "oracle / blind / low deep-anneal control-limit receipt",
+      "sha256": "5742ff4123650763e821e4e0c0d7748299805e390af4c154a7cda421ea5b6a62",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 8583,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/m02_evt/evt_freeze.json",
+      "path": "data/stage0/m02_evt/evt_freeze.json",
+      "role": "receipted EVT freeze: the SHA-256 pin authority for the 14 bank inputs and the seven per-condition betas",
+      "sha256": "5cf3672cea84f0d8b4df0af578075ad115c8e2bd26326a2f22593e00b80c6350",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py",
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 5965,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/mechanics_baseline/mechanics_baseline.parquet",
+      "path": "data/stage0/mechanics_baseline/mechanics_baseline.parquet",
+      "role": "exact-healed dose mechanics table (peak-stress loss per dose)",
+      "sha256": "787bb54663b49daf1f92f3099b2d2c4bd431bf7d625cd60b85a4b44b85393db2",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 84779,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/parity_joint/parity_scaleup_joint.parquet",
+      "path": "data/stage0/parity_joint/parity_scaleup_joint.parquet",
+      "role": "parity / determinism joint table",
+      "sha256": "0601e381a3b8e8ed805daac9dc2db044e57c6ed3a1041d1128f6e889e6e54568",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 18451,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/005_c7aa1dcbcfd0_size_n4096__glass_000_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/005_c7aa1dcbcfd0_size_n4096__glass_000_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b148d59ea523d5651c087b2669c3b545d289ecbdead74ae2769450b9bcd92e92",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18458,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/007_78495a9c0a22_size_n4096__glass_001_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/007_78495a9c0a22_size_n4096__glass_001_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b31270be847e70178a81289b7a4384fc9856bfd1c2ea25f6349d67b70d85e44a",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18462,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/009_8ff31a01d4c1_size_n4096__glass_010_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/009_8ff31a01d4c1_size_n4096__glass_010_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "590b0ccc66f9433764d75e47c78a363305424c37d14e6616da49e680c3406f7a",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18441,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/011_d21659022462_size_n4096__glass_011_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/011_d21659022462_size_n4096__glass_011_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "2a53c6d71638c026ebde5869a3cd9d3d2a583592bdb8aa13c6495786d1c6494d",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18448,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/013_e70881f51509_size_n4096__glass_012_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/013_e70881f51509_size_n4096__glass_012_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "51a954737d4a1f0d166eb0ea2bc71622f5db06095ca68cec82adaa0f870f8385",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18445,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/015_f7052e68d9fd_size_n4096__glass_013_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/015_f7052e68d9fd_size_n4096__glass_013_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "218c57c1061967d890fde4987986c917c5ae5ba5436c6cff6f2e1c36269403e5",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18451,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/017_eb5d23006529_size_n4096__glass_014_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/017_eb5d23006529_size_n4096__glass_014_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "74ef0ce6cda6ee9a246a0eca486f186334f35752232ccc582c34421f831b1692",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18450,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/019_7a5d909d5f7c_size_n4096__glass_015_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/019_7a5d909d5f7c_size_n4096__glass_015_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "55712d2c78dbe17ed51f5f50b803996e4f8ad943fcedb0fa17d91562c9c9cfc1",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18454,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/021_552abea9551e_size_n4096__glass_016_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/021_552abea9551e_size_n4096__glass_016_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "052456366f2bf6e279a38775cb431dba10ffb2e32e55a5ab035cd949dcb7b34d",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18455,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/023_04906fdae545_size_n4096__glass_017_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/023_04906fdae545_size_n4096__glass_017_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b41cfcc6701ed30007af0b3b9e017dea50368f1c555b5a92b43a2721c31809e6",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18426,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/025_073500c1bd5f_size_n4096__glass_018_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/025_073500c1bd5f_size_n4096__glass_018_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "318e10d43060e56dbabea9e3141847d35ed349beddb47865c18579a9c032c862",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18450,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/027_5abb7672b7c9_size_n4096__glass_019_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/027_5abb7672b7c9_size_n4096__glass_019_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "36ec211dbe4e0f0be8f139d30b15fc6e3f802bcedfa6594efec139c022acb201",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18452,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/029_321cfca1746e_size_n4096__glass_002_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/029_321cfca1746e_size_n4096__glass_002_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "bf97f53dcf84e94a321d92c270209c0aaa9a00a25d0316e185ac7caf6d2a618b",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18449,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/031_1beb60f70f1a_size_n4096__glass_020_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/031_1beb60f70f1a_size_n4096__glass_020_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "0fc0f6d04269873bed016e9683a9b3762c3d8787f11a96e052d44658aaa1f274",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18456,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/033_a5391d4a546e_size_n4096__glass_021_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/033_a5391d4a546e_size_n4096__glass_021_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "4e3e956a4b4f244c736ead492f77096623612eccbade2951fe376779115c7a44",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18451,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/035_23c511f5d76d_size_n4096__glass_022_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/035_23c511f5d76d_size_n4096__glass_022_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "2c5d6b60f9baeba265b816583574808c2644c49632d1e42cedda924870fe8c6e",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18446,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/037_be63d9452604_size_n4096__glass_023_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/037_be63d9452604_size_n4096__glass_023_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "7d76e2b32877aa28983e59032d5086d5a758777a5065dfc107ba76fbaa0c2d1c",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18453,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/039_dc2e3a027c7b_size_n4096__glass_024_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/039_dc2e3a027c7b_size_n4096__glass_024_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "ba4b8084dba484e2ef75ef6a9deee2f94b1bd88439d9a691554f66547e56c63a",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18441,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/041_1f00e9108634_size_n4096__glass_025_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/041_1f00e9108634_size_n4096__glass_025_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b448e9ed324973f555093f3cd31d9ed679cc395bc905aaf47af23363b0099898",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18460,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/043_926cf110d56d_size_n4096__glass_026_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/043_926cf110d56d_size_n4096__glass_026_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "9ea0531fda2408ef7b8685e8eed09d357fde90189a45c10daad7ce73d8ba58a6",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18433,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/045_92a9215b0bf5_size_n4096__glass_027_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/045_92a9215b0bf5_size_n4096__glass_027_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "108e9d56cee62e850784fb5d47157644525914c9fa35382d75a9b04e9310eda3",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18454,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/047_5d7877ce42ce_size_n4096__glass_028_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/047_5d7877ce42ce_size_n4096__glass_028_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "c0bab92753c30fbfba07aa1d4777e18c91701e88a65df3e3927bad4a463ddfbc",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18438,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/049_152e4d035500_size_n4096__glass_029_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/049_152e4d035500_size_n4096__glass_029_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "a267c91ee434a787f1ce3a94ce057e42fd3975b63a9d94b2f83c844f501ab6b1",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18431,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/051_c96b8fdb4670_size_n4096__glass_003_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/051_c96b8fdb4670_size_n4096__glass_003_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b18a11e3c110c9578611203767a78b1b19ed2c328e98837f28ede4a83b9f1e1f",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18441,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/053_e8a5d9c27fde_size_n4096__glass_030_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/053_e8a5d9c27fde_size_n4096__glass_030_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "8001475a7d3dfd310d8d25766d449b018b5cd35fd6c714bb8d4ddeb70346e0e6",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18449,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/055_a8124feb3417_size_n4096__glass_031_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/055_a8124feb3417_size_n4096__glass_031_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "55d6af32949422eb6b0df87d73f30525593edce6eb37c15b39e557d2049d0355",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18440,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/057_8289a877ae1f_size_n4096__glass_032_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/057_8289a877ae1f_size_n4096__glass_032_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "a79ac0e0f74fda92a560e38486bfbd9030150d20ab44b17fb75ac5c1b1260c96",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18423,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/059_0570a9783302_size_n4096__glass_033_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/059_0570a9783302_size_n4096__glass_033_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "6c6e9d6b474961c724239373f0d11cfae8ae1022365a01113de88cfe260099f1",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18435,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/061_4e377b053f9a_size_n4096__glass_034_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/061_4e377b053f9a_size_n4096__glass_034_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "40ffe023b71a15c6aad09a700252d9730d63be33b257e81fcfd088b20981c4e6",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18457,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/063_7db63cdff9a4_size_n4096__glass_035_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/063_7db63cdff9a4_size_n4096__glass_035_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "77c8edce2837533318b3a5e7609bab73f2d75c99a76d5051854348623a7ba5c6",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18450,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/065_dbd022207913_size_n4096__glass_036_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/065_dbd022207913_size_n4096__glass_036_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "406759ec10a11fd9572e8fe8b6a43ab7b57d20be67037babb1b4288c5e121df1",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18467,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/067_aeee601b464d_size_n4096__glass_037_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/067_aeee601b464d_size_n4096__glass_037_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "e8ab6ffa44558a3eecc8982b63205070f7bbc928c12897f0d43fcc6e0dfca4de",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18444,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/069_0bfa00a81b0c_size_n4096__glass_038_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/069_0bfa00a81b0c_size_n4096__glass_038_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "826d069ee4be1bcefcc60a33820b7a673b4e3f7bf0737ac75fa3d55ea108161c",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18419,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/071_f05d7a0ea792_size_n4096__glass_039_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/071_f05d7a0ea792_size_n4096__glass_039_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "3988d3726df0c3db2f7e039367ab8d56122be56d861dc4abe11dabaf18df0ae0",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18460,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/073_f47be0f4cf71_size_n4096__glass_004_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/073_f47be0f4cf71_size_n4096__glass_004_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b216c8bb6427f2ffe99c567d7c64842a138b0692ffe91fed3b4b1437496e83a5",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18447,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/075_561fa9c02680_size_n4096__glass_040_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/075_561fa9c02680_size_n4096__glass_040_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "b4f389cba0e3a67119a290f14fba57c7e43e348c273ca845ae6e316811cd3b55",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18448,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/077_7a87041030fe_size_n4096__glass_041_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/077_7a87041030fe_size_n4096__glass_041_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "f7131b860a39d88c323ef2503d7ae9fce8d302f53af5df34250598f6834fdf10",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18437,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/079_2d519de0f73d_size_n4096__glass_042_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/079_2d519de0f73d_size_n4096__glass_042_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "f3f6aff30b0d5a68f5d09832991eeb913a9fcdac9653a5046732d2a6fa1da94f",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18448,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/081_f3dc61bd6bf4_size_n4096__glass_043_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/081_f3dc61bd6bf4_size_n4096__glass_043_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "f22e0d4a5616402b1da87ea02423250361b2ffabac0bc60f6f68cb42135801d2",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18452,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/083_89671bb5b1c4_size_n4096__glass_044_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/083_89671bb5b1c4_size_n4096__glass_044_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "de15216e0058786251ba9e308fbaf0674248e2ebf6cf899bce90a0ab91e97339",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18445,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/085_1f95932b5bb8_size_n4096__glass_045_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/085_1f95932b5bb8_size_n4096__glass_045_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "83826d7eb693cad66313fb1303f62b4d1413fc38cfac7e4de36e827027b31c19",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18435,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/087_00158c84a4e6_size_n4096__glass_046_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/087_00158c84a4e6_size_n4096__glass_046_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "6376767fc0b9250c798ce1618821e05aa075b8e5213c32d2daca4e759a0527b1",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18455,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/089_a9166930237e_size_n4096__glass_047_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/089_a9166930237e_size_n4096__glass_047_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "c3b112d852a46fa4cc24f085fcab2b1cab71d3c9e618ac56a93b8b6168cb1a26",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18449,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/091_9b68b2a08304_size_n4096__glass_048_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/091_9b68b2a08304_size_n4096__glass_048_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "1ca0bb61f56cd0694d0c180bd42977b8edc50005533a2b9430a184739c4bdc14",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18441,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/093_280e66ff6fa4_size_n4096__glass_049_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/093_280e66ff6fa4_size_n4096__glass_049_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "6e86bd59be172d3a0671da37500947b4921f733d3be6a7b54b78adf937e14d1c",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18447,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/095_5ce92d27eb01_size_n4096__glass_005_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/095_5ce92d27eb01_size_n4096__glass_005_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "1f508ab57ffedf0bc6d07d1d63c132a2a9f067ff77e6015c75124bbec05fd4e3",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18444,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/097_0d20c86f044e_size_n4096__glass_050_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/097_0d20c86f044e_size_n4096__glass_050_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "0a3382f68df27ff0bfcb1e5d88ca98d837dbdd1afd7ad49ca44860c1cbe55b54",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18457,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/099_567bfc20d9ca_size_n4096__glass_051_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/099_567bfc20d9ca_size_n4096__glass_051_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "46a66fd23a44ab84609292c844ad92921718ff79e25184c6a9f9f2e09e2a4f8a",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18458,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/101_acc89de4788a_size_n4096__glass_052_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/101_acc89de4788a_size_n4096__glass_052_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "d9eef15a27414c49325b573de6934c7fa1f74eec34a036ad33dbe290fb5922dd",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18452,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/103_e7fa4563752d_size_n4096__glass_053_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/103_e7fa4563752d_size_n4096__glass_053_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "d9124196b24447e79457ec446418e6d4014102ed4f6af91ded31175a4f28353a",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18452,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/105_0e1081ba741e_size_n4096__glass_054_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/105_0e1081ba741e_size_n4096__glass_054_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "7832e23471551c3700323908c3b07db2113f029a04b523d3d901dde41b9e8d49",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18437,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/107_fa6b843b955c_size_n4096__glass_055_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/107_fa6b843b955c_size_n4096__glass_055_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "5b94b9cccc8ea633b6d7e0c57729804f632786eaf23856a8bb02c4c3e78e2461",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18433,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/109_3571e7ba2203_size_n4096__glass_056_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/109_3571e7ba2203_size_n4096__glass_056_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "e69da28f649b6c38659ee531693aeb1c37aebe9efa1779b5624f2703956ca814",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18437,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/111_1fe412ee0a03_size_n4096__glass_057_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/111_1fe412ee0a03_size_n4096__glass_057_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "82d9eaf290b033476e661c35002561c696e9df9d0fb52b72813dfb0a261ff2ad",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18430,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/113_d65e2a71fdf9_size_n4096__glass_058_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/113_d65e2a71fdf9_size_n4096__glass_058_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "230171bbedfebc0fa2757d4bb2d9d1f3bcf4f0c04987ce2eaf00d4152bb4ecfb",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18440,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/115_ea85c8dc87d7_size_n4096__glass_059_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/115_ea85c8dc87d7_size_n4096__glass_059_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "7e1abbe287b5998ba117a56d1a4395138e78553422cd85bec515ac10f5046119",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18435,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/117_174152e322b7_size_n4096__glass_006_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/117_174152e322b7_size_n4096__glass_006_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "ae9b9e4b68bc1e9741bb8e39e23d8e971b1fec1f83b0bf69911e0452672a0607",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18449,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/119_b85c160b9672_size_n4096__glass_007_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/119_b85c160b9672_size_n4096__glass_007_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "3366c7879804491857d87602f03782323a0775d3611e687b2971313334cabc97",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18427,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/121_023eae7a9079_size_n4096__glass_008_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/121_023eae7a9079_size_n4096__glass_008_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "c48c3d3f28531d7edbd656ce0cd4df44d73f73166ec831f2ee12eb24a98e2707",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 18431,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/123_33cdc8af339f_size_n4096__glass_009_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/123_33cdc8af339f_size_n4096__glass_009_plane_scores.parquet",
+      "role": "Stage-0 repaired size_n4096 per-glass plane-score shard (60-shard reconstruction)",
+      "sha256": "fcfb84f0bd791c63b14ad103370374ea210e11f1d0fe4b617f1760e7898569f0",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 86734,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/128_76bea7ea3adc_depth_t0035_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/128_76bea7ea3adc_depth_t0035_plane_scores.parquet",
+      "role": "Stage-0 repaired plane-score source proving the bank copy is value-identical",
+      "sha256": "3253d8481ca5064df1f99bb49d71d478fab160acec7dc734b20244a3c1bb32a3",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 93026,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/140_8733cb6c7308_base_n1024_t007_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/140_8733cb6c7308_base_n1024_t007_plane_scores.parquet",
+      "role": "Stage-0 repaired plane-score source proving the bank copy is value-identical",
+      "sha256": "b80f137bf2a7fdb6d99fc4d10b4318495c7b8ff5da0cb9b3b401a5d164f0f42d",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 89075,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/142_5bf023c4a79e_depth_t005_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/142_5bf023c4a79e_depth_t005_plane_scores.parquet",
+      "role": "Stage-0 repaired plane-score source proving the bank copy is value-identical",
+      "sha256": "e7fdfd638bca5edacd3e3dd9378a7b66bc111e14590e188a0b133eba017605d5",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 93051,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/144_d2cb3967af1c_depth_t011_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/144_d2cb3967af1c_depth_t011_plane_scores.parquet",
+      "role": "Stage-0 repaired plane-score source proving the bank copy is value-identical",
+      "sha256": "1a4734c2a8eb34bfb39c4155627112faae17c270f995ca1ac840fad90a9c9622",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 98151,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/146_ec8a84a44afe_depth_t035_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/146_ec8a84a44afe_depth_t035_plane_scores.parquet",
+      "role": "Stage-0 repaired plane-score source proving the bank copy is value-identical",
+      "sha256": "7b565e9f69b94d2eb20d99f040802c25a94823f8b381352323d49491d4583418",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 89090,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/repaired_inputs/148_5ce78a9eef12_size_n256_plane_scores.parquet",
+      "path": "data/stage0/repaired_inputs/148_5ce78a9eef12_size_n256_plane_scores.parquet",
+      "role": "Stage-0 repaired plane-score source proving the bank copy is value-identical",
+      "sha256": "9ab062bd6f8a6d979a50857ba92715e1635052accd9568c11d5c2857b808e751",
+      "used_by": [
+        "producers/pooled_softmax/pooled_softmax_producer.py"
+      ]
+    },
+    {
+      "bytes": 6130,
+      "class": "banked_input",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/u1_closure_v2/u1_closure.json",
+      "path": "data/stage0/u1_closure_v2/u1_closure.json",
+      "role": "U1 balanced 300-pair ANCOVA closure receipt",
+      "sha256": "c997ba295bffb0238dc0d0513df0feb256dfcaed64313edef42f4bd2a7abf994",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 15960,
+      "class": "release_authored",
+      "note": "standalone public producer declared as a reproduction entry point by the self-audit",
+      "origin": "authored for this release",
+      "path": "producers/closure/recompute_release_closure.py",
+      "role": "standalone deterministic producer for release-closure quantities",
+      "sha256": "65d4670e88b3a873183ad1322ebe06a41b07f6ca64e1c0c7839507ddc372af3c"
+    },
+    {
+      "bytes": 46975,
+      "class": "analysis_producer",
+      "note": "adapted from the byte-identical source by replacing only the machine-specific repository constant with a path derived from this file; source SHA-256 41a0cf0a2b3bec9a1ba9689ad8242ced44c5fbc49838bfd4e18d619fb45bc022",
+      "origin": "/Users/arnavgarg/A071_PRL/codim_test/codim_conditioning_test.py",
+      "path": "producers/conditioning/codim_conditioning_test.py",
+      "role": "recomputes the incumbent-proximity-conditioned plane, blob and point reads, paired contrasts and exact rank decomposition from the shipped inputs",
+      "sha256": "a9cda03e327d791e531a2c971ebfb0d15c2697b3e816267292c838bb40fcf093"
+    },
+    {
+      "bytes": 22631,
+      "class": "release_authored",
+      "note": "standalone public producer declared as a reproduction entry point by the self-audit",
+      "origin": "authored for this release",
+      "path": "producers/mechanics/recompute_unedited_mechanics_price.py",
+      "role": "recomputes the prospective 30-glass mechanical price of the blind structural selector from the banked unedited shears and the deposited edited arms, and requires it to equal the banked artifact exactly",
+      "sha256": "4d3cf2b1f649ebb30f3c1dbe97db6dd2b303dd0f5656a020d6abf346f4916e51"
+    },
+    {
+      "bytes": 12297,
+      "class": "durable_producer",
+      "note": "byte-identical to the sealed write-once CANON lane copy; input locations are rebound by verify/run_pooled_softmax.py for the pooled producer and by command line arguments for the two panel producers",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/recompute_annealing_capture_ladder.py",
+      "path": "producers/panels/recompute_annealing_capture_ladder.py",
+      "role": "recomputes the five-rung annealing capture ladder from the scale-up outcome tables",
+      "sha256": "42de01bbe79f1416aeefc0af0af5ea646815d65e1568a5c79ff75a82979345a8"
+    },
+    {
+      "bytes": 18762,
+      "class": "durable_producer",
+      "note": "byte-identical to the sealed write-once CANON lane copy; input locations are rebound by verify/run_pooled_softmax.py for the pooled producer and by command line arguments for the two panel producers",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/recompute_matched_volume_blob.py",
+      "path": "producers/panels/recompute_matched_volume_blob.py",
+      "role": "recomputes the point, plane and matched-count blob reads and their paired contrasts",
+      "sha256": "d052ce42242951a1f9c4b1b1a05f1bb791924d37b810c1b7e3394f3ffbb98e01"
+    },
+    {
+      "bytes": 41685,
+      "class": "durable_producer",
+      "note": "byte-identical to the sealed write-once CANON lane copy; input locations are rebound by verify/run_pooled_softmax.py for the pooled producer and by command line arguments for the two panel producers",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/pooled_softmax/pooled_softmax_producer.py",
+      "path": "producers/pooled_softmax/pooled_softmax_producer.py",
+      "role": "fits one softmax slope over all 420 banked glasses through the frozen Stage-0 statistics path",
+      "sha256": "455827290c687aef1a6ff05d5ca01f681b827a6f2c997ef2d8937616e55115df"
+    },
+    {
+      "bytes": 984,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "pyproject.toml",
+      "role": "package metadata, the pinned reproduction dependencies and the pytest configuration",
+      "sha256": "0f02702425b6c73f9065600439fbd9b230855cd1ccb207d082c2ab372597642e"
+    },
+    {
+      "bytes": 2335,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "reproduce.sh",
+      "role": "single entry point for reproduction and self-audit",
+      "sha256": "91d1efd05b7f29c77fc4adb17af2cc37a6dff09381fb4b11b3582effd58b16b9"
+    },
+    {
+      "bytes": 11484,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/annealing_capture_ladder_run1.json",
+      "path": "results/reference/panels/annealing_capture_ladder_run1.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "1d1629fbeb9cac32220dd23a4b2cd6cc2518a362ebf66585a89c4e01210fcf7a",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 11484,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/annealing_capture_ladder_run2.json",
+      "path": "results/reference/panels/annealing_capture_ladder_run2.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "1d1629fbeb9cac32220dd23a4b2cd6cc2518a362ebf66585a89c4e01210fcf7a",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 17558,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/matched_volume_blob_comparison_run1.json",
+      "path": "results/reference/panels/matched_volume_blob_comparison_run1.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "10df39b4c5b0ab32dabc58f2cc85d89e4eecb30bd790d6b6c0ca9d9352f232ad",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 17558,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/matched_volume_blob_comparison_run2.json",
+      "path": "results/reference/panels/matched_volume_blob_comparison_run2.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "10df39b4c5b0ab32dabc58f2cc85d89e4eecb30bd790d6b6c0ca9d9352f232ad",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 38414,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/recompute_panels/result.json",
+      "path": "results/reference/panels/result.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "3ffedbc0be040da3584c7599c4937f0e97ba07ce1d6dd242ba31d496b4c674aa",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 1147,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/pooled_softmax/determinism_receipt.json",
+      "path": "results/reference/pooled_softmax/determinism_receipt.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "5d474577c78d0af722b6fea9ab05c2b5b9ab8816c7dd07637ca85594ea1c7fd4",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 28054,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/pooled_softmax/run1_pooled_softmax_result.json",
+      "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "4fb926cc0caa4b26b27d8af7ff86d5420446dd92965b15ea48b9ccf82abb77b8",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 28054,
+      "class": "reference_receipt",
+      "origin": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers/pooled_softmax/run2_pooled_softmax_result.json",
+      "path": "results/reference/pooled_softmax/run2_pooled_softmax_result.json",
+      "role": "durable producer output that a fresh run of this release must match leaf by leaf",
+      "sha256": "351dbb2a4890d67b97f1529d4493f70784382ba5be45bead4ea9de454c2bc954",
+      "used_by": [
+        "verify/reproduce_letter_values.py"
+      ]
+    },
+    {
+      "bytes": 9132,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/_shard.py",
+      "path": "scripts/_shard.py",
+      "role": "shared shard helper",
+      "sha256": "cf1981c8c5abaf6ec834ce83a7e3a007d2594432bff0f39f56edb33205774cad"
+    },
+    {
+      "bytes": 36887,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/a071_m02_evt_stage0.py",
+      "path": "scripts/a071_m02_evt_stage0.py",
+      "role": "driver that produced the receipted extreme-value freeze",
+      "sha256": "02a5e66354bfd779c6e323caf74c9111be68f0e4c6c784c11d05d1486d64e652"
+    },
+    {
+      "bytes": 9915,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/a071_mechanics_stage0.py",
+      "path": "scripts/a071_mechanics_stage0.py",
+      "role": "driver that produced the exact-healed mechanics baseline",
+      "sha256": "488e815e86d8b339e56804dd4430ba64ed49a3265a28bf4a81149e2c3ac95bc4"
+    },
+    {
+      "bytes": 28493,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/a071_parity_stage0.py",
+      "path": "scripts/a071_parity_stage0.py",
+      "role": "driver that produced the parity joint table",
+      "sha256": "ce304819c1131150a2b318f79ccbdfaed68e2e6e5a57e540bf323951aee22bd7"
+    },
+    {
+      "bytes": 20680,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/a071_u1_stage0.py",
+      "path": "scripts/a071_u1_stage0.py",
+      "role": "driver that produced the balanced ANCOVA closure",
+      "sha256": "7850299c6c90f2582a199e657c59d3bf9e09f3d8f81a9cff9302460bfa78565c"
+    },
+    {
+      "bytes": 35235,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/hitrate_campaign.py",
+      "path": "scripts/hitrate_campaign.py",
+      "role": "driver of the hit-rate and dose campaign behind the dose rows",
+      "sha256": "77421428de10e6698bb0bf779392f95e45bfaaa7f583e09848723001a6b52004"
+    },
+    {
+      "bytes": 18975,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/BrittleDuct/scripts/scaleup_campaign.py",
+      "path": "scripts/scaleup_campaign.py",
+      "role": "driver that generated the five scale-up outcome tables and their plane scores",
+      "sha256": "39a36d43efece7fb06fdd2994b8a4b92a67821a807c7151ecde8aa2fc670f94b"
+    },
+    {
+      "bytes": 75171,
+      "class": "generation_driver",
+      "origin": "/Users/arnavgarg/A071_PRL/mechanics_baseline_run/unedited_mechanics_producer.py",
+      "path": "scripts/unedited_mechanics_producer.py",
+      "role": "driver that ran the 32 unedited and validation shears of data/mechanics_price/shears/ and wrote data/mechanics_price/unedited_mechanics_baseline.json; its analyse step also reads the oracle lane, which is outside this release, so the release recomputes the prospective block instead",
+      "sha256": "23810aecbb8f6576d332b41a45ba1cb9df71f98bdcbf8dd4d628745878851f4a"
+    },
+    {
+      "bytes": 456,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/__init__.py",
+      "path": "src/codimension/__init__.py",
+      "role": "package guard, requires Python 3.11 or newer",
+      "sha256": "c41cf470970bc14e51870a9e21604009b0f18d57da674f91dfedc65e9c15fcfa"
+    },
+    {
+      "bytes": 85,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/audit/__init__.py",
+      "path": "src/codimension/audit/__init__.py",
+      "role": "package initialiser",
+      "sha256": "575912c5970af6fc6f30947f092039484d02195c68ed01f62c124106cff3eed8"
+    },
+    {
+      "bytes": 14076,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/audit/geomplane.py",
+      "path": "src/codimension/audit/geomplane.py",
+      "role": "candidate plane geometry helpers",
+      "sha256": "9721b8452ef03474fec4928e2fa73de4c017f8a012f8cf6c7a2af961be7d6d0d"
+    },
+    {
+      "bytes": 85,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/__init__.py",
+      "path": "src/codimension/engine/__init__.py",
+      "role": "package initialiser",
+      "sha256": "bcd3bd832704d03ab47e0dc51fceff73d705dd409714f0f56ae9f6d07ceb7378"
+    },
+    {
+      "bytes": 14965,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/hessian.py",
+      "path": "src/codimension/engine/hessian.py",
+      "role": "Hessian assembly and harmonic modes",
+      "sha256": "a11851f9d25e52c25583e1ec0021a592c769cad9b71d70be9e1381dfef94ddd4"
+    },
+    {
+      "bytes": 17510,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/kernels.py",
+      "path": "src/codimension/engine/kernels.py",
+      "role": "compiled minimum image, cell list, energy, force, stress and FIRE kernels",
+      "sha256": "bd476494f04949796b0e423f6a2f9e5991414d5ea5469e2158b6c33ca5a36cab"
+    },
+    {
+      "bytes": 5815,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/minimize.py",
+      "path": "src/codimension/engine/minimize.py",
+      "role": "FIRE energy minimization",
+      "sha256": "1351e057f68364a7a3ee5a78cd560c276e850b0a34aafc0994bbef0f040b087a"
+    },
+    {
+      "bytes": 1599,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/model.py",
+      "path": "src/codimension/engine/model.py",
+      "role": "continuously polydisperse soft sphere model and box conventions",
+      "sha256": "7f57da32eb44d5a80fd8f48c5d648005ac6d384ea914e50ca746076fc27f82c6"
+    },
+    {
+      "bytes": 20998,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/newton.py",
+      "path": "src/codimension/engine/newton.py",
+      "role": "Newton branch follower, opt in",
+      "sha256": "7832de65619f722cb42a7ac08bf052b8de87945ed968e0ff5b7f189780439db4"
+    },
+    {
+      "bytes": 6829,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/prepare.py",
+      "path": "src/codimension/engine/prepare.py",
+      "role": "glass preparation at a target preparation temperature",
+      "sha256": "1807a191b8abaf34effc811fb26837df8b43a23ebb6bb64ab1e0fe65a3e2f02a"
+    },
+    {
+      "bytes": 25936,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/shear.py",
+      "path": "src/codimension/engine/shear.py",
+      "role": "Lees-Edwards athermal quasistatic shear",
+      "sha256": "cd38c90ae70f46094fa67a1f990324a3db011f34ad922072a2b90006bb7f54db"
+    },
+    {
+      "bytes": 11385,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/engine/swapmc.py",
+      "path": "src/codimension/engine/swapmc.py",
+      "role": "swap Monte Carlo equilibration",
+      "sha256": "30b85f67890ae09855041e7f5ace7b5acda81182fc7136adb46566b8dbfd9c24"
+    },
+    {
+      "bytes": 86,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/__init__.py",
+      "path": "src/codimension/harness/__init__.py",
+      "role": "package initialiser",
+      "sha256": "eff27f41afc1b36098d2ce6ab0af094b96459f557e559ed36da87fd810244748"
+    },
+    {
+      "bytes": 8244,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/a071_mechanics.py",
+      "path": "src/codimension/harness/a071_mechanics.py",
+      "role": "exact-healed mechanics baseline harness",
+      "sha256": "7ccf46d4d4095acb2747fadfa3c6efee958b17ccabad7b591196addd858491a9"
+    },
+    {
+      "bytes": 16416,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/a071_parity.py",
+      "path": "src/codimension/harness/a071_parity.py",
+      "role": "parity and determinism harness",
+      "sha256": "b732215ab9168b071791ac2abc4b8a638bee6523ba3dcfedbf2bd8be9af3a133"
+    },
+    {
+      "bytes": 14772,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/a071_u1.py",
+      "path": "src/codimension/harness/a071_u1.py",
+      "role": "balanced ANCOVA closure harness",
+      "sha256": "150a742f2d20138bb900d61f86362aff16243fd174fa791f03a58a8ad38b758c"
+    },
+    {
+      "bytes": 1119,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/config.py",
+      "path": "src/codimension/harness/config.py",
+      "role": "campaign configuration and its hash",
+      "sha256": "ac73ed3e41417a4fc1e5e895556bb6f34a3c394b6cda6b05dc8508141b6f8837"
+    },
+    {
+      "bytes": 1034,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/hashing.py",
+      "path": "src/codimension/harness/hashing.py",
+      "role": "canonical hashing helpers",
+      "sha256": "732f2560c38258d0474a21947230e03a971318a3e2f0f4ccb0552552b45b06bd"
+    },
+    {
+      "bytes": 2934,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/harness/registry.py",
+      "path": "src/codimension/harness/registry.py",
+      "role": "artifact registry that stamps every written table",
+      "sha256": "b861c3b071a5602f06b357ad09d6ebac5c75b651d252e8e4f6e1e6b4606ce7a0"
+    },
+    {
+      "bytes": 89,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/instruments/__init__.py",
+      "path": "src/codimension/instruments/__init__.py",
+      "role": "package initialiser",
+      "sha256": "9416754eaace6751a6865038d1d001e83ccdb6c0f86c8d37d788543f5f6ad75d"
+    },
+    {
+      "bytes": 19303,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/instruments/descriptors.py",
+      "path": "src/codimension/instruments/descriptors.py",
+      "role": "structural descriptors",
+      "sha256": "2e1bd1853527a60ba88f8e80cd686547223412a33775dc1a4b76e518360c2fe9"
+    },
+    {
+      "bytes": 36393,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/instruments/phenotype.py",
+      "path": "src/codimension/instruments/phenotype.py",
+      "role": "band axis, period, offset and phase measurement",
+      "sha256": "ef8e5670f9799d24304dccabdc4509023de393406379ba1d98fee64168fec5b4"
+    },
+    {
+      "bytes": 43817,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/instruments/thermal.py",
+      "path": "src/codimension/instruments/thermal.py",
+      "role": "harmonic propensity and thermal labels",
+      "sha256": "cc562bbd55e8add08117849863e3e1ed662f3c3f09a941fcacf5c24278af9d97"
+    },
+    {
+      "bytes": 87,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/perturb/__init__.py",
+      "path": "src/codimension/perturb/__init__.py",
+      "role": "package initialiser",
+      "sha256": "a32066d37ab592dae35c6cee64714704875e03ab2357075fb5b14421911cced2"
+    },
+    {
+      "bytes": 82374,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/perturb/controllability.py",
+      "path": "src/codimension/perturb/controllability.py",
+      "role": "controllability map and incumbent score grid, the producer of two shipped tables",
+      "sha256": "2306b3cba97a5d7ba64ad215d69a171a56d03d80a662f5c2f0c42e1aa1608fff"
+    },
+    {
+      "bytes": 14342,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/perturb/edits.py",
+      "path": "src/codimension/perturb/edits.py",
+      "role": "norm-matched structural edits",
+      "sha256": "ff3510b35588e21a8a176c0ed5c74bb4317103b92ae254c2c8a63e506e75f4ab"
+    },
+    {
+      "bytes": 165717,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/perturb/placement.py",
+      "path": "src/codimension/perturb/placement.py",
+      "role": "placement error and matched perturbation observables",
+      "sha256": "792ebb15b3237d30bd0dc819cc3c5f57692f6d38c59c3ae4e5453ecf4797e6a7"
+    },
+    {
+      "bytes": 69,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/selectors/__init__.py",
+      "path": "src/codimension/selectors/__init__.py",
+      "role": "package initialiser",
+      "sha256": "9b0b767486365eb4aef638dad8bc75882623ef47c962a4200c6f4ee0f53cd3c2"
+    },
+    {
+      "bytes": 39572,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/selectors/hitrate.py",
+      "path": "src/codimension/selectors/hitrate.py",
+      "role": "hit-rate and dose campaign logic",
+      "sha256": "278607c231dc94136660d07dfeed8b7c92689bdb4307868856b2e8b12d6e92ac"
+    },
+    {
+      "bytes": 107089,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/selectors/planesel.py",
+      "path": "src/codimension/selectors/planesel.py",
+      "role": "plane ranking and the prospective plane selector, the producer of the selector and scale-up tables",
+      "sha256": "9aa9abecddd6b9b2249d3fc57b4921e96bd246c8b3ce9c248a4204ce69f1c82f"
+    },
+    {
+      "bytes": 87,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/stats/__init__.py",
+      "path": "src/codimension/stats/__init__.py",
+      "role": "package initialiser",
+      "sha256": "ccb6a03732cfa4b883552ac179dc68810b565109915b26dda51ed24b06d77df5"
+    },
+    {
+      "bytes": 36461,
+      "class": "engine_source",
+      "origin": "/Users/arnavgarg/BrittleDuct/src/codimension/stats/a071_evt.py",
+      "path": "src/codimension/stats/a071_evt.py",
+      "role": "conditional-logit and extreme-value estimators used by the pooled softmax producer",
+      "sha256": "be34b24da4b8780bad82f429f4349664d9de9d775fdae77466cbeb82b9eb7d53"
+    },
+    {
+      "bytes": 4613,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "tests/test_release.py",
+      "role": "release contract tests: manifest coverage and digests, banked-input checksums, the 173-value claim surface, provenance coverage and digests, the entry-point modes and the environment pins",
+      "sha256": "8cc96593305b4a60de6f0f29f1776f68f6a74598c787d5339e7d74f4d6d7580a"
+    },
+    {
+      "bytes": 11111,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "verify/design_constants.json",
+      "role": "design constants and protocol metadata that are inputs to the analysis rather than results of it",
+      "sha256": "14c79716ad3860289b60a2c5436d073680d0bf0250d9b3781f76b6a580a5f523"
+    },
+    {
+      "bytes": 103757,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "verify/expected_values.json",
+      "role": "the operative claim surface: 173 frozen load-bearing values with figure, qualification, match rule and source",
+      "sha256": "cca30d7d7f290886afe1e307e75a8fc44b2215d2d33dc6309a95057eb7b64bc3"
+    },
+    {
+      "bytes": 27963,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "verify/reproduce_letter_values.py",
+      "role": "six-stage fail-closed reproduction driver",
+      "sha256": "da7c001484b1d085c7a6bc76c3088c48c62abe8478a887265d91a7f91f30e687"
+    },
+    {
+      "bytes": 3383,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "verify/run_pooled_softmax.py",
+      "role": "path-rebinding launcher that binds the sealed pooled producer to this data tree",
+      "sha256": "49a24df3c2337f479d6f77a312f4d05b0ff605855df926321e16bdb92e261697"
+    },
+    {
+      "bytes": 23064,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "verify/self_audit.py",
+      "role": "repository self-audit implementation",
+      "sha256": "6581373d5e17a17819a3218abf34d48d97c85662d15e5690db61f8df3cd4dc4c"
+    }
+  ],
+  "generated_paths": [
+    "results/reproduce/"
+  ],
+  "kind": "a071_prl_release_provenance",
+  "release": {
+    "authoritative_sources": {
+      "durable_producer_lane": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260805T075500Z_prl-recompute-producer-durability/artifacts/prl_recompute_producers",
+      "public_engine_repository": "/Users/arnavgarg/BrittleDuct",
+      "stage0_freeze_lane": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0"
+    },
+    "code_license": "MIT",
+    "data_license": "CC-BY-4.0",
+    "recorded_utc": "2026-08-05T00:00:00Z",
+    "title": "Code and data release: banked input tables, deterministic producers and evidence receipts for the plane-codimension failure-location result",
+    "version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "statement": "Class, origin and SHA-256 of every non-generated file in this release. Banked inputs are byte-identical copies of the authoritative local artifacts and origin names the absolute path each copy was taken from, so any reader can re-derive the copy and confirm the digest. Durable producers and reference receipts are byte-identical to the write-once CANON producer lane. Engine and driver sources are byte-identical to the public engine repository. No shipped value was edited."
+}

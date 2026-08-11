@@ -1,0 +1,173 @@
+{
+  "artifacts": {
+    "glass_comparison": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/consolidation/ceiling/glass_comparison.parquet",
+    "mechanics_analysis": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/consolidation/ceiling/mechanics_analysis.json",
+    "oracle_rows": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/consolidation/ceiling/oracle_rows.parquet",
+    "source_manifest": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260804T135513Z_a071-stage0-freeze/artifacts/stage0/consolidation/ceiling/source_manifest.json"
+  },
+  "bootstrap": {
+    "arms": {
+      "blind_selector": {
+        "capture": {
+          "ci_high": 0.5,
+          "ci_low": 0.26666666666666666,
+          "estimate": 0.38333333333333336,
+          "hits": 23,
+          "tolerance": 1.5
+        },
+        "median_abs_placement_error": {
+          "ci_high": 4.263999758621683,
+          "ci_low": 1.6306043103344494,
+          "estimate": 2.823327293390377
+        },
+        "n_glasses": 60
+      },
+      "low_softness": {
+        "capture": {
+          "ci_high": 0.25,
+          "ci_low": 0.06666666666666667,
+          "estimate": 0.15,
+          "hits": 9,
+          "tolerance": 1.5
+        },
+        "median_abs_placement_error": {
+          "ci_high": 7.010344306907593,
+          "ci_low": 4.183679921845014,
+          "estimate": 5.214580908670989
+        },
+        "n_glasses": 60
+      },
+      "oracle": {
+        "capture": {
+          "ci_high": 0.5333333333333333,
+          "ci_low": 0.2833333333333333,
+          "estimate": 0.4,
+          "hits": 24,
+          "tolerance": 1.5
+        },
+        "median_abs_placement_error": {
+          "ci_high": 3.563390602327428,
+          "ci_low": 1.3621036861873161,
+          "estimate": 2.0971581633738747
+        },
+        "n_glasses": 60
+      }
+    },
+    "confidence_level": 0.95,
+    "gaps": {
+      "oracle_minus_blind": {
+        "capture": {
+          "ci_high": 0.20000000000000007,
+          "ci_low": -0.16666666666666669,
+          "estimate": 0.016666666666666663
+        },
+        "median_error": {
+          "ci_high": 1.317349530058003,
+          "ci_low": -2.12929113379262,
+          "estimate": -0.7261691300165021
+        },
+        "median_paired_error": {
+          "ci_high": 1.1500565942559007,
+          "ci_low": -1.597330597786227,
+          "estimate": -1.086122538874041
+        },
+        "sign_convention": "negative error and positive capture mean oracle advantage"
+      }
+    },
+    "method": "paired percentile bootstrap resampling 60 glass IDs with replacement",
+    "n_resamples": 100000,
+    "seed": 20260731
+  },
+  "cohort": {
+    "T_prep": 0.035,
+    "depth_source": "/Users/arnavgarg/A071_RESULTS/repo_results/plane_selection_scaleup/depth_t0035.parquet",
+    "dose": 0.7,
+    "parent_sets_exactly_matched": true,
+    "seed0": 2400000,
+    "seed_stride": 1013
+  },
+  "created_utc": "2026-08-04T20:04:37.121159+00:00",
+  "frozen_operator": {
+    "halfwidth_and_capture_tolerance": 1.5,
+    "protocol_sha256": "f5856c5e90b9cb7f3d735fff50a53708ecf9e8b0b72e64e15b503fb420b8b94f",
+    "ref_gamma": 0.15,
+    "total_displacement_norm": 3.101794239084653
+  },
+  "interpretation": {
+    "classification": "prediction_saturated_actuation_limited",
+    "directional_oracle_advantage_resolved": false,
+    "next_work": "better actuator",
+    "pre_run_detectable_headroom_excluded": true
+  },
+  "mechanics": {
+    "bootstrap": {
+      "n_resamples": 100000,
+      "seed": 20260731,
+      "unit": "glass"
+    },
+    "created_utc": "2026-08-04T20:04:36.987373+00:00",
+    "joint_retention_definition": "captured and peak_ratio >= 0.95 and over_ratio >= 0.90",
+    "joint_retention_hits": 2,
+    "joint_retention_n": 60,
+    "median_overshoot_ratio": {
+      "ci_high": 0.9636498278739786,
+      "ci_low": 0.8582266572183498,
+      "estimate": 0.9020729221485401
+    },
+    "median_peak_ratio": {
+      "ci_high": 0.9244981523712654,
+      "ci_low": 0.8710654134587418,
+      "estimate": 0.9023072554747003
+    },
+    "n_glasses": 60,
+    "overshoot_ratio_of_means": 0.9158815789088195,
+    "peak_ratio_of_means": 0.8992273709868681,
+    "source": {
+      "path": "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0305_deep-oracle-saturates-the-selector-and-identifies-the-edit-as-the-contro/artifacts/ceiling/oracle_mechanics_rows.parquet",
+      "sha256": "edd8b28dc8b97de2950dbe7e5e198e06b0cbbad35d61c2c12703fef3e757f9b7"
+    },
+    "status": "clean_rebuild_complete"
+  },
+  "n_glasses": 60,
+  "pre_interpretation_detectability_recomputed": {
+    "blind_capture_used": 0.38333333333333336,
+    "bootstrap_resamples_for_median_null": 100000,
+    "bootstrap_seed": 20260731,
+    "capture_gap_absolute_mde": 0.24868909367758094,
+    "median_error_gap_mde": 2.4329860000894397,
+    "n_glasses": 60,
+    "power": 0.8,
+    "recomputed_from_clean_depth_t0035": true,
+    "two_sided_alpha": 0.05,
+    "uses_oracle_results": false
+  },
+  "quarantine_assertion": {
+    "forbidden_paths": [
+      "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0305_deep-oracle-saturates-the-selector-and-identifies-the-edit-as-the-contro/artifacts/ceiling/consolidation_receipt.json",
+      "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0305_deep-oracle-saturates-the-selector-and-identifies-the-edit-as-the-contro/artifacts/ceiling/glass_comparison.parquet",
+      "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0305_deep-oracle-saturates-the-selector-and-identifies-the-edit-as-the-contro/artifacts/ceiling/mechanics_analysis.json",
+      "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0305_deep-oracle-saturates-the-selector-and-identifies-the-edit-as-the-contro/artifacts/ceiling/oracle_rows.parquet",
+      "/Users/arnavgarg/A071_RESULTS/canonical_20260801/lanes/20260802T0305_deep-oracle-saturates-the-selector-and-identifies-the-edit-as-the-contro/artifacts/ceiling/result.json"
+    ],
+    "forbidden_paths_read": [],
+    "quarantined_portfolio_or_u1_documents_read": [],
+    "source_set_disjoint_from_forbidden": true
+  },
+  "question": "Is the deep-anneal capture ceiling a prediction limit or an actuation limit?",
+  "sample_size_unit": "independent glass",
+  "status": "clean_rebuild_complete",
+  "validation": {
+    "checkpoint_declared_engine_source_hashes_consistent_all_60": true,
+    "current_archive_engine_candidate_count": 5,
+    "current_archive_engine_candidates_matching_checkpoint": 4,
+    "explicit_ref_gamma_calls_all_equal_0p15_twice": true,
+    "fresh_numba_compilation_all_60": true,
+    "one_numeric_thread_all_60": true,
+    "oracle_validation_all_60": true,
+    "parent_ids_and_seed_stride_exact_all_60": true,
+    "protocol_payload_recomputed_on_all_60": true,
+    "protocol_sha256": "f5856c5e90b9cb7f3d735fff50a53708ecf9e8b0b72e64e15b503fb420b8b94f",
+    "reference_exact_all_60": true,
+    "zero_numba_cache_hits_all_dispatchers_all_60": true
+  }
+}

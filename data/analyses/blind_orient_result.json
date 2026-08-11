@@ -1,0 +1,1412 @@
+{
+  "question": "How much of the plane-integrated softness result is orientation leakage, i.e. how much of it depends on the selector being handed the band normal that the unedited glass actually realised.",
+  "provenance": {
+    "nhat_ref_and_period_ref": "controllability._reference_worker lines 936-942: run = _shear_and_phenotype(pos, diam, L, ...) on the UNEDITED parent, then nhat_ref = (run['band_normal_own_x'], run['band_normal_own_y']), period_ref = run['band_period_own'], offset_ref = run['band_offset_own']. They are the ORIENTATION, PERIOD and PHASE of the band the unedited glass actually formed, measured by phenotype.band_axis on the accumulated non-affine mobility field of a completed shear to gamma_max.",
+    "pipeline_position": "Stage 1, before any edit exists. Stage 2 (_tile_worker) receives nhat_ref in its payload. So it is legitimately PRE-EDIT for the scored arm, and it is NOT pre-shear: it is the outcome of a full unedited shear of the same glass.",
+    "downstream_of_the_realised_band": [
+      "nhat_ref, period_ref, offset_ref (band_axis on the unedited shear)",
+      "the plane-integrated score of every condition a/b/d (its normal IS nhat_ref)",
+      "dist_to_incumbent_band (uses offset_ref)",
+      "capture_tol and capture_chance (tile-width projection onto nhat_ref)",
+      "THE OUTCOME ITSELF in the controllability map: controllability.py 1121-1127 measures the edited band with band_phase(nhat=nhat_ref, period=period_ref), so chi, abs_placement_error and captured are all defined in the realised reference family"
+    ],
+    "NOT_downstream_of_the_realised_band": [
+      "local_propensity_mean at every site (thermal_labels on the undeformed inherent structure)",
+      "the score-grid site coordinates and the tile grid",
+      "the frozen 32-point offset grid of each family",
+      "the prospective campaign's own endpoint: planesel.py 1201-1208 scores abs_placement_error with band_phase(nhat=nhat_tgt, period=period_tgt), i.e. in the TARGET plane's own family, so the prospective endpoint needs no reference-band information"
+    ],
+    "exactly_what_the_selector_is_told": "phenotype.band_axis returns a member of the discrete menu _band_families(L, gamma) (16 members at L=32, gamma=0.2). Every one of the 30 map parents' (nhat_ref, period_ref) matched exactly one menu member to 1e-6. So the reference normal carries EXACTLY one family label out of 16 and nothing finer: 'given the reference normal' and 'given the family of the reference normal' are the same condition, which is why condition b had to be implemented as the offset blinding instead."
+  },
+  "estimator": {
+    "score": "grid_plane_score, slab mean of local_propensity_mean over the 256 score-grid sites, halfwidth 1.5 (DEFAULT_HALFWIDTH), periodic in the family's own period, affine advection by gamma_field",
+    "plane": "through the intervention tile centre, per geomplane.plane_read_for_map",
+    "rho": "mean over the 30 parent glasses of the within-parent Spearman against chi (36 interventions each)",
+    "interval": "percentile bootstrap over the 30 glasses, 5000 resamples, seed 20260728 (geomplane.bootstrap_parent_mean); one shared resample matrix so all contrasts are paired",
+    "frozen_and_unchanged": "halfwidth 1.5, N_OFFSETS 32, OFFSET_GRID_PHASE 0.5, family enumeration from phenotype._band_families, softness field local_propensity_mean",
+    "anchor": "geomplane.propensity_validation passed: pointwise +0.0328 CI [-0.0238,+0.0881], plane +0.2385 CI [+0.1484,+0.3227]"
+  },
+  "headline": {
+    "published_rho": 0.2385,
+    "fully_blind_rho": 0.0891,
+    "leakage_delta_rho": 0.1494,
+    "leakage_ci": [
+      0.0622,
+      0.234
+    ],
+    "leakage_fraction_of_published": 0.626,
+    "statement": "+0.149 of the published +0.238, CI [+0.062,+0.234], i.e. 63 percent of the plane-integrated correlation is orientation information.",
+    "two_family_blind_rho": 0.1462,
+    "refinement": "Almost all of it is recoverable without any per-glass information: a FIXED, glass-independent (0,1) orientation retains rho +0.1934 CI [0.0958, 0.2848]. Knowing THIS glass's realised normal is worth only +0.0451 CI [0.0067, 0.0951] on top of that.",
+    "two_family_blind_ci": [
+      0.0685,
+      0.219
+    ],
+    "leakage_against_two_family_blind": 0.0923,
+    "leakage_against_two_family_blind_ci": [
+      0.0225,
+      0.1565
+    ],
+    "preferred_statement": "Against a 16-family orientation search the leakage is +0.149 CI [+0.062,+0.234], 63 percent of the published +0.238. Against the blind selector the loading geometry actually supplies -- an argmax over the two resolved-shear-degenerate low-index families, which is also the menu the launched campaign scanned -- the leakage is +0.092 CI [+0.022,+0.157], and the blind read still resolves at +0.146 CI [+0.069,+0.219] and still beats the pointwise null by +0.113 CI [0.045, 0.1799]."
+  },
+  "ladder_raw": {
+    "reference_pointwise_read (published null)": {
+      "rho": 0.0328,
+      "ci": [
+        -0.0238,
+        0.0881
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "a_as_published_reference_normal": {
+      "rho": 0.2385,
+      "ci": [
+        0.1484,
+        0.3227
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "b_reference_family_offset_from_frozen_grid": {
+      "rho": 0.2177,
+      "ci": [
+        0.1201,
+        0.3077
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "c_fully_blind_argmax_over_16_family_menu": {
+      "rho": 0.0891,
+      "ci": [
+        0.0289,
+        0.1466
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "c2_fully_blind_argmax_offset_also_from_frozen_grid": {
+      "rho": 0.0606,
+      "ci": [
+        -0.0086,
+        0.1308
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c3_blind_unweighted_mean_over_16_family_menu": {
+      "rho": 0.0659,
+      "ci": [
+        0.0008,
+        0.1271
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "c4_blind_one_family_per_glass_by_max_plane_score": {
+      "rho": 0.0921,
+      "ci": [
+        0.0077,
+        0.1823
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "c5_blind_one_family_per_glass_by_max_score_spread": {
+      "rho": 0.0738,
+      "ci": [
+        -0.0035,
+        0.1581
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c6_blind_one_family_per_glass_by_softness_stripe_harmonic": {
+      "rho": 0.0474,
+      "ci": [
+        -0.034,
+        0.1347
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c7_blind_argmax_over_the_2_geometry_degenerate_families": {
+      "rho": 0.1462,
+      "ci": [
+        0.0685,
+        0.219
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "c8_blind_2family_menu_one_family_per_glass_by_max_score": {
+      "rho": 0.102,
+      "ci": [
+        0.0137,
+        0.1937
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "c9_blind_2family_menu_one_family_per_glass_by_spread": {
+      "rho": 0.0806,
+      "ci": [
+        -0.0014,
+        0.1697
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "fixed_glass_independent_(0,1)_orientation": {
+      "rho": 0.1934,
+      "ci": [
+        0.0958,
+        0.2848
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "d_wrong_orientation_conjugate_family": {
+      "rho": -0.0335,
+      "ci": [
+        -0.0932,
+        0.0275
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    }
+  },
+  "ladder_partial_given_incumbent_distance": {
+    "reference_pointwise_read (published null)": {
+      "rho": -0.0335,
+      "ci": [
+        -0.0848,
+        0.0197
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "a_as_published_reference_normal": {
+      "rho": 0.0984,
+      "ci": [
+        0.0252,
+        0.1716
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "b_reference_family_offset_from_frozen_grid": {
+      "rho": 0.0656,
+      "ci": [
+        -0.0071,
+        0.1384
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c_fully_blind_argmax_over_16_family_menu": {
+      "rho": 0.0292,
+      "ci": [
+        -0.0276,
+        0.0855
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c2_fully_blind_argmax_offset_also_from_frozen_grid": {
+      "rho": -0.0006,
+      "ci": [
+        -0.0658,
+        0.0663
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c3_blind_unweighted_mean_over_16_family_menu": {
+      "rho": -0.014,
+      "ci": [
+        -0.0765,
+        0.0474
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c4_blind_one_family_per_glass_by_max_plane_score": {
+      "rho": 0.0166,
+      "ci": [
+        -0.0494,
+        0.0878
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c5_blind_one_family_per_glass_by_max_score_spread": {
+      "rho": 0.0293,
+      "ci": [
+        -0.0378,
+        0.1044
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c6_blind_one_family_per_glass_by_softness_stripe_harmonic": {
+      "rho": 0.0129,
+      "ci": [
+        -0.0587,
+        0.0859
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c7_blind_argmax_over_the_2_geometry_degenerate_families": {
+      "rho": 0.0441,
+      "ci": [
+        -0.0217,
+        0.1088
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c8_blind_2family_menu_one_family_per_glass_by_max_score": {
+      "rho": 0.0341,
+      "ci": [
+        -0.0378,
+        0.114
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "c9_blind_2family_menu_one_family_per_glass_by_spread": {
+      "rho": 0.0384,
+      "ci": [
+        -0.0376,
+        0.1226
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    },
+    "fixed_glass_independent_(0,1)_orientation": {
+      "rho": 0.0951,
+      "ci": [
+        0.0171,
+        0.1735
+      ],
+      "resolved": true,
+      "n_glasses": 30
+    },
+    "d_wrong_orientation_conjugate_family": {
+      "rho": -0.0365,
+      "ci": [
+        -0.1005,
+        0.0305
+      ],
+      "resolved": false,
+      "n_glasses": 30
+    }
+  },
+  "contrasts_raw": {
+    "LEAKAGE_a_minus_c": {
+      "delta_rho": 0.1494,
+      "ci": [
+        0.0622,
+        0.234
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 22,
+      "wilcoxon_p": 0.00237
+    },
+    "a_minus_c2": {
+      "delta_rho": 0.1779,
+      "ci": [
+        0.0779,
+        0.2772
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 21,
+      "wilcoxon_p": 0.00299
+    },
+    "a_minus_c3_menu_mean": {
+      "delta_rho": 0.1726,
+      "ci": [
+        0.0895,
+        0.2566
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 22,
+      "wilcoxon_p": 0.00051
+    },
+    "a_minus_fixed_orientation": {
+      "delta_rho": 0.0451,
+      "ci": [
+        0.0067,
+        0.0951
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 7,
+      "n_glasses_higher_in_first": 5,
+      "wilcoxon_p": 0.06251
+    },
+    "a_minus_b_offset_blinding_only": {
+      "delta_rho": 0.0208,
+      "ci": [
+        -0.0091,
+        0.0539
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 21,
+      "n_glasses_higher_in_first": 11,
+      "wilcoxon_p": 0.35701
+    },
+    "a_minus_d_wrong_orientation": {
+      "delta_rho": 0.272,
+      "ci": [
+        0.1624,
+        0.3765
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 24,
+      "wilcoxon_p": 0.0002
+    },
+    "a_minus_pointwise": {
+      "delta_rho": 0.2057,
+      "ci": [
+        0.1202,
+        0.2882
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 23,
+      "wilcoxon_p": 0.0001
+    },
+    "c_minus_pointwise": {
+      "delta_rho": 0.0563,
+      "ci": [
+        -0.0029,
+        0.1152
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 18,
+      "wilcoxon_p": 0.07324
+    },
+    "fixed_minus_pointwise": {
+      "delta_rho": 0.1605,
+      "ci": [
+        0.0766,
+        0.2454
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 22,
+      "wilcoxon_p": 0.00158
+    },
+    "fixed_minus_c": {
+      "delta_rho": 0.1042,
+      "ci": [
+        0.0078,
+        0.1965
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 20,
+      "wilcoxon_p": 0.03643
+    },
+    "a_minus_c7_two_family_blind": {
+      "delta_rho": 0.0923,
+      "ci": [
+        0.0225,
+        0.1565
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 23,
+      "wilcoxon_p": 0.00434
+    },
+    "c7_two_family_blind_minus_pointwise": {
+      "delta_rho": 0.1134,
+      "ci": [
+        0.045,
+        0.1799
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 23,
+      "wilcoxon_p": 0.00761
+    }
+  },
+  "contrasts_partial": {
+    "LEAKAGE_a_minus_c": {
+      "delta_rho": 0.0692,
+      "ci": [
+        -0.011,
+        0.1526
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 20,
+      "wilcoxon_p": 0.16418
+    },
+    "a_minus_c2": {
+      "delta_rho": 0.099,
+      "ci": [
+        0.0055,
+        0.1986
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 20,
+      "wilcoxon_p": 0.08033
+    },
+    "a_minus_c3_menu_mean": {
+      "delta_rho": 0.1124,
+      "ci": [
+        0.0278,
+        0.1951
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 18,
+      "wilcoxon_p": 0.03272
+    },
+    "a_minus_fixed_orientation": {
+      "delta_rho": 0.0033,
+      "ci": [
+        -0.0377,
+        0.0473
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 7,
+      "n_glasses_higher_in_first": 3,
+      "wilcoxon_p": 1.0
+    },
+    "a_minus_b_offset_blinding_only": {
+      "delta_rho": 0.0328,
+      "ci": [
+        -0.011,
+        0.0886
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 21,
+      "n_glasses_higher_in_first": 14,
+      "wilcoxon_p": 0.25863
+    },
+    "a_minus_d_wrong_orientation": {
+      "delta_rho": 0.1349,
+      "ci": [
+        0.0281,
+        0.2442
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 19,
+      "wilcoxon_p": 0.02933
+    },
+    "a_minus_pointwise": {
+      "delta_rho": 0.132,
+      "ci": [
+        0.0456,
+        0.2173
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 19,
+      "wilcoxon_p": 0.00711
+    },
+    "c_minus_pointwise": {
+      "delta_rho": 0.0627,
+      "ci": [
+        0.0075,
+        0.1221
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 19,
+      "wilcoxon_p": 0.05769
+    },
+    "fixed_minus_pointwise": {
+      "delta_rho": 0.1286,
+      "ci": [
+        0.0411,
+        0.2199
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 19,
+      "wilcoxon_p": 0.01745
+    },
+    "fixed_minus_c": {
+      "delta_rho": 0.0659,
+      "ci": [
+        -0.0185,
+        0.1516
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 20,
+      "wilcoxon_p": 0.15189
+    },
+    "a_minus_c7_two_family_blind": {
+      "delta_rho": 0.0543,
+      "ci": [
+        -0.0203,
+        0.1263
+      ],
+      "excludes_zero": false,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 22,
+      "wilcoxon_p": 0.07672
+    },
+    "c7_two_family_blind_minus_pointwise": {
+      "delta_rho": 0.0776,
+      "ci": [
+        0.003,
+        0.148
+      ],
+      "excludes_zero": true,
+      "n_glasses_differing": 30,
+      "n_glasses_higher_in_first": 21,
+      "wilcoxon_p": 0.06057
+    }
+  },
+  "orientation_lock_test": {
+    "design": "The family is HELD FIXED, so period, site count, slab geometry and estimator are identical; only the glasses change. Glasses are split by whether the unedited band actually realised in that family.",
+    "families": {
+      "family_0_angle_90.00deg": {
+        "band_realised_in_this_family": {
+          "rho": 0.256,
+          "ci": [
+            0.1488,
+            0.3493
+          ],
+          "n_glasses": 23
+        },
+        "band_realised_elsewhere": {
+          "rho": -0.0123,
+          "ci": [
+            -0.1595,
+            0.157
+          ],
+          "n_glasses": 7
+        }
+      },
+      "family_1_angle_168.69deg": {
+        "band_realised_in_this_family": {
+          "rho": 0.2215,
+          "ci": [
+            0.029,
+            0.4178
+          ],
+          "n_glasses": 6
+        },
+        "band_realised_elsewhere": {
+          "rho": -0.044,
+          "ci": [
+            -0.0962,
+            0.0126
+          ],
+          "n_glasses": 24
+        }
+      }
+    }
+  },
+  "per_family_rho_all_16": [
+    {
+      "family": 0,
+      "angle_deg": 90.0,
+      "period": 32.0,
+      "n_parents_is_reference": 23,
+      "rho_all": 0.1933645231639202,
+      "ci_low_all": 0.09581851452167324,
+      "ci_high_all": 0.2847533983054213,
+      "rho_where_reference": 0.2559586717466432,
+      "n_where_reference": 23,
+      "rho_where_not_reference": -0.012301965036455306,
+      "n_where_not_reference": 7
+    },
+    {
+      "family": 1,
+      "angle_deg": 168.6900675259798,
+      "period": 31.378581622109447,
+      "n_parents_is_reference": 6,
+      "rho_all": 0.009081086917819736,
+      "ci_low_all": -0.060699759423966916,
+      "ci_high_all": 0.08371692240058438,
+      "rho_where_reference": 0.2215472067019815,
+      "n_where_reference": 6,
+      "rho_where_not_reference": -0.04403544302822071,
+      "n_where_not_reference": 24
+    },
+    {
+      "family": 2,
+      "angle_deg": 38.65980825409008,
+      "period": 24.98780190217697,
+      "n_parents_is_reference": 1,
+      "rho_all": -0.02186767481934753,
+      "ci_low_all": -0.07828523205017013,
+      "ci_high_all": 0.03371875419787571,
+      "rho_where_reference": -0.06106248099913271,
+      "n_where_reference": 1,
+      "rho_where_not_reference": -0.020516129778665283,
+      "n_where_not_reference": 29
+    },
+    {
+      "family": 3,
+      "angle_deg": 129.8055710922652,
+      "period": 20.485900789263358,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.007619762586216564,
+      "ci_low_all": -0.07212940330329176,
+      "ci_high_all": 0.05208577439071319,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.007619762586216564,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 4,
+      "angle_deg": 60.94539590092283,
+      "period": 15.54057379771623,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.052555485783014215,
+      "ci_low_all": -0.1158634481881193,
+      "ci_high_all": 0.00757670570858883,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.052555485783014215,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 5,
+      "angle_deg": 16.699244233993596,
+      "period": 15.325220563538423,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.04107365174898927,
+      "ci_low_all": -0.09566716307304292,
+      "ci_high_all": 0.01033756489222491,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.04107365174898927,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 6,
+      "angle_deg": 114.44395478041653,
+      "period": 13.241694217637885,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.046031716445500054,
+      "ci_low_all": -0.10130239502678763,
+      "ci_high_all": 0.010858161685358563,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.046031716445500054,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 7,
+      "angle_deg": 145.00797980144134,
+      "period": 13.107710728304648,
+      "n_parents_is_reference": 0,
+      "rho_all": 0.030322479880765908,
+      "ci_low_all": -0.019520422611709925,
+      "ci_high_all": 0.08183677207751282,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": 0.030322479880765908,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 8,
+      "angle_deg": 70.3461759419467,
+      "period": 10.762764703940999,
+      "n_parents_is_reference": 0,
+      "rho_all": 0.032410086068770445,
+      "ci_low_all": -0.027869542609860565,
+      "ci_high_all": 0.09024460599970101,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": 0.032410086068770445,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 9,
+      "angle_deg": 7.59464336859142,
+      "period": 10.573097607281435,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.023015858222750023,
+      "ci_low_all": -0.07786901556643674,
+      "ci_high_all": 0.03126581692697039,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.023015858222750023,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 10,
+      "angle_deg": 52.43140797117252,
+      "period": 9.75537217359508,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.03314074823457203,
+      "ci_low_all": -0.08966399052866238,
+      "ci_high_all": 0.024688552680888615,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.03314074823457203,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 11,
+      "angle_deg": 25.016893478100002,
+      "period": 9.665953493282831,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.007985093669117354,
+      "ci_low_all": -0.05877002845393022,
+      "ci_high_all": 0.0408127009754887,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.007985093669117354,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 12,
+      "angle_deg": 107.35402463626133,
+      "period": 9.544799780350298,
+      "n_parents_is_reference": 0,
+      "rho_all": 0.004175212376009075,
+      "ci_low_all": -0.04635007638917074,
+      "ci_high_all": 0.054858376359156635,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": 0.004175212376009075,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 13,
+      "angle_deg": 151.92751306414706,
+      "period": 9.411764705882353,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.007671952740916673,
+      "ci_low_all": -0.05652193754022284,
+      "ci_high_all": 0.043423513464361845,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.007671952740916673,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 14,
+      "angle_deg": 120.46554491945989,
+      "period": 8.1123220250143,
+      "n_parents_is_reference": 0,
+      "rho_all": 0.017692462443338452,
+      "ci_low_all": -0.025104769164622058,
+      "ci_high_all": 0.06064626451539929,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": 0.017692462443338452,
+      "n_where_not_reference": 30
+    },
+    {
+      "family": 15,
+      "angle_deg": 139.08561677997488,
+      "period": 8.060683549758053,
+      "n_parents_is_reference": 0,
+      "rho_all": -0.013047538675028357,
+      "ci_low_all": -0.058043280549731145,
+      "ci_high_all": 0.02948874215943157,
+      "rho_where_reference": null,
+      "n_where_reference": 0,
+      "rho_where_not_reference": -0.013047538675028357,
+      "n_where_not_reference": 30
+    }
+  ],
+  "can_structure_predict_the_orientation": {
+    "n_glasses": 30,
+    "family_census": {
+      "0": 23,
+      "1": 6,
+      "2": 1
+    },
+    "modal_family": 0,
+    "modal_family_angle_deg": 90.0,
+    "hit_rate_fixed_modal": 0.7666666666666667,
+    "hit_rate_uniform_chance": 0.0625,
+    "harm_centred": {
+      "hit_rate": 0.16666666666666666,
+      "n_hits": 5,
+      "picks_modal_fraction": 0.16666666666666666,
+      "hits_on_modal_glasses": [
+        5,
+        18
+      ],
+      "hits_on_offmodal_glasses": [
+        0,
+        7
+      ],
+      "n_distinct_families_picked": 8,
+      "hits_among_offmodal": "0/7"
+    },
+    "harm_raw": {
+      "hit_rate": 0.16666666666666666,
+      "n_hits": 5,
+      "picks_modal_fraction": 0.16666666666666666,
+      "hits_on_modal_glasses": [
+        5,
+        18
+      ],
+      "hits_on_offmodal_glasses": [
+        0,
+        7
+      ],
+      "n_distinct_families_picked": 7,
+      "hits_among_offmodal": "0/7"
+    },
+    "max_score": {
+      "hit_rate": 0.3333333333333333,
+      "n_hits": 10,
+      "picks_modal_fraction": 0.3,
+      "hits_on_modal_glasses": [
+        7,
+        16
+      ],
+      "hits_on_offmodal_glasses": [
+        3,
+        4
+      ],
+      "n_distinct_families_picked": 4,
+      "hits_among_offmodal": "3/7"
+    },
+    "spread": {
+      "hit_rate": 0.2,
+      "n_hits": 6,
+      "picks_modal_fraction": 0.23333333333333334,
+      "hits_on_modal_glasses": [
+        5,
+        18
+      ],
+      "hits_on_offmodal_glasses": [
+        1,
+        6
+      ],
+      "n_distinct_families_picked": 5,
+      "hits_among_offmodal": "1/7"
+    }
+  },
+  "blind_selection_endpoint": {
+    "a_sighted": {
+      "capture_rate_selected_plane": 0.4667,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.0639,
+      "median_error_vs_chance_p": 0.00033,
+      "high_minus_low_median": -1.8674,
+      "high_minus_low_p_one_sided": 0.04203,
+      "n_favour_high": 19,
+      "tile_agreement_with_sighted": 1.0,
+      "paired_error_vs_sighted": {
+        "median_diff": 0.0,
+        "mean_diff": 0.0,
+        "n_worse": 0,
+        "n_identical_pick": 30,
+        "wilcoxon_p_two_sided": null
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 6.3345
+    },
+    "c_fully_blind": {
+      "capture_rate_selected_plane": 0.4667,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.2869,
+      "median_error_vs_chance_p": 0.00381,
+      "high_minus_low_median": -2.5919,
+      "high_minus_low_p_one_sided": 0.00079,
+      "n_favour_high": 23,
+      "tile_agreement_with_sighted": 0.3,
+      "paired_error_vs_sighted": {
+        "median_diff": 0.0,
+        "mean_diff": 0.1513,
+        "n_worse": 10,
+        "n_identical_pick": 9,
+        "wilcoxon_p_two_sided": 0.79434
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 6.099
+    },
+    "c2_fully_blind_gridsnap": {
+      "capture_rate_selected_plane": 0.4667,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.2869,
+      "median_error_vs_chance_p": 0.00269,
+      "high_minus_low_median": -1.9045,
+      "high_minus_low_p_one_sided": 0.00642,
+      "n_favour_high": 20,
+      "tile_agreement_with_sighted": 0.2667,
+      "paired_error_vs_sighted": {
+        "median_diff": 0.0,
+        "mean_diff": 0.2289,
+        "n_worse": 11,
+        "n_identical_pick": 8,
+        "wilcoxon_p_two_sided": 0.70888
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 5.8067
+    },
+    "c7_two_family_blind": {
+      "capture_rate_selected_plane": 0.4667,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.3554,
+      "median_error_vs_chance_p": 0.00727,
+      "high_minus_low_median": -4.3799,
+      "high_minus_low_p_one_sided": 0.0031,
+      "n_favour_high": 21,
+      "tile_agreement_with_sighted": 0.2667,
+      "paired_error_vs_sighted": {
+        "median_diff": 0.0,
+        "mean_diff": 0.5046,
+        "n_worse": 10,
+        "n_identical_pick": 8,
+        "wilcoxon_p_two_sided": 0.70888
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 6.2764
+    },
+    "fixed_orientation": {
+      "capture_rate_selected_plane": 0.4667,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.3442,
+      "median_error_vs_chance_p": 0.01171,
+      "high_minus_low_median": -1.2927,
+      "high_minus_low_p_one_sided": 0.15426,
+      "n_favour_high": 19,
+      "tile_agreement_with_sighted": 0.7667,
+      "paired_error_vs_sighted": {
+        "median_diff": 0.0,
+        "mean_diff": 0.6211,
+        "n_worse": 5,
+        "n_identical_pick": 23,
+        "wilcoxon_p_two_sided": 0.1763
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 6.3582
+    },
+    "d_wrong_orientation": {
+      "capture_rate_selected_plane": 0.4333,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.5036,
+      "median_error_vs_chance_p": 0.05472,
+      "high_minus_low_median": -0.507,
+      "high_minus_low_p_one_sided": 0.20806,
+      "n_favour_high": 19,
+      "tile_agreement_with_sighted": 0.0333,
+      "paired_error_vs_sighted": {
+        "median_diff": 0.4067,
+        "mean_diff": 1.3141,
+        "n_worse": 16,
+        "n_identical_pick": 1,
+        "wilcoxon_p_two_sided": 0.30437
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 7.8996
+    },
+    "pointwise": {
+      "capture_rate_selected_plane": 0.4,
+      "capture_chance": 0.1778,
+      "median_abs_placement_error": 3.9654,
+      "median_error_vs_chance_p": 0.12247,
+      "high_minus_low_median": -1.7571,
+      "high_minus_low_p_one_sided": 0.04397,
+      "n_favour_high": 18,
+      "tile_agreement_with_sighted": 0.0667,
+      "paired_error_vs_sighted": {
+        "median_diff": 1.7569,
+        "mean_diff": 1.7175,
+        "n_worse": 20,
+        "n_identical_pick": 2,
+        "wilcoxon_p_two_sided": 0.05577
+      },
+      "mean_dist_to_incumbent_of_selected_tile": 5.605
+    },
+    "chance_reference": {
+      "mean_error_over_all_36_tiles": 6.5913,
+      "empirical_capture_over_all_tiles": 0.2935,
+      "capture_chance": 0.1778,
+      "mean_dist_to_incumbent_over_all_tiles": 7.9105
+    }
+  },
+  "blind_selection_endpoint_caveat": "The SITE choice is blinded but the SCORING is not: abs_placement_error and captured in the controllability map are measured in the realised reference family (controllability.py 1121-1127). A fully blind pipeline would also score in the family it aimed at, which needs the band phase in an arbitrary family and is not stored. Scoring in the aimed family could only make the blind conditions WORSE, since a plane in the wrong family intersects the band rather than lying along it. So these blind capture rates are upper bounds.",
+  "trap_receipts": {
+    "why": "A per-parent constant compared as if it varied has produced false results in this project twice.",
+    "per_parent_nunique_map_columns": {
+      "cond_point": {
+        "min": 36,
+        "max": 36
+      },
+      "cond_a": {
+        "min": 6,
+        "max": 6
+      },
+      "cond_b": {
+        "min": 6,
+        "max": 8
+      },
+      "cond_c": {
+        "min": 10,
+        "max": 15
+      },
+      "cond_c_snap": {
+        "min": 11,
+        "max": 16
+      },
+      "cond_c_mean": {
+        "min": 36,
+        "max": 36
+      },
+      "cond_d": {
+        "min": 6,
+        "max": 6
+      },
+      "cond_d_snap": {
+        "min": 6,
+        "max": 6
+      },
+      "chi": {
+        "min": 36,
+        "max": 36
+      },
+      "abs_placement_error": {
+        "min": 36,
+        "max": 36
+      },
+      "cond_c_global": {
+        "min": 1,
+        "max": 1
+      }
+    },
+    "degenerate_condition_excluded": "The literal 'blind global argmax plane of the glass' has per-parent nunique 1..1 (one plane per glass), so a within-parent Spearman against chi is undefined. It is NOT reported as a rho. Condition c is instead the per-tile argmax, which has per-parent nunique 10..15.",
+    "reference_geometry_is_per_parent_constant": "band_normal_ref_x/y, band_period_ref, band_offset_ref, band_snr_ref, L, gamma_field, tile_width, capture_tol and capture_chance all have per-parent nunique 1..1 in the map, so none of them can be compared across subgroups within a glass.",
+    "map_vs_score_grid_geometry_identical": true
+  },
+  "prospective_artifacts": {
+    "finding": "The launched selector's candidate ORIENTATIONS are glass-independent in practice. plane_selector_plane_scores.parquet contains exactly two distinct normal angles over all 30 glasses, 90.0 and 168.6901 deg, i.e. the two lowest-index families, 32 offsets each. The menu is built as {reference family, conjugate_family(reference)}, which is glass-dependent in the code path but degenerate in the data: the realised reference family was one of those two in 30/30 primary glasses and 292/300 scale-up glasses, and conjugate_family maps each of the two onto the other. So the realised band normal did not change WHICH planes the selector could choose from.",
+    "consequence": "The prospective endpoint is therefore already orientation-blind: the target plane's orientation is chosen by structure (a cross-family argmax), and the endpoint is measured in the target plane's own family (planesel.py 1201-1208), not in the reference family. The one selector that genuinely does use the realised orientation is the explicitly labelled incumbent_family_only secondary.",
+    "full_menu_blind_argmax_not_recomputable": "only 2 of the 16 menu families were ever scored, so a full-menu blind argmax cannot be recomputed on the prospective artifacts without regenerating the glasses (particle positions and the propensity field are not stored)",
+    "per_condition": {
+      "n30_cross_family (published primary)": {
+        "n_glasses": 30,
+        "realised_reference_family_census": {
+          "0": 24,
+          "1": 6
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 30
+        },
+        "menu_glass_independent_fraction": 1.0,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 0.4,
+          "low_softness_plane": 0.5
+        },
+        "endpoint_all_pairs": {
+          "n": 30,
+          "median_paired_diff": -2.7395365362805144,
+          "p_one_sided": 0.0014935005456209183,
+          "n_favour_high": 22,
+          "median_err_high": 5.210874466398293,
+          "median_err_low": 8.722982187058397,
+          "capture_high": 0.23333333333333334,
+          "capture_low": 0.1,
+          "capture_chance": 0.09474019513592784
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 12,
+          "median_paired_diff": -3.576449401703969,
+          "p_one_sided": 0.013427734375,
+          "n_favour_high": 10,
+          "capture_high": 0.3333333333333333
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 18,
+          "median_paired_diff": -2.2494056342532742,
+          "p_one_sided": 0.02996826171875,
+          "n_favour_high": 12,
+          "capture_high": 0.16666666666666666
+        }
+      },
+      "n30_incumbent_family_only": {
+        "n_glasses": 30,
+        "realised_reference_family_census": {
+          "0": 24,
+          "1": 6
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 30
+        },
+        "menu_glass_independent_fraction": 1.0,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 1.0,
+          "low_softness_plane": 1.0
+        },
+        "endpoint_all_pairs": {
+          "n": 30,
+          "median_paired_diff": -3.7385690310225037,
+          "p_one_sided": 0.03836060781031847,
+          "n_favour_high": 21,
+          "median_err_high": 2.9996822452659604,
+          "median_err_low": 6.756304119928818,
+          "capture_high": 0.26666666666666666,
+          "capture_low": 0.13333333333333333,
+          "capture_chance": 0.09412132317597294
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 30,
+          "median_paired_diff": -3.7385690310225037,
+          "p_one_sided": 0.03836060781031847,
+          "n_favour_high": 21,
+          "capture_high": 0.26666666666666666
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 0,
+          "note": "too few to test"
+        }
+      },
+      "scaleup base_n1024_t007": {
+        "n_glasses": 60,
+        "realised_reference_family_census": {
+          "0": 37,
+          "1": 22,
+          "3": 1
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 59,
+          "(3, 10)": 1
+        },
+        "menu_glass_independent_fraction": 0.9833,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 0.48333333333333334,
+          "low_softness_plane": 0.5666666666666667
+        },
+        "endpoint_all_pairs": {
+          "n": 60,
+          "median_paired_diff": -2.8039778097863843,
+          "p_one_sided": 0.0016166468748717263,
+          "n_favour_high": 39,
+          "median_err_high": 4.09985853330395,
+          "median_err_low": 8.24756217157245,
+          "capture_high": 0.21666666666666667,
+          "capture_low": 0.11666666666666667,
+          "capture_chance": 0.09552556736565544
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 29,
+          "median_paired_diff": -3.1696749911659285,
+          "p_one_sided": 0.0027830135077238083,
+          "n_favour_high": 21,
+          "capture_high": 0.2413793103448276
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 31,
+          "median_paired_diff": -2.43828062840684,
+          "p_one_sided": 0.08167004492133856,
+          "n_favour_high": 18,
+          "capture_high": 0.1935483870967742
+        }
+      },
+      "scaleup size_n256": {
+        "n_glasses": 60,
+        "realised_reference_family_census": {
+          "0": 36,
+          "1": 24
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 60
+        },
+        "menu_glass_independent_fraction": 1.0,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 0.5333333333333333,
+          "low_softness_plane": 0.5166666666666667
+        },
+        "endpoint_all_pairs": {
+          "n": 60,
+          "median_paired_diff": -0.7198293060634731,
+          "p_one_sided": 0.02553894559273847,
+          "n_favour_high": 33,
+          "median_err_high": 2.4561593016629226,
+          "median_err_low": 3.674851069075786,
+          "capture_high": 0.38333333333333336,
+          "capture_low": 0.23333333333333334,
+          "capture_chance": 0.18910906709588277
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 32,
+          "median_paired_diff": 0.4205185990043816,
+          "p_one_sided": 0.22145906393416226,
+          "n_favour_high": 14,
+          "capture_high": 0.34375
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 28,
+          "median_paired_diff": -1.3496219301561818,
+          "p_one_sided": 0.02819337695837021,
+          "n_favour_high": 19,
+          "capture_high": 0.42857142857142855
+        }
+      },
+      "scaleup depth_t005": {
+        "n_glasses": 60,
+        "realised_reference_family_census": {
+          "0": 46,
+          "1": 14
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 60
+        },
+        "menu_glass_independent_fraction": 1.0,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 0.4,
+          "low_softness_plane": 0.5166666666666667
+        },
+        "endpoint_all_pairs": {
+          "n": 60,
+          "median_paired_diff": -1.4955304544650732,
+          "p_one_sided": 0.018610410792219315,
+          "n_favour_high": 37,
+          "median_err_high": 3.907599613798742,
+          "median_err_low": 6.339036524440301,
+          "capture_high": 0.31666666666666665,
+          "capture_low": 0.1,
+          "capture_chance": 0.09492585672391432
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 24,
+          "median_paired_diff": -3.2595943879648166,
+          "p_one_sided": 0.0005463361740112305,
+          "n_favour_high": 19,
+          "capture_high": 0.375
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 36,
+          "median_paired_diff": -0.021229088812249053,
+          "p_one_sided": 0.484528984001372,
+          "n_favour_high": 18,
+          "capture_high": 0.2777777777777778
+        }
+      },
+      "scaleup depth_t011": {
+        "n_glasses": 60,
+        "realised_reference_family_census": {
+          "0": 39,
+          "1": 20,
+          "5": 1
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 59,
+          "(5, 14)": 1
+        },
+        "menu_glass_independent_fraction": 0.9833,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 0.55,
+          "low_softness_plane": 0.4666666666666667
+        },
+        "endpoint_all_pairs": {
+          "n": 60,
+          "median_paired_diff": -3.326488144085779,
+          "p_one_sided": 0.004482721458804144,
+          "n_favour_high": 35,
+          "median_err_high": 4.675867544235929,
+          "median_err_low": 8.804681458784547,
+          "capture_high": 0.16666666666666666,
+          "capture_low": 0.08333333333333333,
+          "capture_chance": 0.09622368573397819
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 33,
+          "median_paired_diff": -4.925905626668634,
+          "p_one_sided": 0.0010429979301989079,
+          "n_favour_high": 24,
+          "capture_high": 0.21212121212121213
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 27,
+          "median_paired_diff": 0.5876592618364356,
+          "p_one_sided": 0.3481930270791054,
+          "n_favour_high": 11,
+          "capture_high": 0.1111111111111111
+        }
+      },
+      "scaleup depth_t035": {
+        "n_glasses": 60,
+        "realised_reference_family_census": {
+          "0": 28,
+          "1": 26,
+          "5": 2,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        },
+        "scanned_menu_census": {
+          "(0, 1)": 54,
+          "(5, 14)": 2,
+          "(2, 15)": 2,
+          "(3, 10)": 1,
+          "(4, 15)": 1
+        },
+        "menu_glass_independent_fraction": 0.9,
+        "target_in_reference_family_fraction": {
+          "high_softness_plane": 0.5,
+          "low_softness_plane": 0.48333333333333334
+        },
+        "endpoint_all_pairs": {
+          "n": 60,
+          "median_paired_diff": 0.15376161365329466,
+          "p_one_sided": 0.42122396016375974,
+          "n_favour_high": 30,
+          "median_err_high": 7.515461899717658,
+          "median_err_low": 7.993684721626302,
+          "capture_high": 0.05,
+          "capture_low": 0.1,
+          "capture_chance": 0.1071046132701932
+        },
+        "endpoint_target_in_ref_family": {
+          "n": 30,
+          "median_paired_diff": -0.5011205317987981,
+          "p_one_sided": 0.22608217131346464,
+          "n_favour_high": 16,
+          "capture_high": 0.06666666666666667
+        },
+        "endpoint_target_off_ref_family": {
+          "n": 30,
+          "median_paired_diff": 0.6163953406163074,
+          "p_one_sided": 0.6868268558755517,
+          "n_favour_high": 14,
+          "capture_high": 0.03333333333333333
+        }
+      }
+    }
+  },
+  "premise_check_parity_odd_result": {
+    "status": "COULD NOT VERIFY IN THIS REPOSITORY",
+    "what_was_looked_for": "the load-reversal result quoted as 'the failure plane is parity odd, retention 2 of 30 at chance, Rayleigh p = 0.92'",
+    "found": [
+      "The parity claim exists only as prose: audit/NATURE_MAIN_PUSH.md:6-7 asserts that reversing gamma 'shifts the shear band to a completely different plane', with no table, tolerance, family/offset decomposition or artifact path.",
+      "The reversal code is unfinished: scratch_parity_xy.py:17-29 and test_reverse_shear.py:12-21 both end in 'pass' with the comment 'aqs_shear assumes gamma runs from 0 to gamma_max. How to reverse?'.",
+      "No occurrence of 'retention 2 of 30' or 'Rayleigh p = 0.92' anywhere.",
+      "The only completed Rayleigh test is on the MARGINAL band phase of forward-shear bands: audit/amplifier_scout_bt.md:184-195 and amplifier_scout_bx.md:135-140 give Rbar = 0.1266, Rayleigh p = 0.62, KS vs uniform p = 0.52 over the 30 glasses, i.e. the incumbent band's OFFSET is uniform in the period. That is a statement about phase, not about load reversal."
+    ],
+    "consequence_for_this_audit": "None of the numbers reported here depend on the parity result. The orientation-lock measurement below is direct and self-contained. But the parity result should not be cited as established until the artifact is located, and it is the stated justification for treating the realised orientation as non-structural, so it is load-bearing for the FRAMING.",
+    "related_and_relevant": "audit/amplifier_scout_ch.md:212-228 shows the two lowest-index families are EXACTLY DEGENERATE in resolved shear under simple shear, so loading geometry supplies a two-element candidate set but does not single out (0,1). audit/amplifier_scout_cb.md:189-198 already argued this conclusion qualitatively -- 'the orientation prior is worth about one bit and is available from the cell and the applied strain alone ... the honest claim shrinks to given the orientation, structure predicts the offset' -- and was never promoted into the audit documents, where this is still open as caveat 4 of PLANE_SELECTION_RESULT.md. This audit supplies the missing numbers for that argument."
+  },
+  "verdict": {
+    "does_the_central_claim_survive_blind_orientation": "YES, IF THE CANDIDATE ORIENTATIONS COME FROM THE LOADING GEOMETRY RATHER THAN FROM A SEARCH",
+    "the_16_family_search_is_a_strawman": "The a-minus-c gap of +0.1494 is the leakage against a selector that searches all 16 stripe families the cell admits. That is not the relevant blind selector. Under simple shear the two lowest-index families are EXACTLY degenerate in resolved shear (audit/amplifier_scout_ch.md:212-228), so loading geometry alone supplies a TWO-element candidate set, and 29/30 map parents plus 292/300 scale-up glasses realise their band in one of those two. Searching the other 14 is searching orientations the physics never uses, and it costs +0.057 of rho for nothing.",
+    "survives": [
+      "THE DEFENSIBLE BLIND CONDITION (c7): argmax over the two loading-degenerate families, orientation chosen by structure, nothing about the realised band supplied. rho +0.1462 CI [+0.0685,+0.2190], RESOLVED, against the pointwise +0.0328 CI [-0.0238,+0.0881]. Paired two-family-blind minus pointwise +0.1134 CI [+0.0450,+0.1799], excludes zero. The codimension claim -- a plane read beats a point read -- survives with no per-glass orientation input. Residual leakage a minus c7 = +0.0923 CI [+0.0225,+0.1565], so 61 percent of the published rho is available blind.",
+      "A FIXED glass-independent (0,1) orientation does better still, +0.1934 CI [+0.0958,+0.2848], and retains essentially the whole published partial given incumbent distance, +0.0951 against +0.0984. Choosing (0,1) over (1,0) uses one bit of POPULATION information (23:6 empirically) rather than per-glass information; geometry alone makes the two degenerate, so this is a legitimately blind but data-informed prior.",
+      "The prospective campaign the paper leads with is ALREADY this blind selector. plane_selector_plane_scores.parquet contains exactly two distinct normal angles over all 30 glasses, 90.0 and 168.6901 deg, so the candidate orientations were glass-independent; the target orientation was picked by a cross-family argmax on structure; and the endpoint is scored in the TARGET plane's own family (planesel.py:1201-1208), needing no reference-band input. Its -2.7395 at p=0.0015 is therefore not an orientation-leakage artifact.",
+      "Blind SITE selection on the map costs nothing measurable at the endpoints the paper leads with: capture 0.4667 under every blind condition tested against 0.4667 sighted, chance 0.1778; median placement error 3.287 (16-family blind) and 3.355 (two-family blind) against 3.064 sighted; paired difference median 0.000, mean +0.151, p=0.79."
+    ],
+    "does_not_survive": [
+      "AN OPEN ORIENTATION SEARCH. Argmax over the full 16-family menu gives +0.0891 CI [+0.0289,+0.1466] and its edge over the pointwise null is NOT resolved: +0.0563 CI [-0.0029,+0.1152]. So if a referee insists the orientation be discovered rather than assumed, the plane read is not distinguishable from the point read the project calls null.",
+      "ANY STRUCTURAL RULE FOR CHOOSING THE ORIENTATION. All four tested are worse than a constant guess: hit rates 0.167 (softness-stripe harmonic, centred), 0.167 (band_axis-style raw weight), 0.200 (max score spread), 0.333 (max plane score), against 0.767 for always guessing the modal family. On the 7 glasses whose band left the modal family they score 0/7, 0/7, 1/7 and 3/7. Structure does not know the orientation.",
+      "THE READ IS STRICTLY ORIENTATION-LOCKED, measured twice with the family held fixed so period, site count and estimator are identical. Family (0,1): +0.2560 CI [+0.1488,+0.3493] on the 23 glasses whose band realised in it, -0.0123 CI [-0.1595,+0.1570] on the 7 where it did not. Family (1,0): +0.2215 CI [+0.0290,+0.4178] on its 6, -0.0440 CI [-0.0962,+0.0126] on the other 24. A wrong orientation is a clean null, -0.0335 CI [-0.0932,+0.0275]. Of the 16 menu families only the two that bands ever realise in carry any signal, and only in the glasses that realised in them. So the field does not contain the orientation; the orientation must be supplied."
+    ],
+    "what_to_write_in_the_paper": "State the orientation as an ASSUMED, loading-determined input, not as something the selector infers: the plane family is fixed a priori to the (0,1) stripe family, whose normal is the shear-gradient direction and which is the expected shear-band plane of simple shear. Report that this fixed choice is right in 23/30 glasses empirically, that the read resolves only in the family the band realises in, and that no structural rule tested improves on the fixed choice. The claim is then 'given the orientation, structure selects the OFFSET', which is exactly what the prospective campaign tests and is honest about what is being supplied.",
+    "leakage_relative_to_the_honest_baseline": "a minus fixed-orientation = +0.0451 CI [+0.0067,+0.0951]. But it is carried entirely by the 7 glasses whose band left the modal family (a and fixed are identical in the other 23), so with 7 informative pairs the Wilcoxon cannot resolve it (p=0.0625) and the interval should be treated as indicative.",
+    "interpretive_caveat_on_a_minus_c": "In the controllability map the OUTCOME chi is itself measured in the reference family, so conditions c and d are not only blinder predictors, they are predictors expressed in a different coordinate frame from the outcome. Part of the a-to-c drop is frame mismatch rather than missing information. This does not rescue the selector, because choosing the frame blind is exactly what no structural rule tested can do; and it does not affect the prospective campaign, whose endpoint is scored in the family it aimed at."
+  }
+}

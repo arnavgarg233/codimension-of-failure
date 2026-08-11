@@ -1,0 +1,29 @@
+{
+ "determinism_verdict": "VERIFIED",
+ "environment": {
+  "numpy": "2.4.6",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.14",
+  "scipy": "1.18.0"
+ },
+ "note": "run_meta differs only in tag and wall clock; the hashed payload excludes run_meta",
+ "payload_bytes_identical": true,
+ "payload_sha256_identical": true,
+ "producer_script": "/tmp/a071_pooled_softmax_20260805/pooled_softmax_producer.py",
+ "producer_script_sha256": "455827290c687aef1a6ff05d5ca01f681b827a6f2c997ef2d8937616e55115df",
+ "run1": {
+  "cwd": "/tmp/a071_pooled_softmax_20260805",
+  "payload_sha256": "7a3d58a199fff01c67c615c19f25353254c5628a23f5761c3a6ff7abf7854584",
+  "result_file": "run1_pooled_softmax_result.json",
+  "result_sha256": "4fb926cc0caa4b26b27d8af7ff86d5420446dd92965b15ea48b9ccf82abb77b8",
+  "wall_clock_seconds": 8.187
+ },
+ "run2": {
+  "cwd": "/tmp",
+  "payload_sha256": "7a3d58a199fff01c67c615c19f25353254c5628a23f5761c3a6ff7abf7854584",
+  "result_file": "run2_pooled_softmax_result.json",
+  "result_sha256": "351dbb2a4890d67b97f1529d4493f70784382ba5be45bead4ea9de454c2bc954",
+  "wall_clock_seconds": 8.463
+ }
+}

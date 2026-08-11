@@ -1,0 +1,2131 @@
+{
+  "task": "30-glass loading-parity campaign: does the shear band land on the same plane when the identical undeformed glass is sheared forward (gamma = +0.20) versus reversed (gamma = -0.20), and is peak stress or shear modulus more reproducible across the reversal?",
+  "analysis": {
+    "workdir": "/tmp/fleet_analysis",
+    "inputs": {
+      "runs_csv": 120,
+      "pairs_csv": 90,
+      "per_run_json": 120,
+      "parent_npz": 30,
+      "root": "/tmp/fleet_results/parity/parity"
+    },
+    "repository_modified": false,
+    "commits": 0,
+    "conventions_inherited_from": "/tmp/a071_parity_result.json (6-glass pilot)",
+    "scripts": [
+      "step1_inventory.py",
+      "step2_tables.py",
+      "step3_floor_retention.py",
+      "step4_sigma0.py",
+      "step5_modulus_worker.py",
+      "step6_strength.py",
+      "step7_power.py",
+      "step8_final.py"
+    ]
+  },
+  "detectable_effect_size_at_n_30": {
+    "stated_before_interpretation": true,
+    "plane_retention_proportion": {
+      "n": 30,
+      "chance_level": 0.09375,
+      "critical_count_at_one_sided_5pct": 7,
+      "true_rate_detectable_with_80pct_power": 0.28725000000000017,
+      "tightest_upper_bound_if_0_of_30_had_been_seen": 0.09503385285530419,
+      "same_bound_at_the_pilot_s_n_6": 0.39303776899708276
+    },
+    "paired_continuous": {
+      "min_detectable_dz": 0.5114971402445012,
+      "min_detectable_pearson_r": 0.4923558899736173,
+      "peak_stress_mde_absolute": 0.023475392766962033,
+      "shear_modulus_mde_absolute": 0.05038804778908981
+    },
+    "offset_distribution": {
+      "n": 26,
+      "sd_of_abs_du": 4.832851726987628,
+      "mde_on_mean_abs_du_vs_uniform_8.0": 2.655343036747901,
+      "reading": "a mean |du| below about 5.4 diameters (i.e. a 33% pull toward the forward plane) would have been detected against the uniform expectation of 8.0",
+      "rayleigh_R_needed_to_reject_uniformity_at_5pct": 0.3394414118220829,
+      "observed_R": 0.0557123996908759
+    },
+    "honest_reading": "n = 30 can (a) distinguish a true plane-retention rate of >= 0.30 from the 9.4% chance level, (b) resolve a paired forward-vs-reverse shift of 0.51 sd or larger, (c) detect a cross-glass correlation of 0.49 or larger, and (d) detect a 33% pull of the reverse plane toward the forward plane (mean |du| <= 5.4 against the uniform 8.0). It CANNOT resolve retention rates between chance and 0.30, nor a systematic parity-odd offset weaker than R = 0.34."
+  },
+  "arms_identified_from_the_data": {
+    "forward": {
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "max_abs_scalar_diff_vs_forward": {
+        "peak_stress": 0.0,
+        "drop_max": 0.0,
+        "overshoot": 0.0,
+        "ppr": 0.0,
+        "loc_frac": 0.0,
+        "loc_index": 0.0,
+        "flow_inhomog": 0.0,
+        "band_width": 0.0,
+        "band_snr": 0.0
+      },
+      "max_abs_du_int_forward_family": 0.0,
+      "max_abs_du_int_over_all_16_families": 0.0,
+      "n_family_label_equal_to_forward": 30
+    },
+    "reverse": {
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "max_abs_scalar_diff_vs_forward": {
+        "peak_stress": 0.08684340228300363,
+        "drop_max": 0.3950992008414873,
+        "overshoot": 0.3602757210156032,
+        "ppr": 0.2800583594193521,
+        "loc_frac": 0.3288859796124489,
+        "loc_index": 0.18669065777476973,
+        "flow_inhomog": 0.1554392896854605,
+        "band_width": 5.3755702899827575,
+        "band_snr": 8.915965755361345
+      },
+      "max_abs_du_int_forward_family": 15.72414878282769,
+      "max_abs_du_int_over_all_16_families": 15.964788054180595,
+      "n_family_label_equal_to_forward": 16
+    },
+    "repeat": {
+      "shift": [
+        0.0,
+        0.0
+      ],
+      "max_abs_scalar_diff_vs_forward": {
+        "peak_stress": 5.3918758347037965e-11,
+        "drop_max": 3.961894146087275e-10,
+        "overshoot": 9.078254814554043e-11,
+        "ppr": 1.4821144311838452e-11,
+        "loc_frac": 6.014577724755554e-12,
+        "loc_index": 9.31682508920062e-12,
+        "flow_inhomog": 4.774211026514763e-10,
+        "band_width": 2.3080417577148182e-09,
+        "band_snr": 2.494507711503502e-09
+      },
+      "max_abs_du_int_forward_family": 3.9822367625674815e-10,
+      "max_abs_du_int_over_all_16_families": 9.57761514541744e-09,
+      "n_family_label_equal_to_forward": 30
+    },
+    "trans": {
+      "shift": [
+        7.3,
+        11.7
+      ],
+      "max_abs_scalar_diff_vs_forward": {
+        "peak_stress": 5.482675424772765e-11,
+        "drop_max": 1.7287105080754372e-10,
+        "overshoot": 9.325756833433729e-11,
+        "ppr": 1.9788493066386081e-10,
+        "loc_frac": 4.948541576510479e-11,
+        "loc_index": 1.165880725295665e-10,
+        "flow_inhomog": 1.0305391651144191e-08,
+        "band_width": 0.46709648554813654,
+        "band_snr": 2.506381768796473e-09
+      },
+      "max_abs_du_int_forward_family": 3.9665692952439713e-10,
+      "max_abs_du_int_over_all_16_families": 7.655268063899712e-08,
+      "n_family_label_equal_to_forward": 30
+    },
+    "_verdict": {
+      "forward": "reference arm",
+      "repeat": "same-direction repeat: every scalar observable and every band offset reproduces forward to ~1e-10, i.e. an EXACT point-group symmetry (-I) of the parent re-sheared forward",
+      "trans": "same-direction translation control, shift (7.3, 11.7): rebins every particle in the cell list yet reproduces forward to ~1e-10",
+      "reverse": "the only arm that differs macroscopically; realised as the x-mirror of the parent sheared forward, which is the exact image of shearing the parent to gamma = -0.20"
+    }
+  },
+  "reproducibility_floor": {
+    "design": "two same-direction arms per glass: repeat = -I (180 deg rotation) and trans = pure translation by (7.3, 11.7). Both are EXACT point-group symmetries of the parent followed by an identical forward shear, so they bound determinism, not physical noise.",
+    "n_same_direction_pairs": 60,
+    "family_switches_among_same_direction_pairs": 0,
+    "determinism_floor_diameters_own_family": 3.9822367625674815e-10,
+    "determinism_floor_diameters_all_16_families": 7.655268063899712e-08,
+    "determinism_floor_by_arm": {
+      "repeat": 3.9822367625674815e-10,
+      "trans": 3.9665692952439713e-10
+    },
+    "median_abs_du_int_same_direction": 1.6298074001497298e-12,
+    "scalar_observable_floor": {
+      "peak_stress": {
+        "max_abs": 5.482675424772765e-11,
+        "median_abs": 1.6267542868320106e-13,
+        "max_rel": 1.4455469739038375e-10
+      },
+      "drop_max": {
+        "max_abs": 3.961894146087275e-10,
+        "median_abs": 3.5103309148354356e-12,
+        "max_rel": 6.912559667131765e-10
+      },
+      "overshoot": {
+        "max_abs": 9.325756833433729e-11,
+        "median_abs": 7.40102423790745e-13,
+        "max_rel": 2.3107940095039538e-10
+      },
+      "ppr": {
+        "max_abs": 1.9788493066386081e-10,
+        "median_abs": 2.699229728619912e-13,
+        "max_rel": 3.873119122312122e-10
+      },
+      "loc_frac": {
+        "max_abs": 4.948541576510479e-11,
+        "median_abs": 9.731104810839497e-14,
+        "max_rel": 2.5190509088019845e-10
+      },
+      "loc_index": {
+        "max_abs": 1.165880725295665e-10,
+        "median_abs": 1.2725931419765857e-13,
+        "max_rel": 3.681548971005061e-10
+      },
+      "flow_inhomog": {
+        "max_abs": 1.0305391651144191e-08,
+        "median_abs": 9.414424795295417e-11,
+        "max_rel": 1.5768426505431143e-08
+      },
+      "band_width": {
+        "max_abs": 0.46709648554813654,
+        "median_abs": 0.0015941669043240125,
+        "max_rel": 0.021863445823605245
+      },
+      "band_snr": {
+        "max_abs": 2.506381768796473e-09,
+        "median_abs": 2.0765611452588928e-12,
+        "max_rel": 3.4310651717399237e-10
+      },
+      "u_int": {
+        "max_abs": 3.98224120345958e-10,
+        "median_abs": 1.63069557856943e-12,
+        "max_rel": 1.6643944517883684e-10
+      }
+    },
+    "statistical_floor_calibration": {
+      "model": "sigma_du = c * (L/2pi) * sqrt(1/snr_a^2 + 1/snr_b^2)",
+      "c_hat_from_pilot_particle_bootstrap": 0.65335128814127,
+      "n_calibration_points": 6,
+      "per_point_c": [
+        0.6265068620509633,
+        0.626321375946862,
+        0.7147152412785331,
+        0.591176344909151,
+        0.6639070585966923,
+        0.7107829861571583
+      ],
+      "rel_rms_residual": 0.07014155385529361,
+      "pilot_bootstrap_sigma_du_range": [
+        0.5026801722985962,
+        0.6587205791263556
+      ]
+    },
+    "honest_limitation": "both floor arms are exact symmetries, so they measure determinism (1e-10) and validate the isometry pullback, but they are NOT independent physical samples: they do not bound how far the band moves under a small PHYSICAL perturbation. That control is still missing."
+  },
+  "strength_floor": {
+    "peak_stress": {
+      "same_direction_max_abs": 5.482675424772765e-11,
+      "same_direction_max_rel": 1.4455469739038375e-10,
+      "reverse_mean_rel": 0.08959790966198716,
+      "reverse_max_rel": 0.23154314846914373,
+      "reverse_shift_over_floor": 619820118.4705846
+    },
+    "shear_modulus": {
+      "same_direction_max_abs": 2.880486960066264e-10,
+      "same_direction_max_rel": 4.112054796816027e-11,
+      "reverse_mean_rel": 0.009879226282623303,
+      "reverse_max_rel": 0.12158228894398372,
+      "reverse_shift_over_floor": 240250355.8627869
+    }
+  },
+  "band_snr_audit": {
+    "project_threshold_min_snr": 3.0,
+    "band_snr_range_all_120_runs": [
+      3.344294836677823,
+      12.716665175765439
+    ],
+    "band_snr_quartiles_all_120": [
+      7.99088085893469,
+      10.306925268393215,
+      11.421240981095629
+    ],
+    "n_runs_below_threshold_in_own_argmax_family": 0,
+    "below_min_snr_flag_set_by_driver": 0,
+    "n_forward_reverse_pairs_unmeasurable_in_low_index_basis": 4,
+    "unmeasurable_glasses": [
+      {
+        "glass": 10,
+        "family_forward": "(0,1)",
+        "family_reverse": "(1,0)",
+        "best_common_family": "(0,1)",
+        "min_snr_best_common": 2.1027815464940733,
+        "band_snr_forward": 10.958424020187008,
+        "band_snr_reverse": 12.086154200032242
+      },
+      {
+        "glass": 12,
+        "family_forward": "(1,0)",
+        "family_reverse": "(0,1)",
+        "best_common_family": "(0,1)",
+        "min_snr_best_common": 2.4847701457772158,
+        "band_snr_forward": 12.256620044855534,
+        "band_snr_reverse": 11.898666460223547
+      },
+      {
+        "glass": 14,
+        "family_forward": "(1,0)",
+        "family_reverse": "(0,1)",
+        "best_common_family": "(0,1)",
+        "min_snr_best_common": 2.075956998668887,
+        "band_snr_forward": 7.552027939696407,
+        "band_snr_reverse": 12.546894876975763
+      },
+      {
+        "glass": 20,
+        "family_forward": "(1,0)",
+        "family_reverse": "(0,1)",
+        "best_common_family": "(1,0)",
+        "min_snr_best_common": 1.4729110228728914,
+        "band_snr_forward": 11.421240981086221,
+        "band_snr_reverse": 12.30900518861511
+      }
+    ],
+    "note": "every one of the 120 runs carries a significant band in its OWN argmax family (min SNR 3.34 > 3.0), so no run is unmeasured as a run. What can be unmeasured is the projection of one arm onto the OTHER arm's low-index family; those pairs are excluded from the offset distribution instead of being scored as switches."
+  },
+  "plane_retention": {
+    "definition_strict": "same argmax family AND |du| <= 1.5 diameters in that family (the frozen capture slab), pilot convention",
+    "strict_slab_1.5": {
+      "label": "strict, slab 1.5",
+      "k": 2,
+      "n": 30,
+      "rate": 0.06666666666666667,
+      "clopper_pearson_95": [
+        0.008178134460656307,
+        0.22073540152296187
+      ],
+      "wilson_95": [
+        0.018477023791270378,
+        0.2132345836261692
+      ],
+      "glass_bootstrap_95": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    "strict_grid_1.0": {
+      "label": "strict, grid 1.0",
+      "k": 2,
+      "n": 30,
+      "rate": 0.06666666666666667,
+      "clopper_pearson_95": [
+        0.008178134460656307,
+        0.22073540152296187
+      ],
+      "wilson_95": [
+        0.018477023791270378,
+        0.2132345836261692
+      ],
+      "glass_bootstrap_95": [
+        0.0,
+        0.16666666666666666
+      ]
+    },
+    "label_free_slab_1.5_measurable_only": {
+      "label": "label-free, slab 1.5",
+      "k": 3,
+      "n": 26,
+      "rate": 0.11538461538461539,
+      "clopper_pearson_95": [
+        0.02445807531796222,
+        0.3015404001075678
+      ],
+      "wilson_95": [
+        0.04003244623610612,
+        0.2897590321171364
+      ],
+      "glass_bootstrap_95": [
+        0.0,
+        0.2692307692307692
+      ]
+    },
+    "label_free_grid_1.0_measurable_only": {
+      "label": "label-free, grid 1.0",
+      "k": 3,
+      "n": 26,
+      "rate": 0.11538461538461539,
+      "clopper_pearson_95": [
+        0.02445807531796222,
+        0.3015404001075678
+      ],
+      "wilson_95": [
+        0.04003244623610612,
+        0.2897590321171364
+      ],
+      "glass_bootstrap_95": [
+        0.0,
+        0.23076923076923078
+      ]
+    },
+    "label_free_slab_1.5_all_30_treating_unmeasurable_as_retained_upper_bound": {
+      "label": "label-free upper bound",
+      "k": 7,
+      "n": 30,
+      "rate": 0.23333333333333334,
+      "clopper_pearson_95": [
+        0.09933786495801976,
+        0.4228365229782195
+      ],
+      "wilson_95": [
+        0.11792388144489496,
+        0.40928326158122164
+      ],
+      "glass_bootstrap_95": [
+        0.1,
+        0.4
+      ]
+    },
+    "chance_level_slab_1.5": 0.09375,
+    "chance_level_grid_1.0": 0.0625,
+    "n_measurable_in_low_index_basis": 26,
+    "chance_levels_derived": {
+      "label_free_slab_1.5": 0.09375,
+      "forward_family_marginal": {
+        "(0,1)": 0.8,
+        "(1,-1)": 0.0,
+        "(1,0)": 0.2
+      },
+      "reverse_family_marginal": {
+        "(0,1)": 0.7333333333333333,
+        "(1,-1)": 0.03333333333333333,
+        "(1,0)": 0.23333333333333334
+      },
+      "P_same_family_under_independence": 0.6333333333333333,
+      "observed_same_family_rate": 0.5333333333333333,
+      "family_concordance_vs_independence": "observed 16/30 = 0.533 against 0.633 expected if the reverse family were drawn independently from its own marginal: the reverse family carries no detectable memory of the forward family (binomial p = 0.26), and is if anything slightly ANTI-concordant",
+      "binom_p_same_family_vs_independence": 0.26090935970404106,
+      "strict_retention_chance_level": 0.059375,
+      "note": "the strict test requires BOTH the family and the offset, so its chance level is P(same family under independence) x 3/32 = 0.0594, not 3/32. The observed strict retention 2/30 = 0.067 sits on top of that chance level."
+    }
+  },
+  "family_switch": {
+    "raw_argmax": {
+      "label": "argmax family differs (all 30 glasses)",
+      "k": 14,
+      "n": 30,
+      "rate": 0.4666666666666667,
+      "clopper_pearson_95": [
+        0.283418079183537,
+        0.6567447618392659
+      ],
+      "wilson_95": [
+        0.30232388907699753,
+        0.638577003801267
+      ],
+      "glass_bootstrap_95": [
+        0.3,
+        0.6333333333333333
+      ]
+    },
+    "switch_glasses": [
+      0,
+      1,
+      3,
+      7,
+      8,
+      10,
+      12,
+      13,
+      14,
+      15,
+      18,
+      19,
+      20,
+      26
+    ],
+    "family_pairs": {
+      "(1,0)->(0,1)": 6,
+      "(0,1)->(1,0)": 7,
+      "(0,1)->(0,1)": 16,
+      "(0,1)->(1,-1)": 1
+    },
+    "decidable_subset": {
+      "label": "argmax family differs, restricted to glasses whose argmax label is decidable in BOTH arms (P_stable >= 0.95)",
+      "k": 7,
+      "n": 18,
+      "rate": 0.3888888888888889,
+      "clopper_pearson_95": [
+        0.17298585478975181,
+        0.6425487941069373
+      ],
+      "wilson_95": [
+        0.2030524657216362,
+        0.613809583977621
+      ],
+      "glass_bootstrap_95": [
+        0.16666666666666666,
+        0.6111111111111112
+      ]
+    },
+    "n_argmax_undecidable": 12,
+    "decidability_model": "SNR is amp/(one per-run noise scale), so the argmax margin z = (snr_1 - snr_2)/sqrt(2) is the z-score of the winner-take-all decision; P_stable = Phi(z)",
+    "decidability_calibration_vs_pilot_particle_bootstrap": [
+      {
+        "glass": 0,
+        "arm": "forward",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9999950204232985
+      },
+      {
+        "glass": 0,
+        "arm": "reverse",
+        "P_stable_pilot_bootstrap": 0.6075,
+        "P_stable_est": 0.6465149974394058
+      },
+      {
+        "glass": 1,
+        "arm": "forward",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9005787603144633
+      },
+      {
+        "glass": 1,
+        "arm": "reverse",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9999998559578063
+      },
+      {
+        "glass": 2,
+        "arm": "forward",
+        "P_stable_pilot_bootstrap": 0.857,
+        "P_stable_est": 0.7799953137909255
+      },
+      {
+        "glass": 2,
+        "arm": "reverse",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9999913077979983
+      },
+      {
+        "glass": 3,
+        "arm": "forward",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9999999942422862
+      },
+      {
+        "glass": 3,
+        "arm": "reverse",
+        "P_stable_pilot_bootstrap": 0.7815,
+        "P_stable_est": 0.6095141897224834
+      },
+      {
+        "glass": 4,
+        "arm": "forward",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.999951076016111
+      },
+      {
+        "glass": 4,
+        "arm": "reverse",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.999999994553084
+      },
+      {
+        "glass": 5,
+        "arm": "forward",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9999918867493216
+      },
+      {
+        "glass": 5,
+        "arm": "reverse",
+        "P_stable_pilot_bootstrap": 1.0,
+        "P_stable_est": 0.9999520888521941
+      }
+    ]
+  },
+  "offsets": {
+    "basis": "u = r0 . (p,q) in the UNDEFORMED parent frame, period exactly L = 32 for every family; differences wrapped to [-16, +16). The family is chosen per glass as the low-index PARITY-MAP FIXED POINT ((0,1) or (1,0)) in which the WEAKER arm is strongest, so the argmax label is never invoked.",
+    "n_glasses_measurable": 26,
+    "n_glasses_excluded_unmeasurable": 4,
+    "du_wrapped": {
+      "0": -14.295316626993632,
+      "1": 6.215262863235019,
+      "2": 11.858823349303762,
+      "3": -3.762716164722601,
+      "4": 1.9670563989376966,
+      "5": -4.161614003838292,
+      "6": -10.353323243345358,
+      "7": -10.919747052525771,
+      "8": 8.485230051681853,
+      "9": 8.170215736216235,
+      "11": -0.3735876179250788,
+      "13": -14.824019200630715,
+      "15": 11.074940149448572,
+      "16": -13.297498625459106,
+      "17": -4.29625285788638,
+      "18": -0.46672301130303495,
+      "19": -1.8051832696251608,
+      "21": 11.142161548498528,
+      "22": 11.231184106425065,
+      "23": -8.890332672350915,
+      "24": 7.608636257432465,
+      "25": 1.5876810817102793,
+      "26": -8.95699011754881,
+      "27": -0.6624347429049742,
+      "28": -3.4334790954331673,
+      "29": 15.72414878282769
+    },
+    "family_used": {
+      "0": "(1,0)",
+      "1": "(1,0)",
+      "2": "(0,1)",
+      "3": "(0,1)",
+      "4": "(0,1)",
+      "5": "(0,1)",
+      "6": "(0,1)",
+      "7": "(0,1)",
+      "8": "(0,1)",
+      "9": "(0,1)",
+      "11": "(0,1)",
+      "13": "(1,0)",
+      "15": "(1,0)",
+      "16": "(0,1)",
+      "17": "(0,1)",
+      "18": "(1,0)",
+      "19": "(0,1)",
+      "21": "(0,1)",
+      "22": "(0,1)",
+      "23": "(0,1)",
+      "24": "(0,1)",
+      "25": "(0,1)",
+      "26": "(0,1)",
+      "27": "(0,1)",
+      "28": "(0,1)",
+      "29": "(0,1)"
+    },
+    "abs_du_summary": {
+      "mean": 7.521713793392698,
+      "median": 8.327722893949044,
+      "sd": 4.832851726987628,
+      "quartiles": [
+        3.5157883627555258,
+        8.327722893949044,
+        11.12535619873604
+      ],
+      "min": 0.3735876179250788,
+      "max": 15.72414878282769,
+      "mean_glass_bootstrap_95": [
+        5.685362289915557,
+        9.350061961342742
+      ],
+      "median_glass_bootstrap_95": [
+        4.02948451130449,
+        10.919747052525771
+      ],
+      "uniform_chance_mean_abs_du": 8.0,
+      "n_within_capture_slab_1.5": 3,
+      "n_within_2": 6,
+      "n_beyond_4": 18
+    },
+    "n_sigma_summary": {
+      "values": {
+        "0": 19.183989731682864,
+        "1": 9.669439042188973,
+        "2": 20.04343777147572,
+        "3": 6.309426685942503,
+        "4": 3.976359036685877,
+        "5": 7.700090536868369,
+        "6": 26.43209097587857,
+        "7": 12.362952353663692,
+        "8": 12.428659653062327,
+        "9": 20.84966802245154,
+        "11": 0.683530779413348,
+        "13": 11.845440363694701,
+        "15": 14.594979544418207,
+        "16": 24.78319098693427,
+        "17": 8.828108416741344,
+        "18": 0.5660166060931866,
+        "19": 1.9643854770901537,
+        "21": 24.12674095801983,
+        "22": 19.019195220554618,
+        "23": 19.996479334757005,
+        "24": 13.545641359232409,
+        "25": 3.707885857794196,
+        "26": 12.521034879468356,
+        "27": 1.5247868504727424,
+        "28": 6.989714408366153,
+        "29": 15.246514385298703
+      },
+      "min": 0.5660166060931866,
+      "median": 12.39580600336301,
+      "n_below_3_sigma": 4
+    },
+    "circular_stats": {
+      "n": 26,
+      "R": 0.0557123996908759,
+      "mean_offset": -1.2134161828947252,
+      "rayleigh_p": 0.922469783643212,
+      "R_expected_if_random": 0.19611613513818404
+    },
+    "circular_stats_all_30_in_(0,1)": {
+      "n": 30,
+      "R": 0.17336983977904039,
+      "mean_offset": 0.5101994244000551,
+      "rayleigh_p": 0.40587378570857247,
+      "R_expected_if_random": 0.18257418583505536
+    },
+    "ks_test_vs_uniform_on_period_32": {
+      "p": 0.9495819254997049,
+      "note": "H0: wrapped offset uniform on the cell; a retained plane would pile up at 0 and reject this strongly in the other direction"
+    },
+    "sign_test_du_symmetric_about_zero": {
+      "n_positive": 11,
+      "n": 26,
+      "binom_p": 0.557197093963623
+    },
+    "wilcoxon_abs_du_vs_capture_slab": {
+      "p_greater_than_1.5": 2.041459083557129e-06
+    }
+  },
+  "strength": {
+    "how_a_continuous_quantity_was_made_comparable_to_a_categorical_one": "TWO devices, both per-glass and both on the 0-1 / dimensionless scale the plane result already lives on.\n(1) NEAREST-NEIGHBOUR SELF-MATCH. For each glass, is that glass's OWN reverse-arm value the closest of all 30 reverse-arm values to its forward value? This is exactly the question 'did the band stay where the glass put it', asked of a number instead of a label. It is unit-free, it needs no arbitrary tolerance, its chance level is 1/30 = 0.033 for every observable, and the independent unit is still the glass. The mean self-match RANK (chance 15.5) is reported beside the top-1 rate because rank is far more powerful at n = 30 than a top-1 hit rate.\n(2) DISCRIMINABILITY RATIO. Mean within-glass forward-vs-reverse shift divided by the between-glass sd of the same observable. 0 means loading direction is irrelevant, ~0.87 is what an unrelated draw gives for a quantity uniform on the cell. This is the continuous analogue of 'retained / relocated' and it is what makes 'structure fixes X' a quantitative claim.\nNeither device uses the capture slab, which has no meaning for a stress.",
+    "paired_agreement": {
+      "peak_stress_raw": {
+        "n": 30,
+        "mean_forward": 0.39635373003038105,
+        "mean_reverse": 0.3928192870103064,
+        "pearson_r": 0.8018519773392303,
+        "pearson_p": 1.0013702959585605e-07,
+        "pearson_r_95ci": [
+          0.6134097654373648,
+          0.9038835410728321
+        ],
+        "spearman_rho": 0.7948832035595106,
+        "spearman_p": 1.5510295071029635e-07,
+        "paired_t_p": 0.6762776998472915,
+        "wilcoxon_p": 0.685047073289752,
+        "within_glass_signed_rel_shift_mean": -0.010627222970385822,
+        "within_glass_signed_rel_shift_95ci": [
+          -0.049510675507695605,
+          0.028666965997828312
+        ],
+        "within_glass_abs_rel_shift_mean": 0.08962958505706493,
+        "within_glass_abs_rel_shift_mean_95ci": [
+          0.0678498234336424,
+          0.1128356943992693
+        ],
+        "within_glass_abs_rel_shift_median": 0.07441520292711873,
+        "within_glass_abs_rel_shift_max": 0.21396638692224976,
+        "between_glass_cv_of_glass_mean": 0.1741105452114862,
+        "between_glass_sd_of_glass_mean": 0.06870167213157378,
+        "within_glass_sd_of_one_arm": 0.0323517795820555,
+        "sd_within_over_sd_between": 0.47090236057278334,
+        "icc_style_r_predicted_from_variances": 0.8184987037693965,
+        "r_is_driven_by_between_glass_spread_check": "Pearson r for a 2-arm paired design tracks sd_between^2/(sd_between^2+sd_within^2); the predicted value is reported beside the measured one so a large r cannot be read as within-glass agreement on its own"
+      },
+      "peak_stress_rise_offset_corrected": {
+        "n": 30,
+        "mean_forward": 0.395552464488292,
+        "mean_reverse": 0.3936205525523954,
+        "pearson_r": 0.5410585080522148,
+        "pearson_p": 0.0020197019377659435,
+        "pearson_r_95ci": [
+          0.20105649997816677,
+          0.7750892430125742
+        ],
+        "spearman_rho": 0.49321468298109006,
+        "spearman_p": 0.005615419837793288,
+        "paired_t_p": 0.888976415078501,
+        "wilcoxon_p": 0.7151329666376114,
+        "within_glass_signed_rel_shift_mean": -0.005656890044409099,
+        "within_glass_signed_rel_shift_95ci": [
+          -0.07092660587231331,
+          0.060214711637147776
+        ],
+        "within_glass_abs_rel_shift_mean": 0.14298685460261967,
+        "within_glass_abs_rel_shift_mean_95ci": [
+          0.10505310657621808,
+          0.1848898143915486
+        ],
+        "within_glass_abs_rel_shift_median": 0.11554535451012254,
+        "within_glass_abs_rel_shift_max": 0.41023224598827684,
+        "between_glass_cv_of_glass_mean": 0.1741105452114862,
+        "between_glass_sd_of_glass_mean": 0.06870167213157378,
+        "within_glass_sd_of_one_arm": 0.0510479965990208,
+        "sd_within_over_sd_between": 0.743038633779632,
+        "icc_style_r_predicted_from_variances": 0.644285722117113,
+        "r_is_driven_by_between_glass_spread_check": "Pearson r for a 2-arm paired design tracks sd_between^2/(sd_between^2+sd_within^2); the predicted value is reported beside the measured one so a large r cannot be read as within-glass agreement on its own"
+      },
+      "shear_modulus": {
+        "n": 30,
+        "mean_forward": 6.929768767809553,
+        "mean_reverse": 6.945843461958068,
+        "pearson_r": 0.9964291456932663,
+        "pearson_p": 1.3131017701005972e-31,
+        "pearson_r_95ci": [
+          0.9952950905150634,
+          0.9989093798986756
+        ],
+        "spearman_rho": 0.9955506117908787,
+        "spearman_p": 2.8403636726651054e-30,
+        "paired_t_p": 0.378810001844638,
+        "wilcoxon_p": 0.6408254038542509,
+        "within_glass_signed_rel_shift_mean": 0.004079796305081204,
+        "within_glass_signed_rel_shift_95ci": [
+          -0.001782492834369248,
+          0.013070906079810696
+        ],
+        "within_glass_abs_rel_shift_mean": 0.009645048773993381,
+        "within_glass_abs_rel_shift_mean_95ci": [
+          0.004790204334309819,
+          0.01787705704884298
+        ],
+        "within_glass_abs_rel_shift_median": 0.0037516893484206715,
+        "within_glass_abs_rel_shift_max": 0.11461472842941316,
+        "between_glass_cv_of_glass_mean": 0.1410417483423256,
+        "between_glass_sd_of_glass_mean": 0.9785203041032904,
+        "within_glass_sd_of_one_arm": 0.04869749371809745,
+        "sd_within_over_sd_between": 0.04976646219183312,
+        "icc_style_r_predicted_from_variances": 0.9975294181328944,
+        "r_is_driven_by_between_glass_spread_check": "Pearson r for a 2-arm paired design tracks sd_between^2/(sd_between^2+sd_within^2); the predicted value is reported beside the measured one so a large r cannot be read as within-glass agreement on its own"
+      },
+      "band_plane_offset_common_(0,1)": {
+        "n": 30,
+        "within_glass_abs_shift_mean": 6.806810922769304,
+        "within_glass_abs_shift_mean_95ci": [
+          5.225559675402733,
+          8.417083758615323
+        ],
+        "between_glass_sd": 9.237604307034013,
+        "between_glass_sd_note": "uniform on the cell",
+        "within_over_between": 0.7368588972344516,
+        "pearson_r": null
+      }
+    },
+    "identifiability": {
+      "rule": "nearest-neighbour self-match: for each glass, is the reverse-arm value of THAT glass the closest of all 30 reverse-arm values to its own forward value? This turns any continuous observable into the same 0/1 per-glass outcome as 'did the band stay in its family', with the same chance level 1/30 = 0.033 and the same independent unit, so structure-fixes-strength and structure-plus-loading-fixes-location are read off one scale.",
+      "peak_stress_raw": {
+        "n": 30,
+        "n_self_matched": 2,
+        "rate": 0.06666666666666667,
+        "chance": 0.03333333333333333,
+        "wilson_95": [
+          0.018477023791270378,
+          0.2132345836261692
+        ],
+        "glass_bootstrap_95": [
+          0.0,
+          0.16666666666666666
+        ],
+        "binomial_p_vs_chance": 0.2642058864056889,
+        "mean_rank_of_self_match": 9.166666666666666,
+        "mean_rank_expected_by_chance": 15.5,
+        "median_rank_of_self_match": 8.0
+      },
+      "peak_stress_rise_offset_corrected": {
+        "n": 30,
+        "n_self_matched": 2,
+        "rate": 0.06666666666666667,
+        "chance": 0.03333333333333333,
+        "wilson_95": [
+          0.018477023791270378,
+          0.2132345836261692
+        ],
+        "glass_bootstrap_95": [
+          0.0,
+          0.16666666666666666
+        ],
+        "binomial_p_vs_chance": 0.2642058864056889,
+        "mean_rank_of_self_match": 11.233333333333333,
+        "mean_rank_expected_by_chance": 15.5,
+        "median_rank_of_self_match": 8.5
+      },
+      "band_plane_offset_common_(0,1)": {
+        "n": 30,
+        "n_self_matched": 2,
+        "rate": 0.06666666666666667,
+        "chance": 0.03333333333333333,
+        "wilson_95": [
+          0.018477023791270378,
+          0.2132345836261692
+        ],
+        "glass_bootstrap_95": [
+          0.0,
+          0.16666666666666666
+        ],
+        "binomial_p_vs_chance": 0.2642058864056889,
+        "mean_rank_of_self_match": 13.8,
+        "mean_rank_expected_by_chance": 15.5,
+        "median_rank_of_self_match": 14.0
+      },
+      "shear_modulus": {
+        "n": 30,
+        "n_self_matched": 17,
+        "rate": 0.5666666666666667,
+        "chance": 0.03333333333333333,
+        "wilson_95": [
+          0.3919730700081361,
+          0.7262251442353347
+        ],
+        "glass_bootstrap_95": [
+          0.4,
+          0.7333333333333333
+        ],
+        "binomial_p_vs_chance": 6.1201920451047524e-18,
+        "mean_rank_of_self_match": 1.6666666666666667,
+        "mean_rank_expected_by_chance": 15.5,
+        "median_rank_of_self_match": 1.0
+      },
+      "band_plane_best_common_family_measurable_only": {
+        "n": 26,
+        "n_self_matched": 1,
+        "rate": 0.038461538461538464,
+        "chance": 0.038461538461538464,
+        "wilson_95": [
+          0.006821984993543473,
+          0.18892778903034757
+        ],
+        "glass_bootstrap_95": [
+          0.0,
+          0.11538461538461539
+        ],
+        "binomial_p_vs_chance": 0.639310767063496,
+        "mean_rank_of_self_match": 13.076923076923077,
+        "mean_rank_expected_by_chance": 13.5,
+        "median_rank_of_self_match": 14.0
+      }
+    },
+    "self_match_rank_permutation_tests": {
+      "shear_modulus": {
+        "mean_self_match_rank": 1.6666666666666667,
+        "chance": 15.5,
+        "median_self_match_rank": 1.0,
+        "n_rank_1": 17,
+        "null_mean": 15.491608333333332,
+        "null_sd": 1.4054234461207495,
+        "z": -9.836851452013468,
+        "permutation_p_lower": 4.999750012499375e-05,
+        "n_perm": 20000
+      },
+      "peak_stress_raw": {
+        "mean_self_match_rank": 9.166666666666666,
+        "chance": 15.5,
+        "median_self_match_rank": 8.0,
+        "n_rank_1": 2,
+        "null_mean": 15.489243333333334,
+        "null_sd": 1.3893929262977747,
+        "z": -4.550603754341854,
+        "permutation_p_lower": 4.999750012499375e-05,
+        "n_perm": 20000
+      },
+      "peak_stress_rise_offset_corrected": {
+        "mean_self_match_rank": 11.233333333333333,
+        "chance": 15.5,
+        "median_self_match_rank": 8.5,
+        "n_rank_1": 2,
+        "null_mean": 15.493748333333334,
+        "null_sd": 1.376066933613801,
+        "z": -3.096081226813132,
+        "permutation_p_lower": 0.0012999350032498376,
+        "n_perm": 20000
+      },
+      "band_plane_common_(0,1)_all_30": {
+        "mean_self_match_rank": 13.8,
+        "chance": 15.5,
+        "median_self_match_rank": 14.0,
+        "n_rank_1": 2,
+        "null_mean": 15.484623333333333,
+        "null_sd": 1.5705731097649922,
+        "z": -1.0726169465523359,
+        "permutation_p_lower": 0.14444277786110696,
+        "n_perm": 20000
+      },
+      "band_plane_best_common_family_measurable_26": {
+        "mean_self_match_rank": 13.076923076923077,
+        "chance": 13.5,
+        "median_self_match_rank": 14.0,
+        "n_rank_1": 1,
+        "null_mean": 13.512503846153844,
+        "null_sd": 1.5008898495901786,
+        "z": -0.2902150143461255,
+        "permutation_p_lower": 0.3941802909854507,
+        "n_perm": 20000
+      }
+    },
+    "discriminability_ratio": {
+      "peak_stress_raw": {
+        "mean_abs_within_glass_reversal_shift": 0.0365050740988574,
+        "between_glass_sd": 0.06870167213157378,
+        "shift_in_units_of_between_glass_sd": 0.5313564134064281,
+        "ci95": [
+          0.3953493808553198,
+          0.673684470066246
+        ]
+      },
+      "peak_stress_rise_offset_corrected": {
+        "mean_abs_within_glass_reversal_shift": 0.057601495884297665,
+        "between_glass_sd": 0.06870167213157378,
+        "shift_in_units_of_between_glass_sd": 0.8384293147040489,
+        "ci95": [
+          0.6107461493007289,
+          1.0862579877479333
+        ]
+      },
+      "shear_modulus": {
+        "mean_abs_within_glass_reversal_shift": 0.05494923740126576,
+        "between_glass_sd": 0.9785203041032904,
+        "shift_in_units_of_between_glass_sd": 0.05615543915731098,
+        "ci95": [
+          0.03354620068134852,
+          0.09053037813289357
+        ]
+      },
+      "band_plane_offset_common_(0,1)": {
+        "mean_abs_within_glass_reversal_shift": 6.806810922769304,
+        "between_glass_sd": 9.237604307034013,
+        "shift_in_units_of_between_glass_sd": 0.7368588972344516,
+        "ci95": [
+          0.5650244599866575,
+          0.9078020444934806
+        ]
+      }
+    },
+    "dissociation_tests_paired_on_the_same_30_glasses": {
+      "shear_modulus_vs_plane": {
+        "n_a_only": 15,
+        "n_b_only": 0,
+        "n_both": 2,
+        "n_neither": 13,
+        "mcnemar_exact_p": 6.103515625e-05
+      },
+      "shear_modulus_vs_peak_stress": {
+        "n_a_only": 15,
+        "n_b_only": 0,
+        "n_both": 2,
+        "n_neither": 13,
+        "mcnemar_exact_p": 6.103515625e-05
+      },
+      "peak_stress_vs_plane": {
+        "n_a_only": 2,
+        "n_b_only": 2,
+        "n_both": 0,
+        "n_neither": 26,
+        "mcnemar_exact_p": 1.0
+      },
+      "paired_wilcoxon_on_per_glass_normalised_shift": {
+        "shear_modulus_vs_peak_stress_p": 9.98377799987793e-07,
+        "shear_modulus_vs_plane_p": 5.587935447692871e-09,
+        "peak_stress_vs_plane_p": 0.034536734223365784,
+        "median_normalised_shift": {
+          "shear_modulus": 0.029319692391600184,
+          "peak_stress": 0.4462933426429051,
+          "band_plane": 0.8419257315716691
+        }
+      }
+    }
+  },
+  "traps_checked": {
+    "trap_1_per_parent_constant": {
+      "check": "groupby(glass).nunique() on every column of runs.csv, then a numeric-tolerance version, before any between-arm comparison",
+      "columns_constant_within_glass": [
+        "L",
+        "T_prep",
+        "band_field_source",
+        "below_min_snr",
+        "dgamma",
+        "flow_window_hi",
+        "flow_window_lo",
+        "ftol",
+        "gamma_field",
+        "gamma_max",
+        "n",
+        "n_unconverged",
+        "parent_seed",
+        "ref_gamma"
+      ],
+      "the_real_hazard_here": "no column is literally constant across the 4 arms, but 3 of the 4 arms are EXACT symmetries: forward, repeat and trans agree to 5e-11 on peak_stress, 4e-11 on shear modulus and 4e-10 on the band offset. They are ONE measurement replicated three times, not three samples. The design therefore carries n = 30 paired forward-vs-reverse contrasts, not 120 runs and not 90 pairs; every interval in this file uses the glass as the unit.",
+      "consequence_for_the_pilot_s_strength_hint": "the 6-glass pilot's peak-stress evidence, 'scalar_observables_are_isometry_invariant_rel_err: peak_stress 4.9e-12', is an ISOMETRY-invariance number measured on the repeat/trans arms. It is a tautology of the exact symmetry and carries NO information about load reversal. The actual forward-vs-reverse peak-stress shift is 9.0%, i.e. 2e10 times larger. The pilot's genuine reversal evidence was the shear modulus (0.4-1.2% on 5 glasses), which this campaign confirms at 0.96% on 30.",
+      "per_column_detail": {
+        "peak_stress": {
+          "nunique_within_glass_raw": 4,
+          "n_effectively_distinct_values_per_glass_at_1e-9_rel": 2,
+          "max_spread_across_the_three_SAME_DIRECTION_arms": 5.482675424772765e-11,
+          "max_abs_forward_minus_reverse": 0.08684340228300363,
+          "ratio_reverse_shift_to_symmetry_floor": 1583960303.2237303,
+          "verdict": "forward/repeat/trans are ONE measurement (exact symmetries, agree to ~1e-10); only forward-vs-reverse is a real contrast, so n = 30 paired observations, not 120",
+          "between_glass_sd_of_arm_mean": 0.06812295443873151,
+          "mean_within_glass_sd_all_4_arms": 0.018252537048658132
+        },
+        "drop_max": {
+          "nunique_within_glass_raw": 4,
+          "n_effectively_distinct_values_per_glass_at_1e-9_rel": 2,
+          "max_spread_across_the_three_SAME_DIRECTION_arms": 3.961894146087275e-10,
+          "max_abs_forward_minus_reverse": 0.3950992008414873,
+          "ratio_reverse_shift_to_symmetry_floor": 997248251.1469499,
+          "verdict": "forward/repeat/trans are ONE measurement (exact symmetries, agree to ~1e-10); only forward-vs-reverse is a real contrast, so n = 30 paired observations, not 120",
+          "between_glass_sd_of_arm_mean": 0.08756290004521575,
+          "mean_within_glass_sd_all_4_arms": 0.055041302345357486
+        },
+        "overshoot": {
+          "nunique_within_glass_raw": 4,
+          "n_effectively_distinct_values_per_glass_at_1e-9_rel": 2,
+          "max_spread_across_the_three_SAME_DIRECTION_arms": 9.325756833433729e-11,
+          "max_abs_forward_minus_reverse": 0.3602757210156032,
+          "ratio_reverse_shift_to_symmetry_floor": 3863233059.262068,
+          "verdict": "forward/repeat/trans are ONE measurement (exact symmetries, agree to ~1e-10); only forward-vs-reverse is a real contrast, so n = 30 paired observations, not 120",
+          "between_glass_sd_of_arm_mean": 0.10890174053860788,
+          "mean_within_glass_sd_all_4_arms": 0.056480868454236166
+        },
+        "band_u_int": {
+          "nunique_within_glass_raw": 4,
+          "n_effectively_distinct_values_per_glass_at_1e-9_rel": 2,
+          "max_spread_across_the_three_SAME_DIRECTION_arms": 3.98224120345958e-10,
+          "max_abs_forward_minus_reverse": 30.015229215757458,
+          "ratio_reverse_shift_to_symmetry_floor": 75372705173.36235,
+          "verdict": "forward/repeat/trans are ONE measurement (exact symmetries, agree to ~1e-10); only forward-vs-reverse is a real contrast, so n = 30 paired observations, not 120",
+          "between_glass_sd_of_arm_mean": 7.160811535092245,
+          "mean_within_glass_sd_all_4_arms": 5.094929064240644
+        },
+        "shear_modulus": {
+          "nunique_within_glass_raw": 4,
+          "n_effectively_distinct_values_per_glass_at_1e-9_rel": 2,
+          "max_spread_across_the_three_SAME_DIRECTION_arms": 2.880486960066264e-10,
+          "max_abs_forward_minus_reverse": 0.4629902941128523,
+          "ratio_reverse_shift_to_symmetry_floor": 1607333414.5633538,
+          "verdict": "forward/repeat/trans are ONE measurement (exact symmetries, agree to ~1e-10); only forward-vs-reverse is a real contrast, so n = 30 paired observations, not 120",
+          "between_glass_sd_of_arm_mean": 0.9921153186972476,
+          "mean_within_glass_sd_all_4_arms": 0.02747461870080237
+        }
+      }
+    },
+    "trap_2_baseline_minus_result": {
+      "definitions_read_from_source": {
+        "peak_stress": "float(np.nanmax(aqs['sigma_xy']))  -- RAW peak, no offset",
+        "rise": "peak - sigma_xy(0)   (a071/phenotype.py:667-669)",
+        "drop_max": "max single-step drop / rise",
+        "overshoot": "(peak - flow_stress) / rise",
+        "shear_modulus": "LSQ slope of (sigma_xy - sigma_xy[0]) vs gamma over gamma <= 0.005 -- ALREADY offset-free (a071/shear.py:125)"
+      },
+      "why_it_matters": "the reverse arm is the x-mirror of the parent, under which sigma_xy -> -sigma_xy, so its zero-strain baseline is -sigma_0. peak_f - peak_r = (rise_f - rise_r) + 2*sigma_0: a raw peak-stress difference mixes the strength difference with twice the parent's quenched residual shear stress, and drop_max / overshoot additionally carry a DENOMINATOR that differs between the arms.",
+      "sigma_0_verification": {
+        "source": "recomputed from the parent npz; matches a071.kernels.energy_forces_stress to 3.0e-15 relative",
+        "mirror_identity_sigma_xy_0_reverse_equals_minus_sigma_0": {
+          "max_abs_err": 4.0245584642661925e-16,
+          "max_abs_err_forward": 2.636779683484747e-16
+        },
+        "range": [
+          -0.04969933373980051,
+          0.05336620266861705
+        ],
+        "mean_abs": 0.01986494913461544,
+        "mean_abs_as_fraction_of_mean_peak": 0.0501192435683468
+      },
+      "peak_f_minus_peak_r": {
+        "mean": 0.0035344430200745865,
+        "sd": 0.04589545262313791,
+        "mean_abs": 0.0365050740988574
+      },
+      "is_it_just_2_sigma_0": {
+        "fraction_of_variance_of_(peak_f - peak_r)_explained_by_2*sigma_0": -1.6819534469938873,
+        "regression_of_(peak_f-peak_r)_on_sigma_0": {
+          "slope": -0.3719263041396698,
+          "intercept": 0.0038324547517782303,
+          "r": -0.20579353063506894,
+          "p": 0.27526750315333764,
+          "slope_expected_if_rise_is_direction_independent": 2.0,
+          "slope_95ci": [
+            -1.0270230121668718,
+            0.28317040388753206
+          ]
+        },
+        "residual_after_removing_2*sigma_0_mean_abs": 0.05760149588429766
+      },
+      "denominator_warning_drop_max_overshoot": {
+        "rise_forward_mean": 0.395552464488292,
+        "rise_reverse_mean": 0.3936205525523954,
+        "max_abs_rel_difference_of_the_two_denominators": 0.4208033096198332,
+        "note": "drop_max and overshoot are therefore NOT clean strength comparisons across the reversal; they are reported but not used for the dissociation."
+      },
+      "follow_through": {
+        "identity": "peak_f - peak_r = (rise_f - rise_r) + 2*sigma_0",
+        "regression_slope_of_(peak_f-peak_r)_on_sigma_0": -0.3719263041396698,
+        "regression_slope_of_(rise_f-rise_r)_on_sigma_0": -2.37192630413967,
+        "slope_95ci_rise": [
+          -3.0270230121668718,
+          -1.7168295961124682
+        ],
+        "p_rise": 1.0127115062002012e-07,
+        "mean_abs_peak_difference": 0.0365050740988574,
+        "mean_abs_rise_difference": 0.057601495884297665,
+        "verdict": "the decomposition does NOT go the way the shape suggests. The rise above the glass's own residual stress is strongly ANTI-correlated with sigma_0 (slope -2.37, p = 3e-13), i.e. it almost exactly cancels the 2*sigma_0 term, so the ABSOLUTE peak shear stress is the direction-robust quantity and the baseline-subtracted rise is the fragile one. Subtracting the baseline 'to be safe' would have made the agreement 58% WORSE (mean |diff| 0.0365 -> 0.0576) and inverted the conclusion."
+      }
+    },
+    "trap_3_shipped_artifact_column": {
+      "column": "pairs.csv :: du_perp_common_family (and analysis.json :: comparisons.parity.median_abs_du_perp_common_family)",
+      "defect": "the shipped column always reads the offset in family_a, the FORWARD arm's argmax family, without checking that the reverse arm has any signal there",
+      "n_glasses_where_arm_b_snr_in_that_family_is_below_3": 10,
+      "n_glasses_where_the_shipped_offset_differs_from_the_snr_aware_read": 8,
+      "shipped_median_abs_du": 5.9524445576594225,
+      "snr_aware_median_abs_du_measurable_only": 8.327722893949044,
+      "consequence": "10 of the 30 shipped offsets are the phase of a signal below the project's own SNR floor, i.e. noise; in this realisation that pulls the reported median |du| from 8.33 down to 5.95. The shipped number is not wrong about the sign of the result but understates the displacement."
+    }
+  },
+  "verification": {
+    "parity_map_rederived_from_scratch": {
+      "rule": "(p,q) at gamma=-0.20 <-> (-p,q) at gamma=+0.20 (x-mirror)",
+      "n_families": 16,
+      "max_normal_residual": 0.0,
+      "fixed_points": [
+        "(1,0)",
+        "(0,1)"
+      ],
+      "map": {
+        "(3,2)": "(3,-2)",
+        "(3,1)": "(3,-1)",
+        "(3,-1)": "(3,1)",
+        "(3,-2)": "(3,2)",
+        "(2,3)": "(2,-3)",
+        "(2,1)": "(2,-1)",
+        "(2,-1)": "(2,1)",
+        "(2,-3)": "(2,3)",
+        "(1,3)": "(1,-3)",
+        "(1,2)": "(1,-2)",
+        "(1,1)": "(1,-1)",
+        "(1,0)": "(1,0)",
+        "(1,-1)": "(1,1)",
+        "(1,-2)": "(1,2)",
+        "(1,-3)": "(1,3)",
+        "(0,1)": "(0,1)"
+      },
+      "the_two_low_index_families_are_exchanged": false
+    },
+    "family_table_self_consistency": {
+      "max_rel_u_perp": 2.1985187625041595e-16,
+      "max_rel_spacing": 0.0,
+      "max_argmax_mismatch": 0
+    },
+    "pilot_cross_check_glasses_0_5": {
+      "max_abs_du_int_forward": 9.253753319171665e-11,
+      "max_abs_dsnr_forward": 3.5932146147388266e-11,
+      "max_abs_du_int_reverse": 3.225864020350855e-12,
+      "max_abs_dsnr_reverse": 1.1667999899600545e-11,
+      "family_mismatches": [],
+      "max_abs_d_du_common_family": 2.466471471507248e-10
+    },
+    "sigma_0_vs_repo_kernel_rel_err": 2.957938625659757e-15,
+    "parent_configurations_are_quenched_max_force": 6.92405022206799e-11,
+    "shear_modulus_recomputation": {
+      "why": "runs.csv carries no modulus column; G was recomputed from the parent npz with a071.shear.aqs_shear + a071.shear.shear_modulus, truncated at gamma = 0.005 (the fit window), which is a prefix of the production trajectory and therefore reproduces the value the full run would have given",
+      "validation_against_pilot_glasses_0_4": {
+        "n_values": 10,
+        "max_abs_rel_err": 4.816659899941095e-10,
+        "values": [
+          {
+            "glass": 0,
+            "arm": "forward",
+            "pilot": 7.8273018301743,
+            "recomputed": 7.827301826404155,
+            "rel_err": 4.816659899941095e-10
+          },
+          {
+            "glass": 0,
+            "arm": "reverse",
+            "pilot": 7.856599167445209,
+            "recomputed": 7.8565991712087575,
+            "rel_err": 4.790302398886819e-10
+          },
+          {
+            "glass": 1,
+            "arm": "forward",
+            "pilot": 6.618121643242666,
+            "recomputed": 6.618121643277774,
+            "rel_err": 5.304815847522682e-12
+          },
+          {
+            "glass": 1,
+            "arm": "reverse",
+            "pilot": 6.541461654430458,
+            "recomputed": 6.541461654353428,
+            "rel_err": 1.1775646186289413e-11
+          },
+          {
+            "glass": 2,
+            "arm": "forward",
+            "pilot": 8.15348639237891,
+            "recomputed": 8.153486392382126,
+            "rel_err": 3.94335100910908e-13
+          },
+          {
+            "glass": 2,
+            "arm": "reverse",
+            "pilot": 8.183187865360454,
+            "recomputed": 8.1831878655227,
+            "rel_err": 1.982688254379383e-11
+          },
+          {
+            "glass": 3,
+            "arm": "forward",
+            "pilot": 5.529348642668156,
+            "recomputed": 5.529348642664044,
+            "rel_err": 7.435555560858896e-13
+          },
+          {
+            "glass": 3,
+            "arm": "reverse",
+            "pilot": 5.606633141483966,
+            "recomputed": 5.606633141514086,
+            "rel_err": 5.37219143981632e-12
+          },
+          {
+            "glass": 4,
+            "arm": "forward",
+            "pilot": 7.53269118656265,
+            "recomputed": 7.5326911865491475,
+            "rel_err": 1.7924654020554155e-12
+          },
+          {
+            "glass": 4,
+            "arm": "reverse",
+            "pilot": 7.492740996815846,
+            "recomputed": 7.4927409968170515,
+            "rel_err": 1.6085677004520276e-13
+          }
+        ]
+      },
+      "mirror_identity_confirmed": "sigma_xy(0) of the reverse arm equals -sigma_xy(0) of the parent to 4.0e-16",
+      "independent_cross_check": {
+        "available": true,
+        "source": "/tmp/fleet_analysis/parity_elastic.csv (an independent replay found in the shared workdir; it stops at gamma = 0.006 where this analysis stops at 0.005, and was produced by a different script)",
+        "n_runs_compared": 120,
+        "max_rel_err_shear_modulus": 1.1953491712256136e-16,
+        "max_abs_err_sigma_xy_0": 9.8879238130678e-17,
+        "verdict": "agreement is at double-precision round-off (1.2e-16 relative on G over all 120 runs), so the modulus numbers used here are not an artifact of this analysis's own replay"
+      },
+      "same_direction_arms_reproduce_G_to_rel": 4.112054796816027e-11
+    }
+  },
+  "per_glass": [
+    {
+      "glass": 0,
+      "parent_seed": 910000,
+      "family_forward": "(1,0)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 10.344652552830006,
+      "band_snr_reverse": 5.482027905330359,
+      "P_argmax_stable_forward_est": 0.9999950204232985,
+      "P_argmax_stable_reverse_est": 0.6465149974394058,
+      "best_common_low_index_family": "(1,0)",
+      "min_snr_in_that_family": 4.950384632881716,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -14.295316626993632,
+      "sigma_du_est": 0.74516911377327,
+      "n_sigma": 19.183989731682864,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.03518781885996458,
+      "peak_stress_forward": 0.4446177322892881,
+      "peak_stress_reverse": 0.413086357044862,
+      "peak_stress_rel_shift": -0.0735250668302267,
+      "shear_modulus_forward": 7.827301826404155,
+      "shear_modulus_reverse": 7.8565991712087575,
+      "shear_modulus_rel_shift": 0.003735976758468621,
+      "floor_repeat_du_int": -7.09228231698944e-11,
+      "floor_trans_du_int": -2.793854037008714e-11
+    },
+    {
+      "glass": 1,
+      "parent_seed": 911013,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 7.928402472974778,
+      "band_snr_reverse": 9.740421670116515,
+      "P_argmax_stable_forward_est": 0.9005787603144633,
+      "P_argmax_stable_reverse_est": 0.9999998559578063,
+      "best_common_low_index_family": "(1,0)",
+      "min_snr_in_that_family": 6.111341167445279,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 6.215262863235019,
+      "sigma_du_est": 0.6427738813096653,
+      "n_sigma": 9.669439042188973,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.04969933373980051,
+      "peak_stress_forward": 0.3867716312845866,
+      "peak_stress_reverse": 0.37148787289630747,
+      "peak_stress_rel_shift": -0.040312738063967464,
+      "shear_modulus_forward": 6.618121643277774,
+      "shear_modulus_reverse": 6.541461654353428,
+      "shear_modulus_rel_shift": -0.011650823159141302,
+      "floor_repeat_du_int": 1.7692514120426495e-12,
+      "floor_trans_du_int": 1.567457275086781e-11
+    },
+    {
+      "glass": 2,
+      "parent_seed": 912026,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 6.7893049060954915,
+      "band_snr_reverse": 10.039544645396758,
+      "P_argmax_stable_forward_est": 0.7799953137909255,
+      "P_argmax_stable_reverse_est": 0.9999913077979983,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 6.7893049060954915,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 11.858823349303762,
+      "sigma_du_est": 0.591656156219884,
+      "n_sigma": 20.04343777147572,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.042854591764867916,
+      "peak_stress_forward": 0.4417155418354235,
+      "peak_stress_reverse": 0.5220496670223828,
+      "peak_stress_rel_shift": 0.166708913018693,
+      "shear_modulus_forward": 8.153486392382126,
+      "shear_modulus_reverse": 8.1831878655227,
+      "shear_modulus_rel_shift": 0.0036361713126774587,
+      "floor_repeat_du_int": 7.673861546209082e-13,
+      "floor_trans_du_int": 1.4779288903810084e-12
+    },
+    {
+      "glass": 3,
+      "parent_seed": 913039,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 11.176962871629703,
+      "band_snr_reverse": 6.832630072884465,
+      "P_argmax_stable_forward_est": 0.9999999942422862,
+      "P_argmax_stable_reverse_est": 0.6095141897224834,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 6.439403650598163,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -3.762716164722601,
+      "sigma_du_est": 0.5963641947224759,
+      "n_sigma": 6.309426685942503,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.008099606583643271,
+      "peak_stress_forward": 0.30732598042539444,
+      "peak_stress_reverse": 0.29172475201281717,
+      "peak_stress_rel_shift": -0.05208650141893097,
+      "shear_modulus_forward": 5.529348642664044,
+      "shear_modulus_reverse": 5.606633141514086,
+      "shear_modulus_rel_shift": 0.013880141032530555,
+      "floor_repeat_du_int": -6.714628852932947e-13,
+      "floor_trans_du_int": 6.359357485052897e-13
+    },
+    {
+      "glass": 4,
+      "parent_seed": 914052,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 8.860219190412897,
+      "band_snr_reverse": 10.334259196594985,
+      "P_argmax_stable_forward_est": 0.999951076016111,
+      "P_argmax_stable_reverse_est": 0.999999994553084,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 8.860219190412897,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 1.9670563989376966,
+      "sigma_du_est": 0.49468782390866617,
+      "n_sigma": 3.976359036685877,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.023353958495262516,
+      "peak_stress_forward": 0.4822813017436891,
+      "peak_stress_reverse": 0.4527298544961745,
+      "peak_stress_rel_shift": -0.0632108976460889,
+      "shear_modulus_forward": 7.5326911865491475,
+      "shear_modulus_reverse": 7.4927409968170515,
+      "shear_modulus_rel_shift": -0.005317675956944858,
+      "floor_repeat_du_int": -2.821920475071238e-11,
+      "floor_trans_du_int": -2.912869945248531e-11
+    },
+    {
+      "glass": 5,
+      "parent_seed": 915065,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 8.472890310286314,
+      "band_snr_reverse": 8.961537538905825,
+      "P_argmax_stable_forward_est": 0.9999918867493216,
+      "P_argmax_stable_reverse_est": 0.9999520888521941,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 8.472890310286314,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -4.161614003838292,
+      "sigma_du_est": 0.540462996365082,
+      "n_sigma": 7.700090536868369,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.009121593278089205,
+      "peak_stress_forward": 0.22047271577037802,
+      "peak_stress_reverse": 0.22181967180764833,
+      "peak_stress_rel_shift": 0.006090794574359193,
+      "shear_modulus_forward": 3.808040612939641,
+      "shear_modulus_reverse": 4.271030907052493,
+      "shear_modulus_rel_shift": 0.11461472842941316,
+      "floor_repeat_du_int": 4.348521542851813e-12,
+      "floor_trans_du_int": 8.078870905592339e-12
+    },
+    {
+      "glass": 6,
+      "parent_seed": 916078,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 12.467403852509252,
+      "band_snr_reverse": 11.606517375689933,
+      "P_argmax_stable_forward_est": 0.9999999999998208,
+      "P_argmax_stable_reverse_est": 0.9999999941733735,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 11.606517375689933,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -10.353323243345358,
+      "sigma_du_est": 0.3916952031072232,
+      "n_sigma": 26.43209097587857,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.021963916788605847,
+      "peak_stress_forward": 0.4130063483459666,
+      "peak_stress_reverse": 0.38253761438149064,
+      "peak_stress_rel_shift": -0.076598492080856,
+      "shear_modulus_forward": 7.418541531428058,
+      "shear_modulus_reverse": 7.415894820816804,
+      "shear_modulus_rel_shift": -0.0003568333232767734,
+      "floor_repeat_du_int": 6.110667527536862e-13,
+      "floor_trans_du_int": 3.979039320256561e-13
+    },
+    {
+      "glass": 7,
+      "parent_seed": 917091,
+      "family_forward": "(1,0)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 10.686450253312449,
+      "band_snr_reverse": 11.05348927476338,
+      "P_argmax_stable_forward_est": 0.9999988377776855,
+      "P_argmax_stable_reverse_est": 0.9999999997523198,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 4.007185918186178,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -10.919747052525771,
+      "sigma_du_est": 0.8832637011085597,
+      "n_sigma": 12.362952353663692,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.041915533990562845,
+      "peak_stress_forward": 0.4355901777875348,
+      "peak_stress_reverse": 0.35687405477409395,
+      "peak_stress_rel_shift": -0.1986616424541765,
+      "shear_modulus_forward": 7.325045850783191,
+      "shear_modulus_reverse": 7.315980395650341,
+      "shear_modulus_rel_shift": -0.0012383633469762363,
+      "floor_repeat_du_int": -5.755396159656812e-13,
+      "floor_trans_du_int": 2.8421709430404007e-13
+    },
+    {
+      "glass": 8,
+      "parent_seed": 918104,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 7.9094411481199565,
+      "band_snr_reverse": 6.551263691262306,
+      "P_argmax_stable_forward_est": 0.999974262020407,
+      "P_argmax_stable_reverse_est": 0.6012292995335254,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 6.188475087395981,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 8.485230051681853,
+      "sigma_du_est": 0.6827148130644286,
+      "n_sigma": 12.428659653062327,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.01667608520858906,
+      "peak_stress_forward": 0.4605476215428124,
+      "peak_stress_reverse": 0.45730729707570283,
+      "peak_stress_rel_shift": -0.007060646299061463,
+      "shear_modulus_forward": 7.8326494444400545,
+      "shear_modulus_reverse": 7.790707305297157,
+      "shear_modulus_rel_shift": -0.005369158474039616,
+      "floor_repeat_du_int": 1.9113599591946695e-12,
+      "floor_trans_du_int": 2.7391422463551862e-12
+    },
+    {
+      "glass": 9,
+      "parent_seed": 919117,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 11.819380893255465,
+      "band_snr_reverse": 12.207504192023114,
+      "P_argmax_stable_forward_est": 0.9999999999948378,
+      "P_argmax_stable_reverse_est": 0.9999999999990796,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 11.819380893255465,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 8.170215736216235,
+      "sigma_du_est": 0.3918631091592588,
+      "n_sigma": 20.84966802245154,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.0009039130305299871,
+      "peak_stress_forward": 0.3698693771210826,
+      "peak_stress_reverse": 0.3947931347562638,
+      "peak_stress_rel_shift": 0.06518890948109944,
+      "shear_modulus_forward": 6.896116855267533,
+      "shear_modulus_reverse": 6.8908836195279966,
+      "shear_modulus_rel_shift": -0.0007591550822245744,
+      "floor_repeat_du_int": 1.5631940186722204e-12,
+      "floor_trans_du_int": -2.842170943040401e-14
+    },
+    {
+      "glass": 10,
+      "parent_seed": 920130,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 10.958424020187008,
+      "band_snr_reverse": 12.086154200032242,
+      "P_argmax_stable_forward_est": 0.9999999891502747,
+      "P_argmax_stable_reverse_est": 0.9999999999960678,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 2.1027815464940733,
+      "measurable_in_low_index_basis": false,
+      "du_wrapped_diameters": 8.598364703167324,
+      "sigma_du_est": 1.611293055932299,
+      "n_sigma": 5.336313386016725,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.02731916647572797,
+      "peak_stress_forward": 0.3750635804046549,
+      "peak_stress_reverse": 0.4619069826876585,
+      "peak_stress_rel_shift": 0.20751841489418132,
+      "shear_modulus_forward": 6.603309764405886,
+      "shear_modulus_reverse": 6.618222925194848,
+      "shear_modulus_rel_shift": 0.0022558898637663003,
+      "floor_repeat_du_int": 5.755396159656812e-13,
+      "floor_trans_du_int": -2.6258106800014502e-11
+    },
+    {
+      "glass": 11,
+      "parent_seed": 921143,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 7.3049669514889,
+      "band_snr_reverse": 11.016425752857092,
+      "P_argmax_stable_forward_est": 0.6746345021853755,
+      "P_argmax_stable_reverse_est": 0.9999999996376496,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 7.3049669514889,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -0.3735876179250788,
+      "sigma_du_est": 0.5465556624175969,
+      "n_sigma": 0.683530779413348,
+      "plane_retained_slab_1.5": true,
+      "sigma_xy_0": -0.0003999587126435637,
+      "peak_stress_forward": 0.44584740086853974,
+      "peak_stress_reverse": 0.48073572924199104,
+      "peak_stress_rel_shift": 0.07530533902401076,
+      "shear_modulus_forward": 8.27176810318868,
+      "shear_modulus_reverse": 8.29572488355579,
+      "shear_modulus_rel_shift": 0.002892022394248464,
+      "floor_repeat_du_int": -3.9822367625674815e-10,
+      "floor_trans_du_int": -3.9665692952439713e-10
+    },
+    {
+      "glass": 12,
+      "parent_seed": 922156,
+      "family_forward": "(1,0)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 12.256620044855534,
+      "band_snr_reverse": 11.898666460223547,
+      "P_argmax_stable_forward_est": 0.9999999999975723,
+      "P_argmax_stable_reverse_est": 0.9999999999991634,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 2.4847701457772158,
+      "measurable_in_low_index_basis": false,
+      "du_wrapped_diameters": -0.2089882347896186,
+      "sigma_du_est": 1.3680423550791456,
+      "n_sigma": 0.15276444768958045,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.011072832990410352,
+      "peak_stress_forward": 0.44439661873013303,
+      "peak_stress_reverse": 0.3585001575807521,
+      "peak_stress_rel_shift": -0.21396638692224976,
+      "shear_modulus_forward": 6.661214843195634,
+      "shear_modulus_reverse": 6.6456544916326505,
+      "shear_modulus_rel_shift": -0.0023386945751781743,
+      "floor_repeat_du_int": 9.379164112033322e-13,
+      "floor_trans_du_int": -1.9539925233402755e-13
+    },
+    {
+      "glass": 13,
+      "parent_seed": 923169,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,-1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 9.933912321595818,
+      "band_snr_reverse": 4.81437580835672,
+      "P_argmax_stable_forward_est": 0.9999937208169786,
+      "P_argmax_stable_reverse_est": 0.69169781913574,
+      "best_common_low_index_family": "(1,0)",
+      "min_snr_in_that_family": 3.757105531742938,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -14.824019200630715,
+      "sigma_du_est": 1.2514536180575535,
+      "n_sigma": 11.845440363694701,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.0178150719664495,
+      "peak_stress_forward": 0.3499458486787395,
+      "peak_stress_reverse": 0.3536396856474373,
+      "peak_stress_rel_shift": 0.010500036707648855,
+      "shear_modulus_forward": 6.936495807637768,
+      "shear_modulus_reverse": 6.860105054492342,
+      "shear_modulus_rel_shift": -0.011073851292619293,
+      "floor_repeat_du_int": 1.483257960899209e-11,
+      "floor_trans_du_int": 1.1937117960769683e-12
+    },
+    {
+      "glass": 14,
+      "parent_seed": 924182,
+      "family_forward": "(1,0)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 7.552027939696407,
+      "band_snr_reverse": 12.546894876975763,
+      "P_argmax_stable_forward_est": 0.8362118930049809,
+      "P_argmax_stable_reverse_est": 0.9999999999999607,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 2.075956998668887,
+      "measurable_in_low_index_basis": false,
+      "du_wrapped_diameters": -9.844043545734628,
+      "sigma_du_est": 1.6246624355895065,
+      "n_sigma": 6.059131626418586,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.0095089513176203,
+      "peak_stress_forward": 0.40563492948476515,
+      "peak_stress_reverse": 0.37207913876286763,
+      "peak_stress_rel_shift": -0.0862933874849567,
+      "shear_modulus_forward": 6.180205569804013,
+      "shear_modulus_reverse": 6.187696784017098,
+      "shear_modulus_rel_shift": 0.0012113960797517076,
+      "floor_repeat_du_int": 7.176481631177012e-13,
+      "floor_trans_du_int": -4.511946372076636e-13
+    },
+    {
+      "glass": 15,
+      "parent_seed": 925195,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 7.990880858934822,
+      "band_snr_reverse": 10.513057030799084,
+      "P_argmax_stable_forward_est": 0.9874130102501866,
+      "P_argmax_stable_reverse_est": 0.9999999785221919,
+      "best_common_low_index_family": "(1,0)",
+      "min_snr_in_that_family": 4.82484917817586,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 11.074940149448572,
+      "sigma_du_est": 0.7588184769799242,
+      "n_sigma": 14.594979544418207,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.05336620266861705,
+      "peak_stress_forward": 0.3278383077162713,
+      "peak_stress_reverse": 0.3620822338104948,
+      "peak_stress_rel_shift": 0.0992691883573812,
+      "shear_modulus_forward": 6.2221586784892535,
+      "shear_modulus_reverse": 6.294905503164417,
+      "shear_modulus_rel_shift": 0.011623624137325855,
+      "floor_repeat_du_int": -1.7763568394002505e-14,
+      "floor_trans_du_int": 1.808331262509455e-12
+    },
+    {
+      "glass": 16,
+      "parent_seed": 926208,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 7.929393706637523,
+      "band_snr_reverse": 9.952046958943178,
+      "P_argmax_stable_forward_est": 0.9997077433554435,
+      "P_argmax_stable_reverse_est": 0.9999999746337991,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 7.929393706637523,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -13.297498625459106,
+      "sigma_du_est": 0.5365531271767855,
+      "n_sigma": 24.78319098693427,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.003804461403110424,
+      "peak_stress_forward": 0.35769375949751514,
+      "peak_stress_reverse": 0.3517706384364577,
+      "peak_stress_rel_shift": -0.01669744409530936,
+      "shear_modulus_forward": 6.44434825095608,
+      "shear_modulus_reverse": 6.406938824154193,
+      "shear_modulus_rel_shift": -0.00582189574993453,
+      "floor_repeat_du_int": -3.0162539133016253e-12,
+      "floor_trans_du_int": -3.979039320256561e-13
+    },
+    {
+      "glass": 17,
+      "parent_seed": 927221,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 9.156768834044579,
+      "band_snr_reverse": 10.279591340191446,
+      "P_argmax_stable_forward_est": 0.9999299698448578,
+      "P_argmax_stable_reverse_est": 0.999999999062608,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 9.156768834044579,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -4.29625285788638,
+      "sigma_du_est": 0.48665610514468793,
+      "n_sigma": 8.828108416741344,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.01427839715062816,
+      "peak_stress_forward": 0.5037280702498158,
+      "peak_stress_reverse": 0.4760137193764754,
+      "peak_stress_rel_shift": -0.05657480606989654,
+      "shear_modulus_forward": 8.205553387958236,
+      "shear_modulus_reverse": 8.177584432976591,
+      "shear_modulus_rel_shift": -0.003414358749507168,
+      "floor_repeat_du_int": -3.298161743714445e-11,
+      "floor_trans_du_int": -5.542233338928781e-13
+    },
+    {
+      "glass": 18,
+      "parent_seed": 928234,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 11.719478472532295,
+      "band_snr_reverse": 9.102166931075494,
+      "P_argmax_stable_forward_est": 0.9999998332894117,
+      "P_argmax_stable_reverse_est": 0.9998154971157498,
+      "best_common_low_index_family": "(1,0)",
+      "min_snr_in_that_family": 4.5020336712799525,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -0.46672301130303495,
+      "sigma_du_est": 0.8245747673809337,
+      "n_sigma": 0.5660166060931866,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.00846300143509005,
+      "peak_stress_forward": 0.4401388623750307,
+      "peak_stress_reverse": 0.3853824150739725,
+      "peak_stress_rel_shift": -0.1326590817144403,
+      "shear_modulus_forward": 7.004981943082645,
+      "shear_modulus_reverse": 6.94079776352015,
+      "shear_modulus_rel_shift": -0.00920481764560011,
+      "floor_repeat_du_int": -1.3091749906379846e-12,
+      "floor_trans_du_int": 4.014566457044566e-13
+    },
+    {
+      "glass": 19,
+      "parent_seed": 929247,
+      "family_forward": "(0,1)",
+      "family_reverse": "(1,0)",
+      "same_argmax_family": false,
+      "band_snr_forward": 12.716665175765439,
+      "band_snr_reverse": 8.255629433218566,
+      "P_argmax_stable_forward_est": 0.9999999999998995,
+      "P_argmax_stable_reverse_est": 0.9992289694198984,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 3.777310915586626,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -1.8051832696251608,
+      "sigma_du_est": 0.9189557195765776,
+      "n_sigma": 1.9643854770901537,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.0166645899588482,
+      "peak_stress_forward": 0.34231714067913344,
+      "peak_stress_reverse": 0.31861056346470895,
+      "peak_stress_rel_shift": -0.07173727796789421,
+      "shear_modulus_forward": 6.319146615627599,
+      "shear_modulus_reverse": 6.395936671952434,
+      "shear_modulus_rel_shift": 0.012078577007803503,
+      "floor_repeat_du_int": -3.623767952376511e-13,
+      "floor_trans_du_int": 1.0302869668521453e-13
+    },
+    {
+      "glass": 20,
+      "parent_seed": 930260,
+      "family_forward": "(1,0)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 11.421240981086221,
+      "band_snr_reverse": 12.30900518861511,
+      "P_argmax_stable_forward_est": 0.9999999999917872,
+      "P_argmax_stable_reverse_est": 0.9999999999999909,
+      "best_common_low_index_family": "(1,0)",
+      "min_snr_in_that_family": 1.4729110228728914,
+      "measurable_in_low_index_basis": false,
+      "du_wrapped_diameters": -0.8194462393932795,
+      "sigma_du_est": 2.2778340966444808,
+      "n_sigma": 0.35974799069011254,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.031123703260181268,
+      "peak_stress_forward": 0.3792803363536694,
+      "peak_stress_reverse": 0.461728028092424,
+      "peak_stress_rel_shift": 0.19606866048961702,
+      "shear_modulus_forward": 7.4302843142431705,
+      "shear_modulus_reverse": 7.449115294003799,
+      "shear_modulus_rel_shift": 0.002531147795801032,
+      "floor_repeat_du_int": -2.581934666068264e-11,
+      "floor_trans_du_int": -1.411137873219559e-11
+    },
+    {
+      "glass": 21,
+      "parent_seed": 931273,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 10.377984866767566,
+      "band_snr_reverse": 10.01129020539797,
+      "P_argmax_stable_forward_est": 0.9999999852566426,
+      "P_argmax_stable_reverse_est": 0.9999426711545758,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 10.01129020539797,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 11.142161548498528,
+      "sigma_du_est": 0.46181792923817283,
+      "n_sigma": 24.12674095801983,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.017941526561961622,
+      "peak_stress_forward": 0.5027187506084305,
+      "peak_stress_reverse": 0.5579018602353342,
+      "peak_stress_rel_shift": 0.10405815060109638,
+      "shear_modulus_forward": 8.867079794283445,
+      "shear_modulus_reverse": 8.89343096293045,
+      "shear_modulus_rel_shift": 0.002967388608044675,
+      "floor_repeat_du_int": 6.426859044950106e-12,
+      "floor_trans_du_int": 8.380851568290382e-12
+    },
+    {
+      "glass": 22,
+      "parent_seed": 932286,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 10.49614283622734,
+      "band_snr_reverse": 6.678934509235771,
+      "P_argmax_stable_forward_est": 0.9999999931700414,
+      "P_argmax_stable_reverse_est": 0.6271864992731082,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 6.678934509235771,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 11.231184106425065,
+      "sigma_du_est": 0.5905183671645152,
+      "n_sigma": 19.019195220554618,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.001788282419168937,
+      "peak_stress_forward": 0.25642644823312777,
+      "peak_stress_reverse": 0.29159079250092895,
+      "peak_stress_rel_shift": 0.1283329853662974,
+      "shear_modulus_forward": 5.7056120849469085,
+      "shear_modulus_reverse": 5.684157165570899,
+      "shear_modulus_rel_shift": -0.0037674019383727216,
+      "floor_repeat_du_int": -1.6964207816272392e-12,
+      "floor_trans_du_int": 1.2150280781497713e-12
+    },
+    {
+      "glass": 23,
+      "parent_seed": 933299,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 10.78751247789255,
+      "band_snr_reverse": 10.392397344133569,
+      "P_argmax_stable_forward_est": 0.9999999172954687,
+      "P_argmax_stable_reverse_est": 0.9999938731951135,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 10.392397344133569,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -8.890332672350915,
+      "sigma_du_est": 0.44459489710761874,
+      "n_sigma": 19.996479334757005,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.0009731622871214773,
+      "peak_stress_forward": 0.4340111852985986,
+      "peak_stress_reverse": 0.37462873937157043,
+      "peak_stress_rel_shift": -0.1468699333668179,
+      "shear_modulus_forward": 6.980365882681451,
+      "shear_modulus_reverse": 6.999383322623513,
+      "shear_modulus_rel_shift": 0.0027207126054657185,
+      "floor_repeat_du_int": -6.831868404333363e-12,
+      "floor_trans_du_int": 2.2026824808563106e-13
+    },
+    {
+      "glass": 24,
+      "parent_seed": 934312,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 9.616088460002599,
+      "band_snr_reverse": 7.520417365210859,
+      "P_argmax_stable_forward_est": 0.9999997705945933,
+      "P_argmax_stable_reverse_est": 0.8420584106384585,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 7.520417365210859,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 7.608636257432465,
+      "sigma_du_est": 0.5617036547513926,
+      "n_sigma": 13.545641359232409,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.003854903466717571,
+      "peak_stress_forward": 0.30196407317037816,
+      "peak_stress_reverse": 0.29337489050450477,
+      "peak_stress_rel_shift": -0.02885476405862786,
+      "shear_modulus_forward": 5.793429936079299,
+      "shear_modulus_reverse": 5.856509594189389,
+      "shear_modulus_rel_shift": 0.010829182065056649,
+      "floor_repeat_du_int": -4.831690603168681e-13,
+      "floor_trans_du_int": 6.679101716144942e-13
+    },
+    {
+      "glass": 25,
+      "parent_seed": 935325,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 10.077841998883244,
+      "band_snr_reverse": 12.205006181431298,
+      "P_argmax_stable_forward_est": 0.9999997944687607,
+      "P_argmax_stable_reverse_est": 0.9999999999999581,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 10.077841998883244,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 1.5876810817102793,
+      "sigma_du_est": 0.42819038735318116,
+      "n_sigma": 3.707885857794196,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": -0.04737411797570795,
+      "peak_stress_forward": 0.456150198094184,
+      "peak_stress_reverse": 0.4957768735705617,
+      "peak_stress_rel_shift": 0.08325569606309847,
+      "shear_modulus_forward": 7.230139046056059,
+      "shear_modulus_reverse": 7.103891424126067,
+      "shear_modulus_rel_shift": -0.01761509049288188,
+      "floor_repeat_du_int": -1.0251177684494905e-10,
+      "floor_trans_du_int": -8.098055559457862e-11
+    },
+    {
+      "glass": 26,
+      "parent_seed": 936338,
+      "family_forward": "(1,0)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": false,
+      "band_snr_forward": 5.917399536731129,
+      "band_snr_reverse": 9.996854243910125,
+      "P_argmax_stable_forward_est": 0.6802353986060122,
+      "P_argmax_stable_reverse_est": 0.9986742227628098,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 5.255042497707124,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -8.95699011754881,
+      "sigma_du_est": 0.7153554162073481,
+      "n_sigma": 12.521034879468356,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.02267693932674998,
+      "peak_stress_forward": 0.3632411942320586,
+      "peak_stress_reverse": 0.3791045067251766,
+      "peak_stress_rel_shift": 0.04273834272270369,
+      "shear_modulus_forward": 6.293127627676743,
+      "shear_modulus_reverse": 6.381792461364661,
+      "shear_modulus_rel_shift": 0.013990594507112824,
+      "floor_repeat_du_int": 6.66275923322246e-11,
+      "floor_trans_du_int": 6.647837835771497e-11
+    },
+    {
+      "glass": 27,
+      "parent_seed": 937351,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 12.094472060131798,
+      "band_snr_reverse": 9.896586344632576,
+      "P_argmax_stable_forward_est": 0.99999999999588,
+      "P_argmax_stable_reverse_est": 0.9999997905412512,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 9.896586344632576,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -0.6624347429049742,
+      "sigma_du_est": 0.43444416030974686,
+      "n_sigma": 1.5247868504727424,
+      "plane_retained_slab_1.5": true,
+      "sigma_xy_0": -0.023642341944173653,
+      "peak_stress_forward": 0.35645403454240443,
+      "peak_stress_reverse": 0.35575136945544067,
+      "peak_stress_rel_shift": -0.001973209085523554,
+      "shear_modulus_forward": 6.609326122468559,
+      "shear_modulus_reverse": 6.58817819242828,
+      "shear_modulus_rel_shift": -0.003204837753515035,
+      "floor_repeat_du_int": 3.317168761896028e-11,
+      "floor_trans_du_int": -5.526601398742059e-11
+    },
+    {
+      "glass": 28,
+      "parent_seed": 938364,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 10.535707794880581,
+      "band_snr_reverse": 8.844349075244288,
+      "P_argmax_stable_forward_est": 0.9999928322230202,
+      "P_argmax_stable_reverse_est": 0.9999927208022961,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 8.844349075244288,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": -3.4334790954331673,
+      "sigma_du_est": 0.49121879591010986,
+      "n_sigma": 6.989714408366153,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.022658211777053582,
+      "peak_stress_forward": 0.4580411769767614,
+      "peak_stress_reverse": 0.43223508370341585,
+      "peak_stress_rel_shift": -0.057973225644879056,
+      "shear_modulus_forward": 7.828385251856158,
+      "shear_modulus_reverse": 7.882628497677932,
+      "shear_modulus_rel_shift": 0.006905123588652282,
+      "floor_repeat_du_int": -7.531752999057062e-13,
+      "floor_trans_du_int": -9.411138535142527e-12
+    },
+    {
+      "glass": 29,
+      "parent_seed": 939377,
+      "family_forward": "(0,1)",
+      "family_reverse": "(0,1)",
+      "same_argmax_family": true,
+      "band_snr_forward": 12.260260592039169,
+      "band_snr_reverse": 3.344294836677823,
+      "P_argmax_stable_forward_est": 0.9999999997800698,
+      "P_argmax_stable_reverse_est": 0.7130121862929784,
+      "best_common_low_index_family": "(0,1)",
+      "min_snr_in_that_family": 3.344294836677823,
+      "measurable_in_low_index_basis": true,
+      "du_wrapped_diameters": 15.72414878282769,
+      "sigma_du_est": 1.0313274487176913,
+      "n_sigma": 15.246514385298703,
+      "plane_retained_slab_1.5": false,
+      "sigma_xy_0": 0.011446299200565724,
+      "peak_stress_forward": 0.4275215565710632,
+      "peak_stress_reverse": 0.35735492579927675,
+      "peak_stress_rel_shift": -0.17879661920785825,
+      "shear_modulus_forward": 7.364786023513319,
+      "shear_modulus_reverse": 7.34752973140575,
+      "shear_modulus_rel_shift": -0.0023458294934703685,
+      "floor_repeat_du_int": -3.872457909892546e-13,
+      "floor_trans_du_int": -1.2896350654045818e-12
+    }
+  ],
+  "verdict": {
+    "1_floor_first": "The two same-direction arms are exact point-group symmetries (-I and a (7.3, 11.7) translation) applied to the parent before an identical forward shear. Across all 60 same-direction pairs the argmax band family is identical 60/60 and the band offset reproduces to 3.98e-10 diameters; peak stress reproduces to 1.4e-10 and the shear modulus to 4.1e-11 relative. That is the determinism floor. The measurement (statistical) floor is larger and is what matters: sigma of a single forward-minus-reverse offset is 0.30-0.66 diameters. Both floor arms are EXACT symmetries, so neither bounds physical/chaotic divergence; that control is still missing.",
+    "2_plane_retention": "Strict (same argmax family AND |du| <= 1.5 diameters): 2/30 = 0.067, 95% CI [0.008, 0.221] exact, glass bootstrap [0.000, 0.167]. Label-free, measurable glasses only: 3/26 = 0.115 [0.024, 0.302]. Chance is 0.094. Retention is at or below chance and n = 30 excludes any true retention rate above ~0.22 (strict) / ~0.30 (label-free). The argmax family changes in 14/30 = 0.467 [0.283, 0.657] of glasses. The wrapped offsets in the parity-fixed-point basis have mean |du| = 7.52 [5.69, 9.35] diameters against the uniform expectation of 8.0, Rayleigh R = 0.056 (p = 0.92) and KS p = 0.95 against uniform: at n = 30 the reverse plane is statistically indistinguishable from a plane drawn at random in the cell. The pilot's 0/6 becomes 2/30 and the upgrade is not the point estimate but the fact that 30 glasses can now compare it to chance at all.",
+    "3_strength_dissociation": "On the same 30 glasses and the same reversal: the SHEAR MODULUS is fixed by structure alone -- paired r = 0.9964 [0.9953, 0.9989], within-glass |relative shift| 0.96% (median 0.38%) against a between-glass CV of 14.1%, shift/between-sd = 0.056, and 17/30 glasses identify their own reverse run (chance 1/30, p = 6e-18, median self-match rank 1). PEAK STRESS is only partly fixed: r = 0.802 [0.613, 0.904] but that r is inflated by between-glass spread -- sd_within/sd_between = 0.47, within-glass |relative shift| 9.0% against a between-glass CV of 17.4%, and only 2/30 glasses identify their own reverse run (p = 0.26 vs chance), though by RANK peak stress does carry real within-glass information (mean self-match rank 9.17 vs a permutation null of 15.49 +- 1.39, z = -4.6, p < 5e-5). The BAND PLANE is not fixed at all: shift/between-sd = 0.74, 1/26 self-matches at a chance of 1/26, mean rank 13.08 vs a null of 13.51 +- 1.50, z = -0.29, p = 0.39, i.e. no within-glass information at all. The three sit in a clean ordered series of normalised within-glass reversal shift -- shear modulus 0.029, peak stress 0.446, band plane 0.842 (medians) -- and every adjacent pair separates on a paired within-glass Wilcoxon (G vs peak p = 1.0e-06, peak vs plane p = 0.035, G vs plane p = 5.6e-09). So the dissociation is real but it is ELASTIC, not plastic: structure alone fixes the elastic modulus; structure plus loading direction is needed for the yield stress and, more strongly, for the failure plane. The pilot's hint is confirmed for the modulus and only weakly for peak stress.",
+    "4_headline": "Reversing the load on the identical undeformed glass relocates the shear band: retention 2/30 = 0.067 [0.008, 0.221] against a 0.094 chance level, family switch 14/30, offsets indistinguishable from uniform on the cell. The displacements are ~2e10 times the determinism floor, and 22 of the 26 measurable ones exceed 3 sigma of the measurement floor (median 12.4 sigma); the 4 that do not are exactly the glasses that did, or nearly did, keep their plane. The same reversal leaves the elastic shear modulus unchanged (0.96%) and the peak stress partly changed (9.0%). Structure fixes the modulus; structure plus loading direction fixes strength; and for the plane the loading direction is the dominant term."
+  },
+  "limitations": [
+    "One point in protocol space: N = 1024, L = 32, T_prep = 0.07, |gamma| = 0.20, dgamma = 1e-4, ftol = 1e-10, flow window (0.15, 0.20). Every rate is conditional on it.",
+    "No PHYSICAL-perturbation floor. Both same-direction arms are exact symmetries, so the campaign still cannot say how far the band moves under a small physical perturbation (perturbed ftol/dgamma, or a 1e-8 nudge). Until that exists, 'the reverse plane is unrelated to the forward plane' is bounded below by determinism (1e-10) and by measurement noise (0.3-0.66 diameters) but not by chaotic divergence.",
+    "The statistical floor is CALIBRATED, not re-measured: the per-particle mobility fields were not archived, so sigma_du is reconstructed from the SNR with a constant fitted to the pilot's 6 particle-bootstrap values (c = 0.653, 7% rms residual). The determinism floor is measured directly.",
+    "Argmax-family decidability is estimated from the runner-up SNR margin rather than re-bootstrapped; it reproduces the pilot's 12 bootstrap values only approximately, so the decidable-subset switch rate (7/18) is the softer of the two switch numbers.",
+    "gamma = 0.20 is only ~1.6x the yield strain, so the band may still be forming; 12 of 30 glasses have a low-margin argmax family label.",
+    "Shear modulus was not in runs.csv and was recomputed here; it reproduces the pilot's 10 published values to 5e-10 relative, but it is a re-derivation, not a campaign output."
+  ]
+}

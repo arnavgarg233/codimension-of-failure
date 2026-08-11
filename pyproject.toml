@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==81.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codimension-of-failure"
+version = "1.0.0"
+description = "Shear-band location in a two-dimensional glass read at the codimension of the band"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+# Bitwise reproduction of the parent bootstrap and the permutation null needs the
+# first four pins on CPython 3.13.14, which is what reproduce.sh checks. numba and
+# PyYAML are imported at module load by engine modules the conditioning producer
+# pulls in; tabulate is needed only to run a fresh campaign or a Stage-0 driver.
+dependencies = [
+  "numpy==2.4.6",
+  "pandas==3.0.5",
+  "pyarrow==25.0.0",
+  "scipy==1.18.0",
+  "numba==0.66.0",
+  "PyYAML==6.0.3",
+  "tabulate==0.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["codimension*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers -p no:cacheprovider"
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+# This release is verified byte for byte: every shipped file is pinned in
+# MANIFEST.sha256 and PROVENANCE.json, and every banked input is pinned again in
+# data/SHA256SUMS.txt. Git must therefore never rewrite a shipped byte, so
+# line-ending normalization is off by default and a clone on any platform
+# reproduces the recorded digests.
+* -text
+
+# Shell entry point: consistent LF on all platforms (avoids ^M on Windows clones).
+*.sh text eol=lf
+
+# Banked data tables: binary, so no diffing and no line-ending munging.
+*.parquet binary

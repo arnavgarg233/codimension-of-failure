@@ -1,0 +1,26 @@
+{
+ "note": "not part of the hashed payload; two determinism checks run by hand after the campaign",
+ "artifact": "unedited_mechanics_baseline.json",
+ "check_1_artifact_is_byte_identical_across_runs": {
+  "what": "unedited_mechanics_producer.py analyse was run twice over the same checkpoints and the two artifact files were compared with cmp",
+  "cmp_result": "identical",
+  "sha256_run_1": "65b647067fab8e80fa395b0df55fc98e5a9d9f8810b5430a4b4f8c64f799c9cf",
+  "sha256_run_2": "65b647067fab8e80fa395b0df55fc98e5a9d9f8810b5430a4b4f8c64f799c9cf",
+  "payload_sha256": "100abfd8fb51d7be8126fd09de41028d8c0d1e3ceba166b135afc7635dc28b07",
+  "passed": true
+ },
+ "check_2_shear_is_bitwise_reproducible_on_this_build": {
+  "what": "_unedited_worker was re-run for parent_seed 910000 in a fresh process, single core, and its canonical payload hash compared to the checkpoint written by the 18-worker campaign",
+  "parent_seed": 910000,
+  "payload_sha256_rerun": "17ab489466dcb7335fc88c12650488e12c7013eb26b269092ec049db79ffb4a2",
+  "payload_sha256_checkpoint": "17ab489466dcb7335fc88c12650488e12c7013eb26b269092ec049db79ffb4a2",
+  "peak_stress_rerun": 0.44461773228929075,
+  "peak_stress_checkpoint": 0.44461773228929075,
+  "overshoot_rerun": 0.41307643419240286,
+  "overshoot_checkpoint": 0.41307643419240286,
+  "shear_modulus_rerun": 7.8273018301712005,
+  "shear_modulus_checkpoint": 7.8273018301712005,
+  "passed": true,
+  "implication": "the result does not depend on the worker count, and the per-glass values are a deterministic function of the parent seed on this build"
+ }
+}

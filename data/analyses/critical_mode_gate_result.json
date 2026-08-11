@@ -1,0 +1,1423 @@
+{
+  "LEG_1_stage1_reproduction": {
+    "all_reproduced": true,
+    "n_glasses_primary": 10,
+    "primary_glasses": [
+      3,
+      4,
+      6,
+      9,
+      10,
+      13,
+      14,
+      17,
+      18,
+      19
+    ],
+    "project_determinism_floor": 4e-10,
+    "selection_rule": "band must lie in the (0, 1) family being scored, then the 10 highest band SNR. Selection is on outcome QUALITY, which no candidate score can see, so it cannot favour one arm over another",
+    "what": "the 16 in-family T_prep = 0.07 phase parents were re-sheared with the stored protocol so the trajectory could be kept; the stored band offset, SNR, peak stress, band width and 32-bin profile must come back",
+    "worst_profile_bin_deviation": 3.1894001328858224e-12,
+    "worst_scalar_deviation": 2.2878765548739466e-10
+  },
+  "LEG_2_mode_shape_PASSED": {
+    "consequence_for_the_project": "band_width from the |d|^2 profile is 20.5 of a 32 box, 0.64 L at every size, and LOG.md OPEN QUESTION 2 concludes from that that hit rates are capped by the outcome variable. The plastic SLIP core measured here is 2.25 diameters and carries 106 percent of the imposed flow-window strain, so 20.5 is the width of the ACTIVITY HALO, not of the band. Against the slip core the frozen 1.5-diameter tolerance is 66 percent of a core width, not 7 percent of a band width.",
+    "fitted_core_width_diameters": 2.2549587172507306,
+    "signed_profile_held_out_r2": {
+      "kink1": 0.9707753148126628,
+      "sine": 0.7957785965713393
+    },
+    "signed_profile_kink_vs_lowest_fourier_mode": {
+      "delta_r2": 0.17499671824132343,
+      "n_glasses_better": 10,
+      "sse_reduction_fraction": 0.8315786110700361,
+      "wilcoxon_p": 0.0009765625
+    },
+    "slip": {
+      "ell_used": 2.2549587172507306,
+      "fitted_slip_median": 1.6894928844087143,
+      "full_localization_slip": 1.6000000000000005,
+      "kink_centre_minus_band_offset_median": 0.37406246438222013,
+      "kink_centre_minus_band_offset_per_glass": [
+        0.4194937804751717,
+        0.52434374280908,
+        0.1546615602345156,
+        0.02402854632690321,
+        0.32863114828926854,
+        0.5608260309364965,
+        0.09008188583331744,
+        1.0131240415474139,
+        0.42095017121321376,
+        0.06661921732464826
+      ],
+      "localized_fraction_median": 1.055933052755446
+    },
+    "squared_magnitude_central_dip": {
+      "core_mean_within_1_diameter": 0.026054058123345845,
+      "flank_mean_2_to_4_diameters": 0.032846289465350474,
+      "kink2_fitted_ell": 0.42373656804208826,
+      "kink2_predicted_lobe_half_separation": 1.0608000000000004,
+      "n_glasses_with_dip": 8,
+      "note": "a dip is the one qualitative signature no single-peaked template (harmonic, gauss, sech2, sech4, tophat) can produce; kink2 degenerates to a single peak as ell -> 0, so a small fitted ell means the two-lobe prediction was not what won",
+      "ratio_mean": 0.8036736321035786,
+      "wilcoxon_p_core_below_flank": 0.0185546875
+    },
+    "squared_magnitude_profile_held_out_r2": {
+      "gauss": 0.7932551558685421,
+      "harmonic": 0.7889929411314849,
+      "kink2": 0.7635507048957834,
+      "sech2": 0.7901731577675988,
+      "sech4": 0.7936450642521636,
+      "tophat": 0.6872021640669639
+    },
+    "the_correction_that_mattered": "the project's profile observable is |d|^2, a SQUARED MAGNITUDE, which discards the sign the theory predicts. On |d|^2 the theory form LOSES: kink2 held-out R2 = 0.7636 against sech4 0.7936, gauss 0.7933 and the incumbent first harmonic 0.7890. Recovering the SIGNED x-displacement inverts that completely.",
+    "what": "fit the final nonaffine transverse profile with the screened-mode form against the incumbent first-harmonic/flat forms, held out on the shape parameter leave-one-glass-out"
+  },
+  "LEG_3_mode_energetics_FAILED": {
+    "arms_n10": {
+      "field:gauss_ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.0129765395894428,
+          "ci_low": -0.008467741935483863,
+          "mean": 0.0020527859237536444,
+          "n": 10
+        },
+        "heldout_nll": 3.3241019158390808,
+        "pct_true_plane": 0.27096774193548384,
+        "rho": {
+          "ci_high": 0.5864021260997067,
+          "ci_low": -0.015132881231671525,
+          "mean": 0.28819648093841643,
+          "n": 10
+        }
+      },
+      "field:gauss_ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.07936308651026397,
+          "ci_low": -0.016606488269794738,
+          "mean": 0.03123167155425221,
+          "n": 10
+        },
+        "heldout_nll": 3.316281816854007,
+        "pct_true_plane": 0.27419354838709675,
+        "rho": {
+          "ci_high": 0.6282276392961876,
+          "ci_low": -0.005135630498533694,
+          "mean": 0.3173753665689149,
+          "n": 10
+        }
+      },
+      "field:gauss_ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.14644794721407617,
+          "ci_low": -0.014149560117302045,
+          "mean": 0.06077712609970674,
+          "n": 10
+        },
+        "heldout_nll": 3.3751551081319398,
+        "pct_true_plane": 0.3129032258064516,
+        "rho": {
+          "ci_high": 0.6663902126099704,
+          "ci_low": 0.005990652492668636,
+          "mean": 0.3469208211143695,
+          "n": 10
+        }
+      },
+      "field:gauss_ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.18006048387096768,
+          "ci_low": 0.013889296187683248,
+          "mean": 0.09002932551319645,
+          "n": 10
+        },
+        "heldout_nll": 3.4352836589104756,
+        "pct_true_plane": 0.3419354838709677,
+        "rho": {
+          "ci_high": 0.6909329178885626,
+          "ci_low": 0.037789589442815213,
+          "mean": 0.37617302052785917,
+          "n": 10
+        }
+      },
+      "field:harmonic_ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.17419629765395886,
+          "ci_low": 0.011620234604105537,
+          "mean": 0.08497067448680348,
+          "n": 10
+        },
+        "heldout_nll": 3.4329399593190906,
+        "pct_true_plane": 0.34838709677419355,
+        "rho": {
+          "ci_high": 0.6875430718475071,
+          "ci_low": 0.03544538123167152,
+          "mean": 0.3711143695014662,
+          "n": 10
+        }
+      },
+      "field:harmonic_ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.17419629765395886,
+          "ci_low": 0.011620234604105537,
+          "mean": 0.08497067448680348,
+          "n": 10
+        },
+        "heldout_nll": 3.4329399593190906,
+        "pct_true_plane": 0.34838709677419355,
+        "rho": {
+          "ci_high": 0.6875430718475071,
+          "ci_low": 0.03544538123167152,
+          "mean": 0.3711143695014662,
+          "n": 10
+        }
+      },
+      "field:harmonic_ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.17419629765395886,
+          "ci_low": 0.011620234604105537,
+          "mean": 0.08497067448680348,
+          "n": 10
+        },
+        "heldout_nll": 3.4329399593190906,
+        "pct_true_plane": 0.34838709677419355,
+        "rho": {
+          "ci_high": 0.6875430718475071,
+          "ci_low": 0.03544538123167152,
+          "mean": 0.3711143695014662,
+          "n": 10
+        }
+      },
+      "field:harmonic_ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.17419629765395886,
+          "ci_low": 0.011620234604105537,
+          "mean": 0.08497067448680348,
+          "n": 10
+        },
+        "heldout_nll": 3.4329399593190906,
+        "pct_true_plane": 0.34838709677419355,
+        "rho": {
+          "ci_high": 0.6875430718475071,
+          "ci_low": 0.03544538123167152,
+          "mean": 0.3711143695014662,
+          "n": 10
+        }
+      },
+      "field:incumbent_tophat_mean": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.0,
+          "ci_low": 0.0,
+          "mean": 0.0,
+          "n": 10
+        },
+        "heldout_nll": 3.332653925559491,
+        "pct_true_plane": 0.26774193548387093,
+        "rho": {
+          "ci_high": 0.582295637829912,
+          "ci_low": -0.013014112903225811,
+          "mean": 0.2861436950146628,
+          "n": 10
+        }
+      },
+      "field:kink2_ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.15832203079178886,
+          "ci_low": 0.004252199413489738,
+          "mean": 0.07496334310850439,
+          "n": 10
+        },
+        "heldout_nll": 3.463495312910907,
+        "pct_true_plane": 0.3516129032258064,
+        "rho": {
+          "ci_high": 0.6756607404692082,
+          "ci_low": 0.023324780058651084,
+          "mean": 0.36110703812316713,
+          "n": 10
+        }
+      },
+      "field:kink2_ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.11506873167155428,
+          "ci_low": -0.04813049853372432,
+          "mean": 0.027162756598240474,
+          "n": 10
+        },
+        "heldout_nll": 3.5425715944792273,
+        "pct_true_plane": 0.4129032258064516,
+        "rho": {
+          "ci_high": 0.6258797653958943,
+          "ci_low": -0.018857221407624625,
+          "mean": 0.31330645161290327,
+          "n": 10
+        }
+      },
+      "field:kink2_ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.08933651026392955,
+          "ci_low": -0.0575879765395894,
+          "mean": 0.020711143695014634,
+          "n": 10
+        },
+        "heldout_nll": 3.5929596490063225,
+        "pct_true_plane": 0.4870967741935484,
+        "rho": {
+          "ci_high": 0.586153775659824,
+          "ci_low": 0.01832844574780057,
+          "mean": 0.30685483870967734,
+          "n": 10
+        }
+      },
+      "field:kink2_ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.032039039589442785,
+          "ci_low": -0.2947589809384164,
+          "mean": -0.13262463343108505,
+          "n": 10
+        },
+        "heldout_nll": 3.6138483179302527,
+        "pct_true_plane": 0.5387096774193548,
+        "rho": {
+          "ci_high": 0.3196141862170087,
+          "ci_low": 0.0027850073313782932,
+          "mean": 0.1535190615835777,
+          "n": 10
+        }
+      },
+      "field:sech2_ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.013086510263929601,
+          "ci_low": -0.0019794721407625252,
+          "mean": 0.0051686217008797275,
+          "n": 10
+        },
+        "heldout_nll": 3.3181617210087815,
+        "pct_true_plane": 0.2645161290322581,
+        "rho": {
+          "ci_high": 0.5872470674486803,
+          "ci_low": -0.009144978005865107,
+          "mean": 0.2913123167155425,
+          "n": 10
+        }
+      },
+      "field:sech2_ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.06737536656891494,
+          "ci_low": -0.010557184750733122,
+          "mean": 0.0291055718475073,
+          "n": 10
+        },
+        "heldout_nll": 3.314666936595672,
+        "pct_true_plane": 0.26774193548387093,
+        "rho": {
+          "ci_high": 0.6224706744868034,
+          "ci_low": -0.002419354838709686,
+          "mean": 0.3152492668621701,
+          "n": 10
+        }
+      },
+      "field:sech2_ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.13053519061583577,
+          "ci_low": -0.021923570381231657,
+          "mean": 0.050476539589442794,
+          "n": 10
+        },
+        "heldout_nll": 3.3466072071134874,
+        "pct_true_plane": 0.30322580645161284,
+        "rho": {
+          "ci_high": 0.656419538123167,
+          "ci_low": -0.0016129032258064449,
+          "mean": 0.33662023460410556,
+          "n": 10
+        }
+      },
+      "field:sech2_ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.17467100439882702,
+          "ci_low": 0.007658541055718452,
+          "mean": 0.08368768328445746,
+          "n": 10
+        },
+        "heldout_nll": 3.4110892783098756,
+        "pct_true_plane": 0.3419354838709677,
+        "rho": {
+          "ci_high": 0.6853748167155425,
+          "ci_low": 0.031627565982404696,
+          "mean": 0.3698313782991203,
+          "n": 10
+        }
+      },
+      "field:sech4_ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.0015395894428152012,
+          "ci_low": -0.016055718475073325,
+          "mean": -0.006598240469208247,
+          "n": 10
+        },
+        "heldout_nll": 3.305837873139647,
+        "pct_true_plane": 0.27419354838709675,
+        "rho": {
+          "ci_high": 0.5744620601173018,
+          "ci_low": -0.016285740469208214,
+          "mean": 0.27954545454545443,
+          "n": 10
+        }
+      },
+      "field:sech4_ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.022030791788856276,
+          "ci_low": -0.009824046920821127,
+          "mean": 0.007294721407624627,
+          "n": 10
+        },
+        "heldout_nll": 3.319176791051428,
+        "pct_true_plane": 0.27096774193548384,
+        "rho": {
+          "ci_high": 0.5948735337243402,
+          "ci_low": -0.015805535190615803,
+          "mean": 0.29343841642228735,
+          "n": 10
+        }
+      },
+      "field:sech4_ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.07921645894428148,
+          "ci_low": -0.01957569648093844,
+          "mean": 0.02965542521994132,
+          "n": 10
+        },
+        "heldout_nll": 3.3165362457779777,
+        "pct_true_plane": 0.27096774193548384,
+        "rho": {
+          "ci_high": 0.6274560117302052,
+          "ci_low": -0.007187500000000024,
+          "mean": 0.31579912023460405,
+          "n": 10
+        }
+      },
+      "field:sech4_ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.15403317448680345,
+          "ci_low": -0.010263929618768344,
+          "mean": 0.06642228739002931,
+          "n": 10
+        },
+        "heldout_nll": 3.37886126736655,
+        "pct_true_plane": 0.3064516129032258,
+        "rho": {
+          "ci_high": 0.6713059017595306,
+          "ci_low": 0.010591092375366573,
+          "mean": 0.352565982404692,
+          "n": 10
+        }
+      },
+      "field:tophat_ell1.5": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.0011006231671554262,
+          "ci_low": -0.007991202346041055,
+          "mean": -0.0028225806451613127,
+          "n": 10
+        },
+        "heldout_nll": 3.332508392414799,
+        "pct_true_plane": 0.26774193548387093,
+        "rho": {
+          "ci_high": 0.5813810483870967,
+          "ci_low": -0.019283357771261,
+          "mean": 0.2833211143695014,
+          "n": 10
+        }
+      },
+      "mode:compliance@gamma0@ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.07536931818181812,
+          "ci_low": -0.38141953812316715,
+          "mean": -0.14600439882697952,
+          "n": 10
+        },
+        "heldout_nll": 3.0493585278520765,
+        "pct_true_plane": 0.2258064516129032,
+        "rho": {
+          "ci_high": 0.2849715909090909,
+          "ci_low": 0.005386730205278589,
+          "mean": 0.14013929618768328,
+          "n": 10
+        }
+      },
+      "mode:compliance@gamma0@ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.05686308651026382,
+          "ci_low": -0.3861464442815249,
+          "mean": -0.15832111436950144,
+          "n": 10
+        },
+        "heldout_nll": 2.9991324831430117,
+        "pct_true_plane": 0.22258064516129034,
+        "rho": {
+          "ci_high": 0.26646444281524917,
+          "ci_low": -0.0040331744868035094,
+          "mean": 0.12782258064516128,
+          "n": 10
+        }
+      },
+      "mode:compliance@gamma0@ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.04124633431085031,
+          "ci_low": -0.4144794721407624,
+          "mean": -0.1802052785923754,
+          "n": 10
+        },
+        "heldout_nll": 3.031982751752797,
+        "pct_true_plane": 0.2161290322580645,
+        "rho": {
+          "ci_high": 0.22173753665689144,
+          "ci_low": -0.0034851539589442803,
+          "mean": 0.10593841642228738,
+          "n": 10
+        }
+      },
+      "mode:compliance@gamma0@ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.02393695014662759,
+          "ci_low": -0.5093924120234605,
+          "mean": -0.24197214076246332,
+          "n": 10
+        },
+        "heldout_nll": 3.264148196688242,
+        "pct_true_plane": 0.2290322580645161,
+        "rho": {
+          "ci_high": 0.08827254398826977,
+          "ci_low": 0.0019061583577712593,
+          "mean": 0.04417155425219941,
+          "n": 10
+        }
+      },
+      "mode:compliance@near@ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.1691376466275659,
+          "ci_low": -0.45029875366568906,
+          "mean": -0.145307917888563,
+          "n": 10
+        },
+        "heldout_nll": 3.0617583457217936,
+        "pct_true_plane": 0.1935483870967742,
+        "rho": {
+          "ci_high": 0.27687774926686204,
+          "ci_low": 0.007730938416422287,
+          "mean": 0.14083577712609968,
+          "n": 10
+        }
+      },
+      "mode:compliance@near@ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.14564149560117295,
+          "ci_low": -0.4448093841642229,
+          "mean": -0.15399560117302052,
+          "n": 10
+        },
+        "heldout_nll": 2.96108145725729,
+        "pct_true_plane": 0.18709677419354837,
+        "rho": {
+          "ci_high": 0.26037848240469197,
+          "ci_low": 0.010776209677419353,
+          "mean": 0.1321480938416422,
+          "n": 10
+        }
+      },
+      "mode:compliance@near@ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.11968841642228732,
+          "ci_low": -0.4584320014662756,
+          "mean": -0.17712609970674484,
+          "n": 10
+        },
+        "heldout_nll": 2.935734219387027,
+        "pct_true_plane": 0.2,
+        "rho": {
+          "ci_high": 0.21129032258064512,
+          "ci_low": 0.010043988269794716,
+          "mean": 0.10901759530791785,
+          "n": 10
+        }
+      },
+      "mode:compliance@near@ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.05887738269794711,
+          "ci_low": -0.5290001832844574,
+          "mean": -0.2384897360703812,
+          "n": 10
+        },
+        "heldout_nll": 3.240190006643126,
+        "pct_true_plane": 0.2225806451612903,
+        "rho": {
+          "ci_high": 0.08343108504398826,
+          "ci_low": 0.010520527859237535,
+          "mean": 0.047653958944281524,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@gamma0@ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.39714167888563046,
+          "ci_low": -0.24752016129032256,
+          "mean": 0.06821847507331377,
+          "n": 10
+        },
+        "heldout_nll": 3.360132500535665,
+        "pct_true_plane": 0.33548387096774196,
+        "rho": {
+          "ci_high": 0.5385639662756597,
+          "ci_low": 0.14185575513196486,
+          "mean": 0.35436217008797655,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@gamma0@ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.40978830645161296,
+          "ci_low": -0.2523460410557184,
+          "mean": 0.07261730205278591,
+          "n": 10
+        },
+        "heldout_nll": 3.3925780370879948,
+        "pct_true_plane": 0.31935483870967746,
+        "rho": {
+          "ci_high": 0.5508073680351906,
+          "ci_low": 0.13247434017595308,
+          "mean": 0.35876099706744863,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@gamma0@ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.2490844941348973,
+          "ci_low": -0.34058192815249266,
+          "mean": -0.0528225806451613,
+          "n": 10
+        },
+        "heldout_nll": 3.367390717400299,
+        "pct_true_plane": 0.3258064516129032,
+        "rho": {
+          "ci_high": 0.3562692448680352,
+          "ci_low": 0.09405975073313783,
+          "mean": 0.23332111436950145,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@gamma0@ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.06452071114369495,
+          "ci_low": -0.39080370234604106,
+          "mean": -0.17785923753665686,
+          "n": 10
+        },
+        "heldout_nll": 3.5537550961420683,
+        "pct_true_plane": 0.4,
+        "rho": {
+          "ci_high": 0.2370005498533722,
+          "ci_low": -0.028673020527859222,
+          "mean": 0.10828445747800586,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@near@ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.4227300219941347,
+          "ci_low": -0.3148524560117302,
+          "mean": 0.04028592375366567,
+          "n": 10
+        },
+        "heldout_nll": 3.423884053088981,
+        "pct_true_plane": 0.35161290322580646,
+        "rho": {
+          "ci_high": 0.5373561217008798,
+          "ci_low": 0.0868740835777126,
+          "mean": 0.32642961876832843,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@near@ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.45769886363636364,
+          "ci_low": -0.27940340909090905,
+          "mean": 0.08288123167155423,
+          "n": 10
+        },
+        "heldout_nll": 3.3812434011610093,
+        "pct_true_plane": 0.30322580645161296,
+        "rho": {
+          "ci_high": 0.5679252199413489,
+          "ci_low": 0.1268511730205279,
+          "mean": 0.369024926686217,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@near@ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.2949890029325511,
+          "ci_low": -0.3506634897360705,
+          "mean": -0.036656891495601175,
+          "n": 10
+        },
+        "heldout_nll": 3.343887011772277,
+        "pct_true_plane": 0.3354838709677419,
+        "rho": {
+          "ci_high": 0.39237628299120236,
+          "ci_low": 0.08148552052785925,
+          "mean": 0.24948680351906155,
+          "n": 10
+        }
+      },
+      "mode:lam_restricted@near@ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.12820106304985318,
+          "ci_low": -0.44076246334310853,
+          "mean": -0.1714076246334311,
+          "n": 10
+        },
+        "heldout_nll": 3.5354389597670504,
+        "pct_true_plane": 0.4,
+        "rho": {
+          "ci_high": 0.22375458211143692,
+          "ci_low": 0.004946847507331372,
+          "mean": 0.11473607038123165,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@gamma0@ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.4011052052785922,
+          "ci_low": -0.2625797287390029,
+          "mean": 0.06224340175953076,
+          "n": 10
+        },
+        "heldout_nll": 3.3757351976236563,
+        "pct_true_plane": 0.33870967741935487,
+        "rho": {
+          "ci_high": 0.5386015395894427,
+          "ci_low": 0.1253619868035191,
+          "mean": 0.3483870967741935,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@gamma0@ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.42769153225806417,
+          "ci_low": -0.24582294721407627,
+          "mean": 0.08698680351906157,
+          "n": 10
+        },
+        "heldout_nll": 3.383136678000804,
+        "pct_true_plane": 0.31290322580645163,
+        "rho": {
+          "ci_high": 0.572107771260997,
+          "ci_low": 0.1351365469208211,
+          "mean": 0.3731304985337243,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@gamma0@ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.28801319648093837,
+          "ci_low": -0.3326631231671554,
+          "mean": -0.028592375366568917,
+          "n": 10
+        },
+        "heldout_nll": 3.394043897856032,
+        "pct_true_plane": 0.3225806451612903,
+        "rho": {
+          "ci_high": 0.40326246334310845,
+          "ci_low": 0.08614002932551319,
+          "mean": 0.2575513196480938,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@gamma0@ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.0840973240469207,
+          "ci_low": -0.5101264662756597,
+          "mean": -0.2152126099706745,
+          "n": 10
+        },
+        "heldout_nll": 3.5304817638508768,
+        "pct_true_plane": 0.4129032258064516,
+        "rho": {
+          "ci_high": 0.10938508064516127,
+          "ci_low": 0.027197580645161295,
+          "mean": 0.07093108504398828,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@near@ell1": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.42174120234604096,
+          "ci_low": -0.3091688049853373,
+          "mean": 0.04479472140762462,
+          "n": 10
+        },
+        "heldout_nll": 3.374303494711236,
+        "pct_true_plane": 0.33225806451612905,
+        "rho": {
+          "ci_high": 0.5447956378299119,
+          "ci_low": 0.08405241935483868,
+          "mean": 0.3309384164222874,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@near@ell2.255": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.45866385630498513,
+          "ci_low": -0.2705351906158358,
+          "mean": 0.08977272727272723,
+          "n": 10
+        },
+        "heldout_nll": 3.35969437694155,
+        "pct_true_plane": 0.30645161290322587,
+        "rho": {
+          "ci_high": 0.5853913123167152,
+          "ci_low": 0.1270097140762463,
+          "mean": 0.37591642228739,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@near@ell4": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.31902584310850435,
+          "ci_low": -0.3372553152492669,
+          "mean": -0.012939882697947224,
+          "n": 10
+        },
+        "heldout_nll": 3.3841212688867386,
+        "pct_true_plane": 0.3258064516129032,
+        "rho": {
+          "ci_high": 0.4269125733137829,
+          "ci_low": 0.08841000733137831,
+          "mean": 0.2732038123167155,
+          "n": 10
+        }
+      },
+      "mode:rayleigh@near@ell8": {
+        "drho_vs_incumbent": {
+          "ci_high": 0.08783449413489727,
+          "ci_low": -0.5044510630498533,
+          "mean": -0.21103372434017595,
+          "n": 10
+        },
+        "heldout_nll": 3.5278829849120497,
+        "pct_true_plane": 0.4032258064516129,
+        "rho": {
+          "ci_high": 0.11649926686217002,
+          "ci_low": 0.02719941348973607,
+          "mean": 0.0751099706744868,
+          "n": 10
+        }
+      }
+    },
+    "n_field_arms": 22,
+    "n_mode_arms": 24,
+    "side_finding_kernel_width": {
+      "caveat": "the wide kernels are the BEST of 22 correlated field arms; they clear the shuffled-field best-of null at n = 16 (0.334 against p95 0.282) but not at n = 10 (0.376 against p95 0.406). The paired kernel-versus-kernel interval is the tighter statement because both kernels read the identical field.",
+      "gauss_ell8_drho_vs_incumbent_n16": {
+        "ci_high": 0.1355388563049853,
+        "ci_low": 0.02009141312316714,
+        "mean": 0.0740240102639296,
+        "n": 16
+      },
+      "harmonic_drho_vs_incumbent_n16": {
+        "ci_high": 0.12878081469941344,
+        "ci_low": 0.017090702895894413,
+        "mean": 0.06850256598240467,
+        "n": 16
+      },
+      "kink2_fitted_width_drho_vs_incumbent_n16": {
+        "ci_high": 0.08007239736070382,
+        "ci_low": -0.0275155791788856,
+        "mean": 0.022612719941349,
+        "n": 16
+      },
+      "statement": "on the SAME soft10 field, replacing the incumbent 1.5-diameter top-hat slab with a wide or first-harmonic kernel improves the within-glass ranking, with a paired interval excluding zero at both n. The theory's own kernel at the fitted width does not."
+    },
+    "the_collapse": {
+      "lam_restricted_gamma0_fitted_width_n10": {
+        "ci_high": 0.5508073680351906,
+        "ci_low": 0.13247434017595308,
+        "mean": 0.35876099706744863,
+        "n": 10
+      },
+      "lam_restricted_gamma0_fitted_width_n16": {
+        "ci_high": 0.41750309292521987,
+        "ci_low": -0.04688244593108503,
+        "mean": 0.19407532991202342,
+        "n": 16
+      },
+      "randomized_band_best_of_24_null_p95_n10": 0.2742925219941348,
+      "randomized_band_best_of_24_null_p95_n16": 0.22029302602639295,
+      "rayleigh_gamma0_fitted_width_n10": {
+        "ci_high": 0.572107771260997,
+        "ci_low": 0.1351365469208211,
+        "mean": 0.3731304985337243,
+        "n": 10
+      },
+      "rayleigh_gamma0_fitted_width_n16": {
+        "ci_high": 0.43797023918621675,
+        "ci_low": -0.05120795912756598,
+        "mean": 0.203125,
+        "n": 16
+      },
+      "statement": "the two ordinary-Hessian energies clear the bar at n = 10 and clear the best-of-24 randomized-band null there (p < 0.01), then lose it entirely on six extra in-family glasses"
+    },
+    "the_one_stable_mode_signal": {
+      "arm": "mode:compliance@gamma0@ell2.255",
+      "dnll_vs_incumbent_n10": {
+        "ci_high": 0.7849145767067243,
+        "ci_low": -0.1178652353291829,
+        "mean": 0.333521442416479,
+        "n": 10
+      },
+      "dnll_vs_incumbent_n16": {
+        "ci_high": 0.584723021392497,
+        "ci_low": 0.0039188659093420215,
+        "mean": 0.29095873361961316,
+        "n": 16
+      },
+      "incumbent_pct_true_plane_n10": 0.26774193548387093,
+      "incumbent_pct_true_plane_n16": 0.3286290322580645,
+      "incumbent_z_true_band": 0.7120849950276902,
+      "p_true_above_random": 0.001953125,
+      "pct_true_plane_n10": 0.22258064516129034,
+      "pct_true_plane_n16": 0.25,
+      "rho_n10": {
+        "ci_high": 0.26646444281524917,
+        "ci_low": -0.0040331744868035094,
+        "mean": 0.12782258064516128,
+        "n": 10
+      },
+      "rho_n16": {
+        "ci_high": 0.2307809063416422,
+        "ci_low": 0.029117027126099714,
+        "mean": 0.12926136363636362,
+        "n": 16
+      },
+      "statement": "the SCREENED compliance is the only mode arm whose value does not move with n, and it beats the incumbent on the endpoints that measure whether the TRUE plane is near the top, while losing on Spearman rho, which measures whether the whole ordering decays with distance. A selector does not need the second property",
+      "verdict": "sub-bar. The paired NLL interval excludes zero only at n = 16 (+0.291 [+0.004, +0.585], 8.5 percent) and the amplifier's own bar was 15 percent, so this is a lead, not a pass",
+      "z_random_bands": -0.2468312243851344,
+      "z_strongest_false_band": 1.4836985512914629,
+      "z_true_band": 1.0532000446263967
+    },
+    "what": "translate the fitted kink over all 32 frozen candidate offsets and price it three ways at gamma = 0 and at 0.9 gamma_y, matrix free: one sparse LU per (glass, strain) serves all offsets and nothing is diagonalized"
+  },
+  "LEG_4_controls": {
+    "deliberately_wrong_widths": {
+      "ells_priced": [
+        2.255,
+        1.0,
+        4.0,
+        8.0
+      ],
+      "primary_width_from_stage2": 2.255,
+      "reading": "the mode arms are strongly width dependent and peak at the width fitted from the outcome profile, which is the one thing that behaves as the mode hypothesis requires: rayleigh at gamma = 0 goes +0.348 at ell = 1, +0.373 at the fitted 2.255, +0.258 at 4 and +0.071 at 8. A flat width dependence would have meant the shape did no work"
+    },
+    "forward_reverse_sign": {
+      "reverse_rho_best_mode_arm": {
+        "ci_high": 0.38061491935483854,
+        "ci_low": -0.2153271627565982,
+        "mean": 0.08013196480938417,
+        "n": 10
+      },
+      "reverse_rho_incumbent": {
+        "ci_high": 0.5053885630498534,
+        "ci_low": -0.19289222873900289,
+        "mean": 0.14985337243401764,
+        "n": 10
+      },
+      "reverse_rho_primary_arm": {
+        "ci_high": 0.2375027492668621,
+        "ci_low": -0.009799303519061575,
+        "mean": 0.11173020527859237,
+        "n": 10
+      },
+      "statement": "the (0, 1) family is PARITY EVEN under the x-mirror reversal this project uses, so every score here is numerically identical under reversal while the band relocates (the project measures strict plane retention 2/30). No parity-even score can predict both, and none does: every arm's reverse rho falls to +0.00 to +0.15 against +0.04 to +0.38 forward. This bounds direction-specific artifacts at zero and is a limit on the whole structural programme, not on this gate."
+    },
+    "randomized_translated_bands": {
+      "n10": {
+        "max_statistic": {
+          "max": 0.45498533724340173,
+          "mean": 0.10479294354838709,
+          "p95": 0.2742925219941348,
+          "p99": 0.3549563782991202,
+          "sd": 0.08348117886262517
+        },
+        "n_arms": 24,
+        "n_draws": 2000,
+        "single_arm_p95": {
+          "mode:compliance@gamma0@ell1": 0.11980205278592375,
+          "mode:compliance@gamma0@ell2.255": 0.11302052785923752,
+          "mode:compliance@gamma0@ell4": 0.09175403225806451,
+          "mode:compliance@gamma0@ell8": 0.03684200879765395,
+          "mode:compliance@near@ell1": 0.10880131964809381,
+          "mode:compliance@near@ell2.255": 0.10130131964809382,
+          "mode:compliance@near@ell4": 0.08240469208211142,
+          "mode:compliance@near@ell8": 0.031783357771261,
+          "mode:lam_restricted@gamma0@ell1": 0.20617851906158352,
+          "mode:lam_restricted@gamma0@ell2.255": 0.22920087976539585,
+          "mode:lam_restricted@gamma0@ell4": 0.1596847507331378,
+          "mode:lam_restricted@gamma0@ell8": 0.12178152492668617,
+          "mode:lam_restricted@near@ell1": 0.22863269794721405,
+          "mode:lam_restricted@near@ell2.255": 0.24537390029325498,
+          "mode:lam_restricted@near@ell4": 0.17168804985337238,
+          "mode:lam_restricted@near@ell8": 0.09640395894428148,
+          "mode:rayleigh@gamma0@ell1": 0.20604838709677412,
+          "mode:rayleigh@gamma0@ell2.255": 0.2416532258064516,
+          "mode:rayleigh@gamma0@ell4": 0.18030608504398818,
+          "mode:rayleigh@gamma0@ell8": 0.05326429618768328,
+          "mode:rayleigh@near@ell1": 0.23753848973607034,
+          "mode:rayleigh@near@ell2.255": 0.2607936217008797,
+          "mode:rayleigh@near@ell4": 0.1923038856304985,
+          "mode:rayleigh@near@ell8": 0.0540432551319648
+        }
+      },
+      "n16": {
+        "max_statistic": {
+          "max": 0.35481579912023453,
+          "mean": 0.08372358412756598,
+          "p95": 0.22029302602639295,
+          "p99": 0.2907526118035191,
+          "sd": 0.0674440040482331
+        },
+        "n_arms": 24,
+        "n_draws": 2000,
+        "single_arm_p95": {
+          "mode:compliance@gamma0@ell1": 0.10163581378299116,
+          "mode:compliance@gamma0@ell2.255": 0.09361711876832841,
+          "mode:compliance@gamma0@ell4": 0.07572397360703811,
+          "mode:compliance@gamma0@ell8": 0.02997617302052785,
+          "mode:compliance@near@ell1": 0.08890441715542521,
+          "mode:compliance@near@ell2.255": 0.08038283541055716,
+          "mode:compliance@near@ell4": 0.06512096774193546,
+          "mode:compliance@near@ell8": 0.02565982404692082,
+          "mode:lam_restricted@gamma0@ell1": 0.1851906158357771,
+          "mode:lam_restricted@gamma0@ell2.255": 0.19516129032258062,
+          "mode:lam_restricted@gamma0@ell4": 0.13124312683284456,
+          "mode:lam_restricted@gamma0@ell8": 0.09424143145161289,
+          "mode:lam_restricted@near@ell1": 0.17924074413489732,
+          "mode:lam_restricted@near@ell2.255": 0.1965130131964809,
+          "mode:lam_restricted@near@ell4": 0.13152149010263928,
+          "mode:lam_restricted@near@ell8": 0.07457615469208209,
+          "mode:rayleigh@gamma0@ell1": 0.18519061583577703,
+          "mode:rayleigh@gamma0@ell2.255": 0.2063828812316715,
+          "mode:rayleigh@gamma0@ell4": 0.1512463343108504,
+          "mode:rayleigh@gamma0@ell8": 0.044884072580645154,
+          "mode:rayleigh@near@ell1": 0.18431772360703805,
+          "mode:rayleigh@near@ell2.255": 0.205695564516129,
+          "mode:rayleigh@near@ell4": 0.15126466275659822,
+          "mode:rayleigh@near@ell8": 0.042132514662756596
+        }
+      }
+    },
+    "shuffled_structural_field": {
+      "n10": {
+        "max": 0.5394061583577713,
+        "mean": 0.11567265395894429,
+        "p95": 0.40637829912023465,
+        "sd": 0.168980459340675
+      },
+      "n16": {
+        "max": 0.2985932917888563,
+        "mean": 0.08997090359237536,
+        "p95": 0.2819865744134898,
+        "sd": 0.09885064720026875
+      },
+      "reading": "the field-integral column is UNDERPOWERED at n = 10: the best of 22 arms on a spatially destroyed field reaches +0.406 at the 95th percentile, above every real arm's value. Nothing in that column is resolved at n = 10, including the incumbent. At n = 16 the null falls to +0.282 and the wide kernels clear it."
+    },
+    "width_matched_gaussian_and_first_harmonic": "priced as full arms, not as an afterthought: gauss and harmonic appear at four widths each in the arm table above"
+  },
+  "LEG_5_strain_susceptibility": {
+    "all_in_family": {
+      "compliance": {
+        "at_true_band_gamma0": {
+          "ci_high": 3.8543022300383067,
+          "ci_low": 3.2622582581896804,
+          "mean": 3.539148798690746,
+          "n": 16
+        },
+        "at_true_band_near_yield": {
+          "ci_high": 6.472661859751379,
+          "ci_low": 5.245025880915352,
+          "mean": 5.853957868288589,
+          "n": 16
+        },
+        "min_over_offsets_gamma0": {
+          "ci_high": 3.4251479408735177,
+          "ci_low": 2.9584224260433096,
+          "mean": 3.1748922190099176,
+          "n": 16
+        },
+        "min_over_offsets_near_yield": {
+          "ci_high": 4.631787980793421,
+          "ci_low": 4.0639366964067385,
+          "mean": 4.347208545482555,
+          "n": 16
+        },
+        "ratio_near_over_gamma0_at_true_band": {
+          "ci_high": 1.7750791159840074,
+          "ci_low": 1.5379542010262177,
+          "mean": 1.6545503581610825,
+          "n": 16
+        },
+        "ratio_near_over_gamma0_of_min": {
+          "ci_high": 1.4284793788817327,
+          "ci_low": 1.323872058851316,
+          "mean": 1.375107687829585,
+          "n": 16
+        },
+        "wilcoxon_p_near_below_gamma0_at_true_band": 1.0,
+        "wilcoxon_p_near_below_gamma0_of_min": 1.0
+      },
+      "lam_restricted": {
+        "at_true_band_gamma0": {
+          "ci_high": 0.8017302483610105,
+          "ci_low": 0.7139098200870075,
+          "mean": 0.7574958160507645,
+          "n": 16
+        },
+        "at_true_band_near_yield": {
+          "ci_high": 0.7831103816834142,
+          "ci_low": 0.6996111289140967,
+          "mean": 0.7411048175994344,
+          "n": 16
+        },
+        "min_over_offsets_gamma0": {
+          "ci_high": 0.7251390385187406,
+          "ci_low": 0.6709582768683194,
+          "mean": 0.6984259409281901,
+          "n": 16
+        },
+        "min_over_offsets_near_yield": {
+          "ci_high": 0.6900560976161642,
+          "ci_low": 0.63666205901818,
+          "mean": 0.6630861044929389,
+          "n": 16
+        },
+        "ratio_near_over_gamma0_at_true_band": {
+          "ci_high": 1.0061244313546485,
+          "ci_low": 0.953698012930887,
+          "mean": 0.9802250617736036,
+          "n": 16
+        },
+        "ratio_near_over_gamma0_of_min": {
+          "ci_high": 0.9659074734216305,
+          "ci_low": 0.9358942466415655,
+          "mean": 0.9497042928653617,
+          "n": 16
+        },
+        "wilcoxon_p_near_below_gamma0_at_true_band": 0.087677001953125,
+        "wilcoxon_p_near_below_gamma0_of_min": 0.000152587890625
+      },
+      "rayleigh": {
+        "at_true_band_gamma0": {
+          "ci_high": 0.8076191677085794,
+          "ci_low": 0.7161054885952218,
+          "mean": 0.7613523161927502,
+          "n": 16
+        },
+        "at_true_band_near_yield": {
+          "ci_high": 0.8135956877096292,
+          "ci_low": 0.7259320244300072,
+          "mean": 0.7694148492371837,
+          "n": 16
+        },
+        "min_over_offsets_gamma0": {
+          "ci_high": 0.7267751459860576,
+          "ci_low": 0.6720491497105427,
+          "mean": 0.6996852985224471,
+          "n": 16
+        },
+        "min_over_offsets_near_yield": {
+          "ci_high": 0.7208451000606662,
+          "ci_low": 0.6621496948178063,
+          "mean": 0.6912213273520051,
+          "n": 16
+        },
+        "ratio_near_over_gamma0_at_true_band": {
+          "ci_high": 1.0374909713050124,
+          "ci_low": 0.9865840100460753,
+          "mean": 1.0126156579770313,
+          "n": 16
+        },
+        "ratio_near_over_gamma0_of_min": {
+          "ci_high": 1.0037178352094422,
+          "ci_low": 0.9741640840181153,
+          "mean": 0.9877819244550391,
+          "n": 16
+        },
+        "wilcoxon_p_near_below_gamma0_at_true_band": 0.8122711181640625,
+        "wilcoxon_p_near_below_gamma0_of_min": 0.0583343505859375
+      },
+      "strain": {
+        "fraction_of_yield": 0.8987292361323642,
+        "gamma_near_mean": 0.0744,
+        "gamma_y_mean": 0.082775
+      }
+    },
+    "ell": 2.255,
+    "note": "Stage 5: is the restricted mode SOFTENING toward yield, and what would a pulse cost?",
+    "primary_n10": {
+      "compliance": {
+        "at_true_band_gamma0": {
+          "ci_high": 3.7897164439752493,
+          "ci_low": 3.236098421257554,
+          "mean": 3.4993432360389085,
+          "n": 10
+        },
+        "at_true_band_near_yield": {
+          "ci_high": 6.626468715301337,
+          "ci_low": 5.132558022804862,
+          "mean": 5.8743134661325405,
+          "n": 10
+        },
+        "min_over_offsets_gamma0": {
+          "ci_high": 3.3062710160363418,
+          "ci_low": 2.9218931985474326,
+          "mean": 3.107881420505194,
+          "n": 10
+        },
+        "min_over_offsets_near_yield": {
+          "ci_high": 4.698414837934042,
+          "ci_low": 4.0823540019028215,
+          "mean": 4.381694418539165,
+          "n": 10
+        },
+        "ratio_near_over_gamma0_at_true_band": {
+          "ci_high": 1.7815258086204635,
+          "ci_low": 1.548532518162209,
+          "mean": 1.666973727350261,
+          "n": 10
+        },
+        "ratio_near_over_gamma0_of_min": {
+          "ci_high": 1.4764900113688333,
+          "ci_low": 1.3520957763022383,
+          "mean": 1.4110939834190108,
+          "n": 10
+        },
+        "wilcoxon_p_near_below_gamma0_at_true_band": 1.0,
+        "wilcoxon_p_near_below_gamma0_of_min": 1.0
+      },
+      "lam_restricted": {
+        "at_true_band_gamma0": {
+          "ci_high": 0.80790591418454,
+          "ci_low": 0.7067497960146216,
+          "mean": 0.7552179280146144,
+          "n": 10
+        },
+        "at_true_band_near_yield": {
+          "ci_high": 0.8008860085421083,
+          "ci_low": 0.6814053884318806,
+          "mean": 0.7401295549013369,
+          "n": 10
+        },
+        "min_over_offsets_gamma0": {
+          "ci_high": 0.7195828313320386,
+          "ci_low": 0.6765559848054121,
+          "mean": 0.6976888864359825,
+          "n": 10
+        },
+        "min_over_offsets_near_yield": {
+          "ci_high": 0.6951733425694183,
+          "ci_low": 0.6377874137743338,
+          "mean": 0.6659150628316617,
+          "n": 10
+        },
+        "ratio_near_over_gamma0_at_true_band": {
+          "ci_high": 1.0023313759798915,
+          "ci_low": 0.9515161319602894,
+          "mean": 0.9782058943217742,
+          "n": 10
+        },
+        "ratio_near_over_gamma0_of_min": {
+          "ci_high": 0.9760908433975573,
+          "ci_low": 0.9350515256287758,
+          "mean": 0.953875258223398,
+          "n": 10
+        },
+        "wilcoxon_p_near_below_gamma0_at_true_band": 0.0966796875,
+        "wilcoxon_p_near_below_gamma0_of_min": 0.0048828125
+      },
+      "rayleigh": {
+        "at_true_band_gamma0": {
+          "ci_high": 0.8104785816167489,
+          "ci_low": 0.708051943883286,
+          "mean": 0.7572376932858815,
+          "n": 10
+        },
+        "at_true_band_near_yield": {
+          "ci_high": 0.8299879023800962,
+          "ci_low": 0.707136461726842,
+          "mean": 0.7672023688051427,
+          "n": 10
+        },
+        "min_over_offsets_gamma0": {
+          "ci_high": 0.72046310383125,
+          "ci_low": 0.6772915211650753,
+          "mean": 0.6985800330865053,
+          "n": 10
+        },
+        "min_over_offsets_near_yield": {
+          "ci_high": 0.7268088972930535,
+          "ci_low": 0.6649376654119383,
+          "mean": 0.6951036377519573,
+          "n": 10
+        },
+        "ratio_near_over_gamma0_at_true_band": {
+          "ci_high": 1.0342896770437966,
+          "ci_low": 0.9859674162478435,
+          "mean": 1.0113744803115974,
+          "n": 10
+        },
+        "ratio_near_over_gamma0_of_min": {
+          "ci_high": 1.016153503514253,
+          "ci_low": 0.9756930497543588,
+          "mean": 0.9942309072826563,
+          "n": 10
+        },
+        "wilcoxon_p_near_below_gamma0_at_true_band": 0.8623046875,
+        "wilcoxon_p_near_below_gamma0_of_min": 0.2783203125
+      },
+      "strain": {
+        "fraction_of_yield": 0.8984537384208332,
+        "gamma_near_mean": 0.07936000000000001,
+        "gamma_y_mean": 0.08832000000000001
+      }
+    },
+    "pulsed_write_spec_UNAUTHORIZED": {
+      "amplitude": {
+        "definition": "displacement field u = A * xhat * K_l(y - X_target), the unit-norm translated kink itself, so the pulse is mode matched by construction and its mode-orthogonal component is exactly zero",
+        "elastic_work_scaling": "W = 0.5 * A^2 / chi, with chi the compliance above",
+        "measured_harmonic_compliance_gamma0": 3.4993432360389085,
+        "measured_harmonic_compliance_near_yield": 5.8743134661325405,
+        "start_amplitude_in_units_of_the_project_norm": "0.25x of the frozen 3.101794 total displacement norm, i.e. one quarter of the lowest dose the phase campaign already showed to be reversible, because a mode-matched pulse is not required to leave the basin permanently",
+        "target_collective_slip": 1.6894928844087143,
+        "why_not_the_4x_dose": "the phase campaign's 4x write achieves 20/20 control but costs 36 percent of peak stress and 61 percent of overshoot; the entire point of a mode-matched pulse is to do it at vanishing work, so an amplitude at or above the reversible/permanent threshold measured there (between 2x and 4x) would answer nothing"
+      },
+      "gate_that_must_pass_first": "the mode score must reach rho >= 0.30 or a paired rank improvement over the soft10 slab score with an interval excluding zero, on a cohort large enough that the n = 10 to n = 16 collapse measured here cannot recur: the mode arms went from +0.373 to +0.203 on six extra glasses, so >= 60 glasses, and the mode must be priced with the nonlinear screened operator rather than the harmonic Hessian",
+      "readout": "band offset in the (0, 1) family against the pulse centre X_target, with peak-stress and overshoot retention as the damage endpoints, and the mode-ORTHOGONAL pulse at identical norm and identical injected work as the matched control",
+      "status": "NOT AUTHORIZED and NOT RUN. The ranking gate failed, so the premise that the mode energy selects the plane is unsupported. Recorded only so the amplitude and timing are on the record.",
+      "timing": {
+        "duration_in_strain": "0.1 * gamma_y, i.e. about 0.008 at these depths",
+        "gamma_y_per_glass_measured": true,
+        "hold": "one AQS step at fixed strain with the pulse on, then release",
+        "window": "apply from gamma = 0.9 gamma_y to gamma = gamma_y and REMOVE it immediately after the first stress drop, which is what distinguishes a transient cue from the existing persistent signed-stress and phonon writes"
+      }
+    },
+    "reading": {
+      "restricted_eigenvalue_ratio_at_true_band": {
+        "ci_high": 1.0023313759798915,
+        "ci_low": 0.9515161319602894,
+        "mean": 0.9782058943217742,
+        "n": 10
+      },
+      "restricted_eigenvalue_ratio_of_softest_plane": {
+        "ci_high": 0.9760908433975573,
+        "ci_low": 0.9350515256287758,
+        "mean": 0.953875258223398,
+        "n": 10
+      },
+      "restricted_eigenvalue_softens": false,
+      "screened_compliance_ratio_at_true_band": {
+        "ci_high": 1.7815258086204635,
+        "ci_low": 1.548532518162209,
+        "mean": 1.666973727350261,
+        "n": 10
+      },
+      "screened_compliance_ratio_of_softest_plane": {
+        "ci_high": 1.4764900113688333,
+        "ci_low": 1.3520957763022383,
+        "mean": 1.4110939834190108,
+        "n": 10
+      },
+      "screened_compliance_softens": true,
+      "selectivity_does_not_sharpen": "the compliance contrast of the true band against its glass's mean is z = +1.053 at gamma = 0 and z = +1.086 at 0.9 gamma_y (stage 4), so the 67 percent softening is essentially UNIFORM over candidate planes. Approaching yield makes the solid cheaper to drive with a band-mode pulse without making it better aimed.",
+      "what_a_flat_restricted_eigenvalue_means": "the ORDINARY harmonic Hessian's band-mode eigenvalue is unchanged up to 0.9 gamma_y, so the vanishing eigenvalue the screened theory predicts has not begun to appear in the quantity measured here. The theory's softening is carried by PLASTIC screening, i.e. by an accumulated density of Eshelby quadrupoles, which a harmonic Hessian at an inherent structure does not contain at any strain. A flat ratio is therefore a statement about the instrument's blindness, not evidence against the screened theory.",
+      "what_this_gate_did_and_did_not_test": {
+        "not_tested": "the nonlinear screened operator itself, which needs the plastic dipole/quadrupole field and therefore a post-yield or continuation calculation, not a Hessian at an inherent structure",
+        "tested_and_confirmed": "the mode SHAPE: the signed transverse slip profile is the theory's periodic tanh kink, not the lowest Fourier mode",
+        "tested_and_failed": "pricing translated copies of that mode with an ORDINARY (harmonic) Hessian, with and without linear elastic relaxation, at gamma = 0 and at 0.9 gamma_y"
+      }
+    }
+  },
+  "ORDINARY_HESSIAN_VERSUS_SCREENED_APPROXIMATION": {
+    "how_to_read_this_null": "This is a null for the ORDINARY-HESSIAN reading of the mode hypothesis and it does NOT falsify the screened theory. Two measurements make the distinction concrete rather than rhetorical. (1) The restricted eigenvalue at the true band moves by 2.2 percent between gamma = 0 and 0.9 gamma_y (ratio 0.978 [0.952, 1.002]) and the Rayleigh quotient by 1.1 percent in the WRONG direction, so the vanishing eigenvalue the theory predicts has not begun to appear in the harmonic quantity at 90 percent of yield. (2) The screened compliance to the SAME mode grows 67 percent over the same interval (1.667 [1.549, 1.782]), so the softening that does exist lives entirely in the collective relaxation around the mode. What this gate rules out is the cheap version of the hypothesis: you cannot price candidate planes with a harmonic Hessian on the undeformed or pre-yield structure. What survives untested is the theory's actual operator.",
+    "what_was_NOT_computed": "the nonlinear screened operator itself. The theory's screening is PLASTIC, carried by a density of Eshelby quadrupoles, which a harmonic Hessian evaluated at an inherent structure does not contain at any strain. It needs a post-yield or pseudo-arclength continuation calculation.",
+    "what_was_computed": {
+      "compliance": "v^T H^{-1} v / v^T v. ORDINARY Hessian with full LINEAR ELASTIC relaxation of every other degree of freedom. The closest harmonic proxy to the screened operator and still not that operator.",
+      "lam_restricted": "lowest generalized eigenvalue on span{kink, d kink/dX, y-polarized kink}. ORDINARY Hessian; the mode may reshape only inside its own family. This is the 'restricted eigenvalue' of the brief.",
+      "rayleigh": "v^T H v / v^T v with v the rigidly translated kink. ORDINARY harmonic Hessian, NO relaxation. A variational upper bound."
+    }
+  },
+  "VERDICT": {
+    "amplifier_nll_bar_0p15": {
+      "met": false,
+      "primary_nll_reduction_n10": 0.1000768306179547,
+      "primary_nll_reduction_n16": 0.08531338534079458
+    },
+    "one_line": "The mode SHAPE is confirmed decisively and the mode ENERGY does not rank planes: the declared primary arm reaches rho = +0.128 against a 0.30 bar and is WORSE than the incumbent soft10 slab score, and the two arms that do reach +0.37 at n = 10 collapse to +0.20 on six extra glasses. Do not proceed to the powered campaign or the pulsed write.",
+    "passed": false,
+    "passed_paired_rank_gate": false,
+    "passed_rho_gate": false,
+    "primary_arm": "mode:compliance@gamma0@ell2.255",
+    "primary_drho_vs_incumbent": {
+      "ci_high": 0.05686308651026382,
+      "ci_low": -0.3861464442815249,
+      "mean": -0.15832111436950144,
+      "n": 10
+    },
+    "primary_rho": {
+      "ci_high": 0.26646444281524917,
+      "ci_low": -0.0040331744868035094,
+      "mean": 0.12782258064516128,
+      "n": 10
+    },
+    "rho_gate": 0.3
+  },
+  "VERIFICATION_RECEIPTS": {
+    "the_fail_is_not_a_solver_bug": {
+      "cauchy_schwarz": "rayleigh * compliance / ||v||^4 = 2.598 >= 1",
+      "hessian_symmetry": "||H - H^T||_max = 0 exactly",
+      "positive_definite": "v^T H v > 0 and v^T H^-1 v > 0 at every state",
+      "sign_orientation": "rayleigh and lam_restricted are stiffnesses and are oriented -1, compliance is a softness and is oriented +1; all three come out POSITIVELY correlated with closeness to the band, so no orientation is inverted",
+      "sparse_solve_residual": "||H x - v|| / ||v|| = 1.1e-13",
+      "trial_vector_on_pinned_dofs": "0 exactly",
+      "two_independent_code_paths_agree": "the 1-dimensional restricted eigenvalue equals the Rayleigh quotient to 8 digits (0.79473843 both), and the 3-dimensional restricted eigenvalue is below the 1-dimensional one as it must be"
+    },
+    "the_pass_is_not_an_unremoved_affine_ramp": {
+      "fitted_kink_centre_tracks_the_independent_band_offset": "median 0.37 diameters, per glass 0.02 to 1.01, across band offsets spanning 3.86 to 23.93. An artifact would sit at ONE fixed wrap point",
+      "fitted_width_is_interior": "leave-one-out ell = 2.01 to 2.26 on a (0.4, 12) grid, never at a boundary; a sawtooth artifact would pin it at 0.4",
+      "hazard": "if the affine map of the flow window were not removed, d_x would be exactly dgamma * y, which on a torus IS a sawtooth, i.e. the kink at l -> 0, and the whole result would be an artifact",
+      "mean_dx_over_particles": "1e-14 on every glass, so the affine part is removed exactly",
+      "profile_shape_read_directly": "the mean signed profile aligned on the independently measured band offset crosses zero at -0.011 at the band, saturates at +-0.61 at w = +-3.5, and decays linearly to zero at the antipode: the kink plus its elastic back shear, with no free parameters chosen to make it so",
+      "r2_of_per_particle_dx_against_a_pure_affine_ramp": "NEGATIVE on 7 of 10 glasses (worst -2.61), so a ramp is a worse description than the mean"
+    },
+    "unit_tests": "test_common.py, 9 passed (kink oddness, C1 seam, zero mean, derivative against finite difference, template normalization, localization contrast, selection rule)",
+    "why_this_block_exists": "one leg of this gate PASSED and one FAILED, so both directions had to be checked for a bug of my own before either was reported"
+  },
+  "WHAT_TO_DO_NEXT": [
+    "The mode-shape result is the deliverable and it is free to bank: the signed slip profile is the theory's kink at held-out R2 0.971 against 0.796 for the lowest Fourier mode, 10/10 glasses, and the slip core is 2.26 diameters carrying 106 percent of the imposed strain. Recompute band_width and the capture tolerance against the SIGNED profile on the existing 420-glass scale-up, which needs no new shear if the reference configurations were kept, and revisit LOG.md OPEN QUESTION 2.",
+    "Do NOT run the pulsed write. Its premise, that the mode energy selects the plane, is unsupported.",
+    "If the ranking leg is revived, it needs >= 60 glasses (the arms moved +0.373 to +0.203 on six extra) and the nonlinear screened operator, not a harmonic Hessian.",
+    "Free and independent of all of the above: the incumbent selector's 1.5-diameter top-hat slab is too narrow. A first-harmonic kernel on the same soft10 field gives a paired +0.069 [+0.017, +0.129] at n = 16. Test it on the banked 420-glass cohort, where it is a pure re-scoring."
+  ],
+  "artifacts": {
+    "one_numerical_worker": true,
+    "stage1_reproduction": "stage1.json, runs/glass*.npz, stage1.log",
+    "stage2_profile_forms": "stage2.json",
+    "stage3_mode_energies": "stage3.json",
+    "stage4_gate": "stage4.json, stage4.log (full 46-arm table, both glass sets)",
+    "stage5_susceptibility": "stage5.json",
+    "tests": "test_common.py, 9 passed"
+  },
+  "date": "2026-08-01",
+  "gate": "critical screened band mode, cheapest decisive gate",
+  "hypothesis": "candidate band positions are translated realizations of one nonlinear screened critical mode, whose restricted eigenvalue / barrier ordering should explain the plane score, the softmax selection, the band width and why a near-yield mode-matched pulse can control location with vanishing work (amplifier rank 1, manager score 9.4/10)",
+  "theory_cited": [
+    "Kumar & Procaccia, arXiv:2602.10677 (nonlinear screened theory, band profile f(xi) = f0 tanh((xi - X)/l), zero mode, finite width)",
+    "Fu et al., arXiv:2606.08540 (numerical test: band is the nonlinear continuation of the Hessian soft mode, width set by plastic screening)"
+  ]
+}

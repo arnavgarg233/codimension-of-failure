@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: >-
+  Code and data release: banked input tables, deterministic producers and
+  evidence receipts for the plane-codimension failure-location result
+message: >-
+  If you use this software or these data, please cite the release. When the
+  accompanying Acta Materialia manuscript "Predicting and relocating the shear
+  band in a two-dimensional model glass from its undeformed structure" is
+  published, please cite the article as well. This release is hosted on GitHub
+  and carries no DOI; cite it by repository, version and year.
+type: software
+authors:
+  - family-names: Garg
+    given-names: Arnav
+    email: arnavgarg888@gmail.com
+    affiliation: Independent Researcher, Rolling Hills Estates, California, United States
+version: 1.0.0
+date-released: '2026-08-05'
+license: MIT
+license-url: https://opensource.org/licenses/MIT
+repository-code: 'https://github.com/arnavgarg233/codimension-of-failure'
+url: 'https://github.com/arnavgarg233/codimension-of-failure'
+abstract: >-
+  Simulation engine, campaign drivers, deterministic evidence producers and
+  banked input tables for the finding that the predictive structural object for
+  shear band location in a two-dimensional athermal quasistatic glass is the
+  candidate failure plane rather than the point. The release reproduces 173 frozen
+  load-bearing values, including the pooled softmax selection slope
+  0.5178690936893297, the plane minus matched-volume blob contrast 0.1332408817113931,
+  the pointwise read 0.032827112827112835, the plane read 0.23850900697951832,
+  the five-rung annealing capture ladder and the mechanical price of the blind
+  structural selector.
+keywords:
+  - amorphous solids
+  - shear banding
+  - athermal quasistatic shear
+  - structural predictors
+  - soft spheres
+  - reproducible research
+references:
+  - type: data
+    title: >-
+      Banked input tables and evidence receipts for the plane-codimension
+      failure-location result
+    authors:
+      - family-names: Garg
+        given-names: Arnav
+    license: CC-BY-4.0
+    year: 2026
+    version: 1.0.0
+    repository: 'https://github.com/arnavgarg233/codimension-of-failure'
+    notes: >-
+      The dataset is the data/ and results/reference/ trees of this release,
+      143 banked input files totalling 5462187 bytes plus 8 reference producer
+      outputs. It is distributed inside the same GitHub repository as the code
+      and carries no separate identifier.

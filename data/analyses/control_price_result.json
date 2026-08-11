@@ -1,0 +1,3870 @@
+{
+  "question": "Does meaningful failure-location control require a basin transition that changes protected mechanics, or does any tested actuator beat that frontier?",
+  "status": "complete",
+  "independent_unit": "one parent glass; all bootstrap and held-out comparisons resample or hold out whole glass IDs",
+  "scope": {
+    "primary": "2D actual-shear interventions",
+    "separate_strata": [
+      "fully blind/external or structural targets",
+      "outcome-conditioned family with blind offset",
+      "unsigned two-plane control",
+      "no-shear landscape-control gates"
+    ],
+    "three_d": "n=3 dimensional sensitivity only, excluded from pooled primary inference",
+    "missingness": "missing damage, family, shear, and work fields remain null and never become zero",
+    "uncertainty": "cellwise 95 percent glass-bootstrap intervals; no familywise multiplicity correction, so factorial and outcome-informed policies are reported separately from primary cells"
+  },
+  "common_axes": {
+    "strict_projected": "within 1.5 diameters in the target-family projection",
+    "strict_joint": "strict_projected and dominant failure family equals the target family",
+    "continuous_control": "matched natural target error minus edited target error",
+    "family_control": "dominant failure family equals target family",
+    "disturbance": [
+      "basin_changed",
+      "energy_change_per_particle",
+      "pressure_change",
+      "modulus ratio/change",
+      "peak ratio/loss",
+      "overshoot ratio/loss",
+      "relaxed structural RMS",
+      "externally supplied work"
+    ],
+    "strength_ratios": "ratio of glass-mean edited response to glass-mean matched natural response; intervals resample paired glasses",
+    "phonon_structural_rms": "sqrt(2) times the stored per-component RMS, matching the artifact's particle-RMS convention"
+  },
+  "data_counts": {
+    "merged_rows": 1646,
+    "unique_glass_ids": 113,
+    "cell_count": 92,
+    "candidate_frontier_rows": 16830,
+    "actual_2d_unique_shear_rows": 1187,
+    "policy_reuse_rows": 80,
+    "actual_3d_rows": 9
+  },
+  "baseline_audit": {
+    "deep_t0035": {
+      "n_glasses": 30,
+      "max_peak_spread_between_healed_arms": 3.1086244689504383e-15,
+      "max_overshoot_spread_between_healed_arms": 1.5557444221769856e-11
+    },
+    "t007": {
+      "n_glasses": 30,
+      "max_peak_spread_between_healed_arms": 2.2754248485412631e-10,
+      "max_overshoot_spread_between_healed_arms": 3.2334251942600645e-10
+    }
+  },
+  "signed_rerun_audit": {
+    "campaign_complete": true,
+    "terminal_progress": "[180/180] glass-9_parity-forward_arm-unsigned_tau-0.013 28.8s",
+    "valid_tau0": [
+      0.002,
+      0.004,
+      0.008,
+      0.01,
+      0.012,
+      0.013
+    ],
+    "expected_and_loaded_runs": 180,
+    "all_runs_converged": true,
+    "all_closed_cycles_return": true,
+    "run_manifest_sha256": "881b0e78a55d8683806c06e4a686b135e8342e88ea52ec84c4243c1c8a217118",
+    "newest_run_mtime": 1785635360.092138,
+    "result_mtime": 1785635845.5015976,
+    "result_keys": [
+      "closed_cycle_prescreen",
+      "experiment",
+      "extension_complete",
+      "extension_rule",
+      "extension_stopped",
+      "force_work_verification",
+      "gate10_forward",
+      "gate10_pass",
+      "gate_thresholds",
+      "largest_fully_reversible_tau0",
+      "protocol",
+      "selected_smallest_tau0",
+      "smallest_observed_irreversible_tau0",
+      "source_sha256"
+    ]
+  },
+  "predeclared_models": {
+    "endpoint": "new strict capture among targets not already captured by the matched natural state",
+    "monotone_damage_coordinate": "log1p(abs(retained inherent-energy change per particle) / 1e-4), with nonnegative slope",
+    "projected_all_interventions": {
+      "blind_single_or_projected": {
+        "n_rows": 485,
+        "n_glasses": 36,
+        "families": [
+          "coherent_wave",
+          "compact_shell",
+          "distributed_stripe",
+          "signed_conjugate_field",
+          "transverse_phonon"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.3241917849750378,
+            "logo_brier": 0.08850523532226828,
+            "coefficients": {
+              "intercept": -2.232541249261119
+            }
+          },
+          "basin_threshold": {
+            "logo_log_loss": 0.2658833672938195,
+            "logo_brier": 0.08220992425030535,
+            "coefficients": {
+              "intercept": -11.635925673742072,
+              "basin_changed": 10.061399667540261
+            },
+            "p_no_basin": 8.842556588016423e-06,
+            "p_basin_changed": 0.17157213066023966
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.24968570352008707,
+            "logo_brier": 0.0743020104803984,
+            "coefficients": {
+              "intercept": -5.050770100571507,
+              "log1p_abs_du_over_1e-4": 0.8319202308492816
+            },
+            "p_at_abs_du_0": 0.006363644195165033,
+            "p_at_abs_du_0p001": 0.04496289875197174,
+            "p_at_abs_du_0p01": 0.22946086115905415
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.47235495502062375,
+            "logo_brier": 0.08653986632452426,
+            "coefficients": {
+              "intercept": -1.3865557439250293,
+              "family:compact_shell": -1.3211670727123146,
+              "family:distributed_stripe": -2.047758810611862,
+              "family:signed_conjugate_field": -9.40927492151604,
+              "family:transverse_phonon": -0.528128518508655
+            },
+            "family_probabilities": {
+              "coherent_wave": 0.19995818203056534,
+              "compact_shell": 0.0625191854312597,
+              "distributed_stripe": 0.03124009150916806,
+              "signed_conjugate_field": 2.048431370255921e-05,
+              "transverse_phonon": 0.12845551363101967
+            }
+          }
+        }
+      },
+      "outcome_conditioned": {
+        "n_rows": 440,
+        "n_glasses": 60,
+        "families": [
+          "localized_shell_high",
+          "localized_shell_low"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.4430249237018949,
+            "logo_brier": 0.1353969914057263,
+            "coefficients": {
+              "intercept": -1.655131140092999
+            }
+          },
+          "basin_threshold": {
+            "logo_log_loss": 0.3945995915275302,
+            "logo_brier": 0.1275033790945877,
+            "coefficients": {
+              "intercept": -9.89536110944613,
+              "basin_changed": 8.576127412675186
+            },
+            "p_no_basin": 5.040543677659426e-05,
+            "p_basin_changed": 0.21094581461822573
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.4078999874340753,
+            "logo_brier": 0.1299790931816275,
+            "coefficients": {
+              "intercept": -3.6890876882816688,
+              "log1p_abs_du_over_1e-4": 0.604682898689921
+            },
+            "p_at_abs_du_0": 0.024385289386177633,
+            "p_at_abs_du_0p001": 0.09629196813051592,
+            "p_at_abs_du_0p01": 0.2893787432903053
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.4450605679746956,
+            "logo_brier": 0.1359433103627607,
+            "coefficients": {
+              "intercept": -1.5308199172619426,
+              "family:localized_shell_low": -0.22703417171315474
+            },
+            "family_probabilities": {
+              "localized_shell_high": 0.17787375377724657,
+              "localized_shell_low": 0.14705930375817924
+            }
+          }
+        }
+      },
+      "unsigned_control": {
+        "n_rows": 48,
+        "n_glasses": 8,
+        "families": [
+          "unsigned_conjugate_control"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 9.83697613491825e-06,
+            "logo_brier": 9.676514759936458e-11,
+            "coefficients": {
+              "intercept": -11.529357217009608
+            }
+          },
+          "basin_threshold": {
+            "logo_log_loss": 9.83697613491825e-06,
+            "logo_brier": 9.676514759936458e-11,
+            "coefficients": {
+              "intercept": -11.529357217009608,
+              "basin_changed": 0.0
+            },
+            "p_no_basin": 9.836928361789953e-06,
+            "p_basin_changed": 9.836928361789953e-06
+          },
+          "monotone_damage": {
+            "logo_log_loss": 9.836034527301325e-06,
+            "logo_brier": 9.674662361438955e-11,
+            "coefficients": {
+              "intercept": -11.529669349045509,
+              "log1p_abs_du_over_1e-4": 0.0
+            },
+            "p_at_abs_du_0": 9.833858450641183e-06,
+            "p_at_abs_du_0p001": 9.833858450641183e-06,
+            "p_at_abs_du_0p01": 9.833858450641183e-06
+          },
+          "actuator_family": {
+            "logo_log_loss": 9.83697613491825e-06,
+            "logo_brier": 9.676514759936458e-11,
+            "coefficients": {
+              "intercept": -11.529357217009608
+            },
+            "family_probabilities": {
+              "unsigned_conjugate_control": 9.836928361789953e-06
+            }
+          }
+        }
+      }
+    },
+    "projected_basin_exits_only_sufficiency_test": {
+      "blind_single_or_projected": {
+        "n_rows": 247,
+        "n_glasses": 36,
+        "families": [
+          "coherent_wave",
+          "compact_shell",
+          "distributed_stripe",
+          "transverse_phonon"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.5424734924552618,
+            "logo_brier": 0.17718516791051334,
+            "coefficients": {
+              "intercept": -1.2529525210762726
+            }
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.4941762077454565,
+            "logo_brier": 0.1551155700921697,
+            "coefficients": {
+              "intercept": -4.386083141451204,
+              "log1p_abs_du_over_1e-4": 0.7371213267610351
+            },
+            "p_at_abs_du_0": 0.012296314676339043,
+            "p_at_abs_du_0p001": 0.06795449196475725,
+            "p_at_abs_du_0p01": 0.2720632903240669
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.8440657825354742,
+            "logo_brier": 0.15693750322098135,
+            "coefficients": {
+              "intercept": -2.7417995525834144e-05,
+              "family:compact_shell": -2.397662594497434,
+              "family:distributed_stripe": -1.9457613214601988,
+              "family:transverse_phonon": -1.7354240454154262
+            },
+            "family_probabilities": {
+              "coherent_wave": 0.49999314550111895,
+              "compact_shell": 0.08334901428105665,
+              "distributed_stripe": 0.1250132797795485,
+              "transverse_phonon": 0.14989160524653852
+            }
+          }
+        }
+      },
+      "outcome_conditioned": {
+        "n_rows": 335,
+        "n_glasses": 60,
+        "families": [
+          "localized_shell_high",
+          "localized_shell_low"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.5182217053545894,
+            "logo_brier": 0.16736889975475328,
+            "coefficients": {
+              "intercept": -1.322415688241167
+            }
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.5205980554945187,
+            "logo_brier": 0.16814534154829627,
+            "coefficients": {
+              "intercept": -1.5359549082661457,
+              "log1p_abs_du_over_1e-4": 0.05631948380149658
+            },
+            "p_at_abs_du_0": 0.1771240816946763,
+            "p_at_abs_du_0p001": 0.1976722737567439,
+            "p_at_abs_du_0p01": 0.21822613138260744
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.5212428146319953,
+            "logo_brier": 0.1683647172587844,
+            "coefficients": {
+              "intercept": -1.2040193079176358,
+              "family:localized_shell_low": -0.2147588267544512
+            },
+            "family_probabilities": {
+              "localized_shell_high": 0.23076097579713645,
+              "localized_shell_low": 0.19485320499367093
+            }
+          }
+        }
+      }
+    },
+    "joint_all_interventions": {
+      "blind_single_or_projected": {
+        "n_rows": 456,
+        "n_glasses": 20,
+        "families": [
+          "coherent_wave",
+          "signed_conjugate_field",
+          "transverse_phonon"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.40657070286610625,
+            "logo_brier": 0.12025526629950774,
+            "coefficients": {
+              "intercept": -1.8297401570650964
+            }
+          },
+          "basin_threshold": {
+            "logo_log_loss": 0.3014291722703859,
+            "logo_brier": 0.10252154500027524,
+            "coefficients": {
+              "intercept": -11.79213891921193,
+              "basin_changed": 10.823738959733026
+            },
+            "p_no_basin": 7.563727127573908e-06,
+            "p_basin_changed": 0.2751995390747504
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.2860567402961392,
+            "logo_brier": 0.09381425590692424,
+            "coefficients": {
+              "intercept": -5.460893159083174,
+              "log1p_abs_du_over_1e-4": 0.9356825890084982
+            },
+            "p_at_abs_du_0": 0.004231774320753837,
+            "p_at_abs_du_0p001": 0.03852266206551271,
+            "p_at_abs_du_0p01": 0.24184235598768053
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.37818293230239275,
+            "logo_brier": 0.11621980703144782,
+            "coefficients": {
+              "intercept": -1.3370298390131872,
+              "family:signed_conjugate_field": -9.975088830113952,
+              "family:transverse_phonon": -0.6194736149622885
+            },
+            "family_probabilities": {
+              "coherent_wave": 0.20799892478663776,
+              "signed_conjugate_field": 1.2223736362968576e-05,
+              "transverse_phonon": 0.1238459525077892
+            }
+          }
+        }
+      },
+      "outcome_conditioned": {
+        "n_rows": 440,
+        "n_glasses": 60,
+        "families": [
+          "localized_shell_high",
+          "localized_shell_low"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.36301000183404697,
+            "logo_brier": 0.1036229412046347,
+            "coefficients": {
+              "intercept": -2.0243817644968085
+            }
+          },
+          "basin_threshold": {
+            "logo_log_loss": 0.32879801111518236,
+            "logo_brier": 0.09950604091341772,
+            "coefficients": {
+              "intercept": -10.13595413324785,
+              "basin_changed": 8.427915380631838
+            },
+            "p_no_basin": 3.9627241431402206e-05,
+            "p_basin_changed": 0.1534182716321046
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.3378082391135715,
+            "logo_brier": 0.1007631882270738,
+            "coefficients": {
+              "intercept": -4.046077521740408,
+              "log1p_abs_du_over_1e-4": 0.5961283093777349
+            },
+            "p_at_abs_du_0": 0.017190176961873728,
+            "p_at_abs_du_0p001": 0.06807614410542877,
+            "p_at_abs_du_0p01": 0.21502905759351862
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.36336071963230515,
+            "logo_brier": 0.10371254913469939,
+            "coefficients": {
+              "intercept": -1.7805906446220894,
+              "family:localized_shell_low": -0.46663890364013283
+            },
+            "family_probabilities": {
+              "localized_shell_high": 0.14423021676774986,
+              "localized_shell_low": 0.095588706423411
+            }
+          }
+        }
+      },
+      "unsigned_control": {
+        "n_rows": 54,
+        "n_glasses": 9,
+        "families": [
+          "unsigned_conjugate_control"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 9.836976744658733e-06,
+            "logo_brier": 9.676515959498756e-11,
+            "coefficients": {
+              "intercept": -11.529357136805944
+            }
+          },
+          "basin_threshold": {
+            "logo_log_loss": 9.836976744658733e-06,
+            "logo_brier": 9.676515959498756e-11,
+            "coefficients": {
+              "intercept": -11.529357136805944,
+              "basin_changed": 0.0
+            },
+            "p_no_basin": 9.836929150739923e-06,
+            "p_basin_changed": 9.836929150739923e-06
+          },
+          "monotone_damage": {
+            "logo_log_loss": 9.833906803361549e-06,
+            "logo_brier": 9.670477202724701e-11,
+            "coefficients": {
+              "intercept": -11.529344644060002,
+              "log1p_abs_du_over_1e-4": 0.0
+            },
+            "p_at_abs_du_0": 9.837052040555385e-06,
+            "p_at_abs_du_0p001": 9.837052040555385e-06,
+            "p_at_abs_du_0p01": 9.837052040555385e-06
+          },
+          "actuator_family": {
+            "logo_log_loss": 9.836976744658733e-06,
+            "logo_brier": 9.676515959498756e-11,
+            "coefficients": {
+              "intercept": -11.529357136805944
+            },
+            "family_probabilities": {
+              "unsigned_conjugate_control": 9.836929150739923e-06
+            }
+          }
+        }
+      }
+    },
+    "joint_basin_exits_only_sufficiency_test": {
+      "blind_single_or_projected": {
+        "n_rows": 230,
+        "n_glasses": 20,
+        "families": [
+          "coherent_wave",
+          "transverse_phonon"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.6506866555501771,
+            "logo_brier": 0.22866072388273334,
+            "coefficients": {
+              "intercept": -0.6733339256471986
+            }
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.5991781145966971,
+            "logo_brier": 0.2052127321111538,
+            "coefficients": {
+              "intercept": -5.142128179501306,
+              "log1p_abs_du_over_1e-4": 0.900637893337007
+            },
+            "p_at_abs_du_0": 0.0058112685136264665,
+            "p_at_abs_du_0p001": 0.048223084700439775,
+            "p_at_abs_du_0p01": 0.27178683311813095
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.5795895229481407,
+            "logo_brier": 0.1984312503096853,
+            "coefficients": {
+              "intercept": 0.10009087047369158,
+              "family:transverse_phonon": -1.830895242049413
+            },
+            "family_probabilities": {
+              "coherent_wave": 0.5250018483463867,
+              "transverse_phonon": 0.1504847207197748
+            }
+          }
+        }
+      },
+      "outcome_conditioned": {
+        "n_rows": 335,
+        "n_glasses": 60,
+        "families": [
+          "localized_shell_high",
+          "localized_shell_low"
+        ],
+        "models": {
+          "null": {
+            "logo_log_loss": 0.4300985481450871,
+            "logo_brier": 0.12992302958121865,
+            "coefficients": {
+              "intercept": -1.718353744294204
+            }
+          },
+          "monotone_damage": {
+            "logo_log_loss": 0.43168464694546227,
+            "logo_brier": 0.13033590969376704,
+            "coefficients": {
+              "intercept": -2.096506692084331,
+              "log1p_abs_du_over_1e-4": 0.09955554184811848
+            },
+            "p_at_abs_du_0": 0.10943681615998295,
+            "p_at_abs_du_0p001": 0.13496167898778108,
+            "p_at_abs_du_0p01": 0.16286743268641307
+          },
+          "actuator_family": {
+            "logo_log_loss": 0.43092680202041334,
+            "logo_brier": 0.1301525378294734,
+            "coefficients": {
+              "intercept": -1.476894450584228,
+              "family:localized_shell_low": -0.4578543119700466
+            },
+            "family_probabilities": {
+              "localized_shell_high": 0.18589695250233804,
+              "localized_shell_low": 0.12622589492976788
+            }
+          }
+        }
+      }
+    },
+    "glass_bootstrap_log_loss_contrasts": {
+      "projected_all": [
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "basin_threshold",
+          "log_loss_a_minus_b": 0.2064715877268043,
+          "ci_low": -0.002581532972659977,
+          "ci_high": 0.542166270377657,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.22266925150053674,
+          "ci_low": 0.03820012434926191,
+          "ci_high": 0.5181866105156233,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.14816317004558605,
+          "ci_low": -0.04895431383909564,
+          "ci_high": 0.46407227234138554,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "basin_threshold",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.016197663773732447,
+          "ci_low": -0.036373676855176125,
+          "ci_high": 0.05861312272604751,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "basin_threshold",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.05830841768121826,
+          "ci_low": -0.09004755656232757,
+          "ci_high": -0.028362898887241698,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.07450608145495069,
+          "ci_low": -0.12580990852698834,
+          "ci_high": -0.023135920589525388,
+          "n_glasses": 36
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "basin_threshold",
+          "log_loss_a_minus_b": 0.050460976447165455,
+          "ci_low": 0.03751831649219438,
+          "ci_high": 0.06434636549946364,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.03716058054062025,
+          "ci_low": 0.021960030549558397,
+          "ci_high": 0.05267014807617708,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0020356442728008315,
+          "ci_low": -0.0021645477182108998,
+          "ci_high": 0.006312311939081803,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "basin_threshold",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": -0.013300395906545208,
+          "ci_low": -0.025788161454021873,
+          "ci_high": -0.0019141728887139642,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "basin_threshold",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.048425332174364635,
+          "ci_low": -0.06073849808830643,
+          "ci_high": -0.03672281227148829,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.03512493626781943,
+          "ci_low": -0.0499688411650134,
+          "ci_high": -0.02094794437627938,
+          "n_glasses": 60
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "actuator_family",
+          "model_b": "basin_threshold",
+          "log_loss_a_minus_b": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_glasses": 8
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 9.416076169255547e-10,
+          "ci_low": 9.416076169255547e-10,
+          "ci_high": 9.416076169255547e-10,
+          "n_glasses": 8
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_glasses": 8
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "basin_threshold",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 9.416076169255547e-10,
+          "ci_low": 9.416076169255547e-10,
+          "ci_high": 9.416076169255547e-10,
+          "n_glasses": 8
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "basin_threshold",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_glasses": 8
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -9.416076169255547e-10,
+          "ci_low": -9.416076169255547e-10,
+          "ci_high": -9.416076169255547e-10,
+          "n_glasses": 8
+        }
+      ],
+      "projected_basin_exits_only": [
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.3498895747900177,
+          "ci_low": -0.012977229437768321,
+          "ci_high": 0.9674900431958223,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.3015922900802124,
+          "ci_low": -0.1435750067049896,
+          "ci_high": 1.015008516320874,
+          "n_glasses": 36
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.04829728470980526,
+          "ci_low": -0.13782779583124014,
+          "ci_high": 0.06227865678917633,
+          "n_glasses": 36
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.0006447591374767276,
+          "ci_low": -0.005125895325609353,
+          "ci_high": 0.006624926702756271,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.003021109277405996,
+          "ci_low": -0.0022257335352205447,
+          "ci_high": 0.0084089206321719,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0023763501399292684,
+          "ci_low": 0.0007228159159792893,
+          "ci_high": 0.004551547498727856,
+          "n_glasses": 60
+        }
+      ],
+      "joint_all": [
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "basin_threshold",
+          "log_loss_a_minus_b": 0.07675376003200687,
+          "ci_low": 0.0456682251709284,
+          "ci_high": 0.11213997050979027,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.09212619200625359,
+          "ci_low": 0.03947683279585726,
+          "ci_high": 0.13750698633870836,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.0283877705637135,
+          "ci_low": -0.04760932151722119,
+          "ci_high": -0.007333400942629175,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "basin_threshold",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.015372431974246703,
+          "ci_low": -0.027526430751038236,
+          "ci_high": 0.05138360013280597,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "basin_threshold",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.10514153059572037,
+          "ci_low": -0.1456739527778331,
+          "ci_high": -0.06337061188855425,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.12051396256996708,
+          "ci_low": -0.1785034213719247,
+          "ci_high": -0.05906090102495167,
+          "n_glasses": 20
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "basin_threshold",
+          "log_loss_a_minus_b": 0.034562708517122745,
+          "ci_low": 0.02254054211328231,
+          "ci_high": 0.047757697412122095,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 0.02555248051873378,
+          "ci_low": 0.011252569227439507,
+          "ci_high": 0.0406892594869232,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0003507177982581787,
+          "ci_low": -0.00763155252928079,
+          "ci_high": 0.008266705085975799,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "basin_threshold",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": -0.009010227998388964,
+          "ci_low": -0.018107044345056392,
+          "ci_high": -0.0002813438103617731,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "basin_threshold",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.03421199071886456,
+          "ci_low": -0.04473972444279311,
+          "ci_high": -0.024378588567963804,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.025201762720475602,
+          "ci_low": -0.037331236683627256,
+          "ci_high": -0.013880779163828781,
+          "n_glasses": 60
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "actuator_family",
+          "model_b": "basin_threshold",
+          "log_loss_a_minus_b": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_glasses": 9
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 3.0699412971841943e-09,
+          "ci_low": 3.0699412971841943e-09,
+          "ci_high": 3.0699412971841943e-09,
+          "n_glasses": 9
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_glasses": 9
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "basin_threshold",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": 3.0699412971841943e-09,
+          "ci_low": 3.0699412971841943e-09,
+          "ci_high": 3.0699412971841943e-09,
+          "n_glasses": 9
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "basin_threshold",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n_glasses": 9
+        },
+        {
+          "scope": "unsigned_control",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -3.0699412971841943e-09,
+          "ci_low": -3.0699412971841943e-09,
+          "ci_high": -3.0699412971841943e-09,
+          "n_glasses": 9
+        }
+      ],
+      "joint_basin_exits_only": [
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": -0.019588591648556475,
+          "ci_low": -0.05332181862166235,
+          "ci_high": 0.013461406039378487,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.07109713260203657,
+          "ci_low": -0.14625420188659444,
+          "ci_high": 0.0039996139244647,
+          "n_glasses": 20
+        },
+        {
+          "scope": "blind_single_or_projected",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": -0.05150854095348008,
+          "ci_low": -0.11445730704409827,
+          "ci_high": 0.016376606383792805,
+          "n_glasses": 20
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "monotone_damage",
+          "log_loss_a_minus_b": -0.0007578449250488894,
+          "ci_low": -0.011445196882631875,
+          "ci_high": 0.009787789545740912,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "actuator_family",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.000828253875326392,
+          "ci_low": -0.009356754550199424,
+          "ci_high": 0.010957453737594464,
+          "n_glasses": 60
+        },
+        {
+          "scope": "outcome_conditioned",
+          "model_a": "monotone_damage",
+          "model_b": "null",
+          "log_loss_a_minus_b": 0.0015860988003752814,
+          "ci_low": -0.0001360435607279885,
+          "ci_high": 0.003438057543373574,
+          "n_glasses": 60
+        }
+      ]
+    }
+  },
+  "tests": {
+    "passive_no_basin_identity": {
+      "n_intervention_records": 269,
+      "n_unique_glasses": 100,
+      "n_same_continuous_error_within_1e_8": 269,
+      "n_same_strict_capture": 269,
+      "max_abs_error_improvement": 5.000000413701855e-10,
+      "nested_records_are_not_treated_as_independent": true
+    },
+    "basin_gate_conditionals_glass_family_balanced": {
+      "strict_projected": {
+        "blind_single_or_projected": {
+          "new_capture_given_no_exit": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_records": 238,
+            "n_glasses": 36,
+            "glasses_with_any_success": 0,
+            "any_success_glass_exact_ci": [
+              0.0,
+              0.09739375591449193
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.09739375591449193
+            ]
+          },
+          "new_capture_given_exit": {
+            "estimate": 0.22218946177279508,
+            "ci_low": 0.136494523994524,
+            "ci_high": 0.3124950685888186,
+            "n_records": 247,
+            "n_glasses": 36,
+            "glasses_with_any_success": 19,
+            "any_success_glass_exact_ci": [
+              0.35486379853731004,
+              0.6959494112837351
+            ],
+            "glasses_with_all_records_successful": 1,
+            "all_success_glass_exact_ci": [
+              0.0007030252059047804,
+              0.1452892647468533
+            ]
+          },
+          "exit_given_new_capture": {
+            "estimate": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n_records": 52,
+            "n_glasses": 19,
+            "glasses_with_any_success": 19,
+            "any_success_glass_exact_ci": [
+              0.8235330881930346,
+              1.0
+            ],
+            "glasses_with_all_records_successful": 19,
+            "all_success_glass_exact_ci": [
+              0.8235330881930346,
+              1.0
+            ]
+          },
+          "raw_new_captures_without_exit": 0,
+          "raw_new_captures_with_exit": 52,
+          "nested_records_are_summarized_with_equal_glass_and_family_weight": true
+        },
+        "outcome_conditioned": {
+          "new_capture_given_no_exit": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_records": 105,
+            "n_glasses": 60,
+            "glasses_with_any_success": 0,
+            "any_success_glass_exact_ci": [
+              0.0,
+              0.059629492286166916
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.059629492286166916
+            ]
+          },
+          "new_capture_given_exit": {
+            "estimate": 0.21041666666666667,
+            "ci_low": 0.16388888888888886,
+            "ci_high": 0.2590277777777778,
+            "n_records": 335,
+            "n_glasses": 60,
+            "glasses_with_any_success": 42,
+            "any_success_glass_exact_ci": [
+              0.5679168661239384,
+              0.8115485545802773
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.059629492286166916
+            ]
+          },
+          "exit_given_new_capture": {
+            "estimate": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n_records": 73,
+            "n_glasses": 42,
+            "glasses_with_any_success": 42,
+            "any_success_glass_exact_ci": [
+              0.9159161450596449,
+              1.0
+            ],
+            "glasses_with_all_records_successful": 42,
+            "all_success_glass_exact_ci": [
+              0.9159161450596449,
+              1.0
+            ]
+          },
+          "raw_new_captures_without_exit": 0,
+          "raw_new_captures_with_exit": 73,
+          "nested_records_are_summarized_with_equal_glass_and_family_weight": true
+        },
+        "unsigned_control": {
+          "new_capture_given_no_exit": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_records": 48,
+            "n_glasses": 8,
+            "glasses_with_any_success": 0,
+            "any_success_glass_exact_ci": [
+              0.0,
+              0.3694166475528192
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.3694166475528192
+            ]
+          },
+          "new_capture_given_exit": {
+            "estimate": null,
+            "ci_low": null,
+            "ci_high": null,
+            "n_records": 0,
+            "n_glasses": 0
+          },
+          "exit_given_new_capture": {
+            "estimate": null,
+            "ci_low": null,
+            "ci_high": null,
+            "n_records": 0,
+            "n_glasses": 0
+          },
+          "raw_new_captures_without_exit": 0,
+          "raw_new_captures_with_exit": 0,
+          "nested_records_are_summarized_with_equal_glass_and_family_weight": true
+        }
+      },
+      "strict_joint": {
+        "blind_single_or_projected": {
+          "new_capture_given_no_exit": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_records": 226,
+            "n_glasses": 20,
+            "glasses_with_any_success": 0,
+            "any_success_glass_exact_ci": [
+              0.0,
+              0.1684334709830853
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.1684334709830853
+            ]
+          },
+          "new_capture_given_exit": {
+            "estimate": 0.3377507215007215,
+            "ci_low": 0.24446539918414914,
+            "ci_high": 0.43144034437784434,
+            "n_records": 230,
+            "n_glasses": 20,
+            "glasses_with_any_success": 18,
+            "any_success_glass_exact_ci": [
+              0.6830172859809177,
+              0.9876514728297052
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.1684334709830853
+            ]
+          },
+          "exit_given_new_capture": {
+            "estimate": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n_records": 51,
+            "n_glasses": 18,
+            "glasses_with_any_success": 18,
+            "any_success_glass_exact_ci": [
+              0.8146980318621478,
+              1.0
+            ],
+            "glasses_with_all_records_successful": 18,
+            "all_success_glass_exact_ci": [
+              0.8146980318621478,
+              1.0
+            ]
+          },
+          "raw_new_captures_without_exit": 0,
+          "raw_new_captures_with_exit": 51,
+          "nested_records_are_summarized_with_equal_glass_and_family_weight": true
+        },
+        "outcome_conditioned": {
+          "new_capture_given_no_exit": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_records": 105,
+            "n_glasses": 60,
+            "glasses_with_any_success": 0,
+            "any_success_glass_exact_ci": [
+              0.0,
+              0.059629492286166916
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.059629492286166916
+            ]
+          },
+          "new_capture_given_exit": {
+            "estimate": 0.15208333333333332,
+            "ci_low": 0.11041666666666665,
+            "ci_high": 0.19652777777777775,
+            "n_records": 335,
+            "n_glasses": 60,
+            "glasses_with_any_success": 35,
+            "any_success_glass_exact_ci": [
+              0.448837797754012,
+              0.7093193335295773
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.059629492286166916
+            ]
+          },
+          "exit_given_new_capture": {
+            "estimate": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n_records": 54,
+            "n_glasses": 35,
+            "glasses_with_any_success": 35,
+            "any_success_glass_exact_ci": [
+              0.8999675644278949,
+              1.0
+            ],
+            "glasses_with_all_records_successful": 35,
+            "all_success_glass_exact_ci": [
+              0.8999675644278949,
+              1.0
+            ]
+          },
+          "raw_new_captures_without_exit": 0,
+          "raw_new_captures_with_exit": 54,
+          "nested_records_are_summarized_with_equal_glass_and_family_weight": true
+        },
+        "unsigned_control": {
+          "new_capture_given_no_exit": {
+            "estimate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "n_records": 54,
+            "n_glasses": 9,
+            "glasses_with_any_success": 0,
+            "any_success_glass_exact_ci": [
+              0.0,
+              0.3362671168799428
+            ],
+            "glasses_with_all_records_successful": 0,
+            "all_success_glass_exact_ci": [
+              0.0,
+              0.3362671168799428
+            ]
+          },
+          "new_capture_given_exit": {
+            "estimate": null,
+            "ci_low": null,
+            "ci_high": null,
+            "n_records": 0,
+            "n_glasses": 0
+          },
+          "exit_given_new_capture": {
+            "estimate": null,
+            "ci_low": null,
+            "ci_high": null,
+            "n_records": 0,
+            "n_glasses": 0
+          },
+          "raw_new_captures_without_exit": 0,
+          "raw_new_captures_with_exit": 0,
+          "nested_records_are_summarized_with_equal_glass_and_family_weight": true
+        }
+      }
+    },
+    "zero_basin_cells": [
+      {
+        "cell_id": "phase_wave_d0.5_forward",
+        "cell_label": "wave 0.5x forward",
+        "actuator_family": "coherent_wave",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -1.496855972504818e-11,
+        "error_improvement_mean_ci_low": -5.2660544813676326e-11,
+        "error_improvement_mean_ci_high": 1.9729757827491294e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "phase_wave_d1_forward",
+        "cell_label": "wave 1x forward",
+        "actuator_family": "coherent_wave",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -2.5525448421603868e-11,
+        "error_improvement_mean_ci_low": -5.346589393440126e-11,
+        "error_improvement_mean_ci_high": -4.508999840169287e-12,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "phase_wave_d2_forward",
+        "cell_label": "wave 2x forward",
+        "actuator_family": "coherent_wave",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -1.963806894877962e-11,
+        "error_improvement_mean_ci_low": -4.654775898060848e-11,
+        "error_improvement_mean_ci_high": 2.4368795870088787e-12,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_minus_tau0.002",
+        "cell_label": "signed_minus tau=0.002",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 9.732481487390032e-12,
+        "error_improvement_mean_ci_low": -3.81501497059844e-12,
+        "error_improvement_mean_ci_high": 2.7443984862429713e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_minus_tau0.004",
+        "cell_label": "signed_minus tau=0.004",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -2.5539925729844982e-11,
+        "error_improvement_mean_ci_low": -8.004214180346024e-11,
+        "error_improvement_mean_ci_high": 1.7913839300831564e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_minus_tau0.008",
+        "cell_label": "signed_minus tau=0.008",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 0.010355180747489002,
+        "error_improvement_mean_ci_low": -7.027898263345377e-11,
+        "error_improvement_mean_ci_high": 0.031065542319960376,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_minus_tau0.010",
+        "cell_label": "signed_minus tau=0.010",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 0.010355180687631638,
+        "error_improvement_mean_ci_low": -2.1016130613560336e-10,
+        "error_improvement_mean_ci_high": 0.031065542308553948,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_minus_tau0.012",
+        "cell_label": "signed_minus tau=0.012",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 0.010355180748612547,
+        "error_improvement_mean_ci_low": -6.116225748087345e-11,
+        "error_improvement_mean_ci_high": 0.031065542318095142,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_minus_tau0.013",
+        "cell_label": "signed_minus tau=0.013",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": 0.0,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 0.3233695450927403,
+        "error_improvement_mean_ci_low": 3.110836033215492e-12,
+        "error_improvement_mean_ci_high": 0.9493982737204931,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_plus_tau0.002",
+        "cell_label": "signed_plus tau=0.002",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 2.0463630789890885e-11,
+        "error_improvement_mean_ci_low": -1.578675412616803e-11,
+        "error_improvement_mean_ci_high": 7.320206663052886e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_plus_tau0.004",
+        "cell_label": "signed_plus tau=0.004",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 2.1718804532611103e-11,
+        "error_improvement_mean_ci_low": -1.7425576537277722e-11,
+        "error_improvement_mean_ci_high": 7.603329521543853e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_plus_tau0.008",
+        "cell_label": "signed_plus tau=0.008",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -0.7889658926771352,
+        "error_improvement_mean_ci_low": -2.3668976780447517,
+        "error_improvement_mean_ci_high": 1.525953141623404e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_plus_tau0.010",
+        "cell_label": "signed_plus tau=0.010",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -0.7889658926761591,
+        "error_improvement_mean_ci_low": -2.3668976780729367,
+        "error_improvement_mean_ci_high": 3.527329983654681e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_plus_tau0.012",
+        "cell_label": "signed_plus tau=0.012",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -0.7889658926768451,
+        "error_improvement_mean_ci_low": -2.366897678080849,
+        "error_improvement_mean_ci_high": 4.8756318982157116e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_signed_plus_tau0.013",
+        "cell_label": "signed_plus tau=0.013",
+        "actuator_family": "signed_conjugate_field",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -0.7889658926788007,
+        "error_improvement_mean_ci_low": -2.3668976780539253,
+        "error_improvement_mean_ci_high": 2.16746842696125e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_unsigned_tau0.002",
+        "cell_label": "unsigned tau=0.002",
+        "actuator_family": "unsigned_conjugate_control",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 1.0036771413979295e-11,
+        "error_improvement_mean_ci_low": -4.802102715473211e-11,
+        "error_improvement_mean_ci_high": 7.435628113228176e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_unsigned_tau0.004",
+        "cell_label": "unsigned tau=0.004",
+        "actuator_family": "unsigned_conjugate_control",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": -1.3768008955139521e-11,
+        "error_improvement_mean_ci_low": -7.681057123676283e-11,
+        "error_improvement_mean_ci_high": 5.111743917041167e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_unsigned_tau0.008",
+        "cell_label": "unsigned tau=0.008",
+        "actuator_family": "unsigned_conjugate_control",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 2.923528086284932e-12,
+        "error_improvement_mean_ci_low": -3.375490109647217e-11,
+        "error_improvement_mean_ci_high": 5.361008525994747e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_unsigned_tau0.010",
+        "cell_label": "unsigned tau=0.010",
+        "actuator_family": "unsigned_conjugate_control",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 1.7332979496131885e-11,
+        "error_improvement_mean_ci_low": -1.9251267247000214e-11,
+        "error_improvement_mean_ci_high": 7.05777436493804e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_unsigned_tau0.012",
+        "cell_label": "unsigned tau=0.012",
+        "actuator_family": "unsigned_conjugate_control",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 5.929798874149129e-11,
+        "error_improvement_mean_ci_low": -7.460996265251649e-12,
+        "error_improvement_mean_ci_high": 1.4521603919348536e-10,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      },
+      {
+        "cell_id": "signed_unsigned_tau0.013",
+        "cell_label": "unsigned tau=0.013",
+        "actuator_family": "unsigned_conjugate_control",
+        "capture_lift_projected_estimate": -0.1,
+        "capture_lift_projected_ci_low": -0.3,
+        "capture_lift_projected_ci_high": 0.0,
+        "error_improvement_mean_estimate": 2.3327650922055908e-11,
+        "error_improvement_mean_ci_low": -3.4495624134933674e-11,
+        "error_improvement_mean_ci_high": 9.669670841816469e-11,
+        "beats_zero_projected_capture": false,
+        "beats_zero_continuous_error": false
+      }
+    ],
+    "any_zero_basin_cell_beats_control": false,
+    "zero_basin_cells_beating_control": [],
+    "meaningful_primary_blind_cells": [
+      {
+        "cell_id": "phase_wave_d4_forward",
+        "cell_label": "wave 4x forward",
+        "actuator_family": "coherent_wave",
+        "target_scope": "blind_external_single_plane",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.45,
+        "capture_lift_projected_ci_low": 0.2,
+        "capture_lift_projected_ci_high": 0.7,
+        "capture_lift_joint_estimate": 0.5,
+        "capture_lift_joint_ci_low": 0.25,
+        "error_improvement_mean_estimate": 6.657804961084355,
+        "error_improvement_mean_ci_low": 3.9946392204842995,
+        "error_improvement_mean_ci_high": 9.150053794668306,
+        "peak_loss_mean_estimate": 0.3614251178668817,
+        "overshoot_loss_mean_estimate": 0.5577753598675388
+      },
+      {
+        "cell_id": "phase_wave_d4_reverse",
+        "cell_label": "wave 4x reverse",
+        "actuator_family": "coherent_wave",
+        "target_scope": "blind_external_single_plane",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.5,
+        "capture_lift_projected_ci_low": 0.3,
+        "capture_lift_projected_ci_high": 0.7,
+        "capture_lift_joint_estimate": 0.5,
+        "capture_lift_joint_ci_low": 0.3,
+        "error_improvement_mean_estimate": 6.40014568471198,
+        "error_improvement_mean_ci_low": 4.608407148002783,
+        "error_improvement_mean_ci_high": 8.142725727167463,
+        "peak_loss_mean_estimate": 0.3674403168915492,
+        "overshoot_loss_mean_estimate": 0.6813865064403674
+      }
+    ],
+    "meaningful_unsigned_two_plane_controls": [],
+    "meaningful_outcome_conditioned_cells": [
+      {
+        "cell_id": "hitrate_deep_t0035_high_softness_plane_d0.7",
+        "cell_label": "deep_t0035 high 0.7x",
+        "actuator_family": "localized_shell_high",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.23333333333333334,
+        "capture_lift_projected_ci_low": 0.06666666666666667,
+        "capture_lift_joint_estimate": 0.16666666666666666,
+        "capture_lift_joint_ci_low": 0.0,
+        "family_control_lift_estimate": -0.36666666666666664,
+        "peak_loss_mean_estimate": 0.10469361009443556,
+        "overshoot_loss_mean_estimate": 0.09793690455539716
+      },
+      {
+        "cell_id": "hitrate_deep_t0035_high_softness_plane_d1.4",
+        "cell_label": "deep_t0035 high 1.4x",
+        "actuator_family": "localized_shell_high",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.06666666666666667,
+        "capture_lift_projected_ci_low": -0.1,
+        "capture_lift_joint_estimate": 0.03333333333333333,
+        "capture_lift_joint_ci_low": -0.1,
+        "family_control_lift_estimate": -0.43333333333333335,
+        "peak_loss_mean_estimate": 0.12149536105562653,
+        "overshoot_loss_mean_estimate": 0.19114549927416313
+      },
+      {
+        "cell_id": "hitrate_deep_t0035_high_softness_plane_d2.8",
+        "cell_label": "deep_t0035 high 2.8x",
+        "actuator_family": "localized_shell_high",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.13333333333333333,
+        "capture_lift_projected_ci_low": -0.03333333333333333,
+        "capture_lift_joint_estimate": 0.13333333333333333,
+        "capture_lift_joint_ci_low": -0.03333333333333333,
+        "family_control_lift_estimate": -0.36666666666666664,
+        "peak_loss_mean_estimate": 0.189877038748257,
+        "overshoot_loss_mean_estimate": 0.10923901656022617
+      },
+      {
+        "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+        "cell_label": "deep_t0035 low 0.7x",
+        "actuator_family": "localized_shell_low",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.26666666666666666,
+        "capture_lift_projected_ci_low": 0.1,
+        "capture_lift_joint_estimate": 0.23333333333333334,
+        "capture_lift_joint_ci_low": 0.06666666666666667,
+        "family_control_lift_estimate": -0.4,
+        "peak_loss_mean_estimate": 0.08894603347652752,
+        "overshoot_loss_mean_estimate": 0.031876198874872586
+      },
+      {
+        "cell_id": "hitrate_deep_t0035_low_softness_plane_d1.4",
+        "cell_label": "deep_t0035 low 1.4x",
+        "actuator_family": "localized_shell_low",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.13333333333333333,
+        "capture_lift_projected_ci_low": 0.0,
+        "capture_lift_joint_estimate": 0.03333333333333333,
+        "capture_lift_joint_ci_low": -0.06666666666666667,
+        "family_control_lift_estimate": -0.4666666666666667,
+        "peak_loss_mean_estimate": 0.13297366300697944,
+        "overshoot_loss_mean_estimate": 0.14836450654934052
+      },
+      {
+        "cell_id": "hitrate_deep_t0035_low_softness_plane_d2.8",
+        "cell_label": "deep_t0035 low 2.8x",
+        "actuator_family": "localized_shell_low",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.26666666666666666,
+        "capture_lift_projected_ci_low": 0.1,
+        "capture_lift_joint_estimate": 0.16666666666666666,
+        "capture_lift_joint_ci_low": 0.03333333333333333,
+        "family_control_lift_estimate": -0.6,
+        "peak_loss_mean_estimate": 0.1854867458451691,
+        "overshoot_loss_mean_estimate": 0.17465151717277172
+      },
+      {
+        "cell_id": "hitrate_t007_high_softness_plane_d1.4",
+        "cell_label": "t007 high 1.4x",
+        "actuator_family": "localized_shell_high",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.16666666666666666,
+        "capture_lift_projected_ci_low": -0.03333333333333333,
+        "capture_lift_joint_estimate": 0.1,
+        "capture_lift_joint_ci_low": -0.06666666666666667,
+        "family_control_lift_estimate": -0.36666666666666664,
+        "peak_loss_mean_estimate": 0.06898473873457611,
+        "overshoot_loss_mean_estimate": 0.02878812493448224
+      },
+      {
+        "cell_id": "hitrate_t007_low_softness_plane_d1.4",
+        "cell_label": "t007 low 1.4x",
+        "actuator_family": "localized_shell_low",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.23333333333333334,
+        "capture_lift_projected_ci_low": 0.1,
+        "capture_lift_joint_estimate": 0.13333333333333333,
+        "capture_lift_joint_ci_low": 0.03333333333333333,
+        "family_control_lift_estimate": -0.6333333333333333,
+        "peak_loss_mean_estimate": 0.07126451973368353,
+        "overshoot_loss_mean_estimate": 0.1109491763049345
+      },
+      {
+        "cell_id": "hitrate_t007_low_softness_plane_d2.8",
+        "cell_label": "t007 low 2.8x",
+        "actuator_family": "localized_shell_low",
+        "target_scope": "outcome_conditioned_family_blind_offset",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.16666666666666666,
+        "capture_lift_projected_ci_low": 0.03333333333333333,
+        "capture_lift_joint_estimate": 0.1,
+        "capture_lift_joint_ci_low": 0.0,
+        "family_control_lift_estimate": -0.5666666666666667,
+        "peak_loss_mean_estimate": 0.11953800599546549,
+        "overshoot_loss_mean_estimate": 0.13237459587002687
+      }
+    ],
+    "secondary_factorial_or_outcome_informed_cells": [
+      {
+        "cell_id": "phonon_metrology_v2_reverse",
+        "cell_label": "phonon metrology v2 reverse",
+        "row_role": "policy_reuse",
+        "actuator_family": "phonon_metrology_v2",
+        "target_scope": "outcome_informed_policy",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.4,
+        "capture_lift_projected_ci_low": 0.15,
+        "capture_lift_joint_estimate": 0.3,
+        "capture_lift_joint_ci_low": 0.05
+      },
+      {
+        "cell_id": "phonon_minus_A0.045_reverse",
+        "cell_label": "phonon minus A/L=0.045 reverse",
+        "row_role": "factorial_control",
+        "actuator_family": "transverse_phonon_minus",
+        "target_scope": "blind_external_single_plane",
+        "basin_change_rate_estimate": 1.0,
+        "capture_lift_projected_estimate": 0.2,
+        "capture_lift_projected_ci_low": 0.05,
+        "capture_lift_joint_estimate": 0.2,
+        "capture_lift_joint_ci_low": 0.05
+      }
+    ],
+    "minimum_basin_rate_among_primary_meaningful_cells": 1.0,
+    "meaningful_cells_preserving_peak_ge_0p95_and_overshoot_ge_0p90": [],
+    "full_basin_cell_count": 21,
+    "full_basin_by_target_scope": {
+      "blind_external_single_plane": {
+        "n_cells": 8,
+        "projected_capture_range": [
+          0.05,
+          0.55
+        ],
+        "projected_lift_range": [
+          0.0,
+          0.5
+        ]
+      },
+      "blind_structural_plane_projection": {
+        "n_cells": 1,
+        "projected_capture_range": [
+          0.1,
+          0.1
+        ],
+        "projected_lift_range": [
+          -0.1,
+          -0.1
+        ]
+      },
+      "outcome_conditioned_family_blind_offset": {
+        "n_cells": 12,
+        "projected_capture_range": [
+          0.06666666666666667,
+          0.4
+        ],
+        "projected_lift_range": [
+          0.06666666666666667,
+          0.26666666666666666
+        ]
+      }
+    },
+    "full_basin_projected_capture_range": [
+      0.05,
+      0.55
+    ],
+    "full_basin_capture_lift_range": [
+      -0.1,
+      0.5
+    ],
+    "corrected_delta_among_basin_exits": {
+      "capture": {
+        "rho": 0.014554090536018095,
+        "ci_low": -0.12983390854531943,
+        "ci_high": 0.1645441160428365,
+        "n_rows": 182,
+        "n_glasses": 30
+      },
+      "continuous_error_improvement": {
+        "rho": 0.19366676254639303,
+        "ci_low": 0.02683579585946221,
+        "ci_high": 0.35595749426350864,
+        "n_rows": 182,
+        "n_glasses": 30
+      }
+    },
+    "hitrate_paired_zero_baseline_strength_cost": {
+      "deep_0p7_high_peak_loss": 0.10469361009443556,
+      "deep_0p7_low_peak_loss": 0.08894603347652752,
+      "t007_0p7_high_peak_loss": 0.05638020431956281,
+      "t007_0p7_low_peak_loss": 0.048711565392534295,
+      "reading": "The healed same-glass zero state replaces the earlier cross-cohort approximately 2 percent claim."
+    },
+    "spatial_coherence": {
+      "matched_same_glass_contrasts": [
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.035_forward",
+          "metric": "capture_lift_projected",
+          "a_minus_b": 0.45,
+          "ci_low": 0.25,
+          "ci_high": 0.65,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.035_forward",
+          "metric": "capture_lift_joint",
+          "a_minus_b": 0.5,
+          "ci_low": 0.3,
+          "ci_high": 0.7,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.035_forward",
+          "metric": "peak_loss",
+          "a_minus_b": 0.3130014365707371,
+          "ci_low": 0.26866673771915545,
+          "ci_high": 0.35750317549216404,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.035_forward",
+          "metric": "overshoot_loss",
+          "a_minus_b": 0.48128108597312275,
+          "ci_low": 0.20267813712360194,
+          "ci_high": 0.8004525661619877,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.045_forward",
+          "metric": "capture_lift_projected",
+          "a_minus_b": 0.2,
+          "ci_low": -0.15,
+          "ci_high": 0.5,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.045_forward",
+          "metric": "capture_lift_joint",
+          "a_minus_b": 0.25,
+          "ci_low": -0.1,
+          "ci_high": 0.55,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.045_forward",
+          "metric": "peak_loss",
+          "a_minus_b": 0.11565376958225762,
+          "ci_low": 0.06860263870511595,
+          "ci_high": 0.16412453851499442,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "phase_wave_d4_forward",
+          "cell_b": "phonon_A0.045_forward",
+          "metric": "overshoot_loss",
+          "a_minus_b": -0.021477916268712604,
+          "ci_low": -0.44865135505354714,
+          "ci_high": 0.3501823416958564,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "capacity_M4",
+          "cell_b": "capacity_M1",
+          "metric": "error_improvement",
+          "a_minus_b": -0.5914110296892761,
+          "ci_low": -3.2064409142998627,
+          "ci_high": 1.9891492410922882,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "capacity_M4",
+          "cell_b": "capacity_M1",
+          "metric": "basin_changed",
+          "a_minus_b": -0.65,
+          "ci_low": -0.85,
+          "ci_high": -0.45,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "capacity_M4",
+          "cell_b": "capacity_M1",
+          "metric": "structural_rms",
+          "a_minus_b": -0.09605075265384054,
+          "ci_low": -0.10924766414983574,
+          "ci_high": -0.08189056650049067,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "capacity_M16",
+          "cell_b": "capacity_M1",
+          "metric": "error_improvement",
+          "a_minus_b": -0.35866694303742996,
+          "ci_low": -2.941988473378623,
+          "ci_high": 2.211013465549944,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "capacity_M16",
+          "cell_b": "capacity_M1",
+          "metric": "basin_changed",
+          "a_minus_b": -0.95,
+          "ci_low": -1.0,
+          "ci_high": -0.85,
+          "n_glasses": 20
+        },
+        {
+          "cell_a": "capacity_M16",
+          "cell_b": "capacity_M1",
+          "metric": "structural_rms",
+          "a_minus_b": -0.11097434980290222,
+          "ci_low": -0.11893530122107737,
+          "ci_high": -0.1027396805839583,
+          "n_glasses": 20
+        }
+      ],
+      "candidate_family_safe_frontiers": {
+        "discrete_basin": {
+          "discrete_A_swap_blob": {
+            "n_candidates": 1939,
+            "n_safe_candidates": 121,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 1,
+            "max_safe_gain_sd": 1.3521218333084173
+          },
+          "discrete_A_swap_global": {
+            "n_candidates": 3925,
+            "n_safe_candidates": 214,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 1,
+            "max_safe_gain_sd": 1.0791911398231893
+          },
+          "discrete_A_swap_slab": {
+            "n_candidates": 3858,
+            "n_safe_candidates": 243,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 2,
+            "max_safe_gain_sd": 1.110003266908091
+          },
+          "discrete_B_excursion_blob": {
+            "n_candidates": 401,
+            "n_safe_candidates": 15,
+            "safe_glasses": 6,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": 0.3749371040740215
+          },
+          "discrete_B_excursion_global": {
+            "n_candidates": 533,
+            "n_safe_candidates": 7,
+            "safe_glasses": 5,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": 0.0439399846668973
+          },
+          "discrete_B_excursion_slab": {
+            "n_candidates": 806,
+            "n_safe_candidates": 27,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": 0.5570465333080703
+          },
+          "discrete_C_art_global": {
+            "n_candidates": 461,
+            "n_safe_candidates": 0,
+            "safe_glasses": 0,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": null
+          },
+          "discrete_C_art_slab": {
+            "n_candidates": 474,
+            "n_safe_candidates": 0,
+            "safe_glasses": 0,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": null
+          },
+          "discrete_D_greedy_slab": {
+            "n_candidates": 2033,
+            "n_safe_candidates": 278,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 4,
+            "max_safe_gain_sd": 1.6112690284233135
+          }
+        },
+        "iso_strength": {
+          "iso_globally_compensated": {
+            "n_candidates": 800,
+            "n_safe_candidates": 712,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": 0.05184074741071143
+          },
+          "iso_local_shell": {
+            "n_candidates": 800,
+            "n_safe_candidates": 798,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": 0.0
+          },
+          "iso_plane_distributed": {
+            "n_candidates": 800,
+            "n_safe_candidates": 771,
+            "safe_glasses": 10,
+            "glasses_with_safe_gain_ge_1sd": 0,
+            "max_safe_gain_sd": 0.0
+          }
+        }
+      },
+      "interpretation": "At fixed parent and target, spreading the capacity edit over 4 or 16 sites sharply reduces basin exits and retained RMS but does not resolve target-error improvement; the coherent 4x softness wave controls the assigned phase more strongly than either same-phase phonon rung, at substantially larger strength loss. Candidate-family differences are search-specific and not a universal coherence law."
+    },
+    "iso_strength": {
+      "max_safe_target_gain_sd": 0.05184074741071143,
+      "min_protected_damage_for_1sd_gain": 0.3786714675609414,
+      "gate_passes": 0,
+      "gate_total": 10
+    },
+    "discrete_basin": {
+      "specified_family_passes": 4,
+      "with_greedy_passes": 5,
+      "total_glasses": 10,
+      "n_candidates": 14430,
+      "n_feasible": 905,
+      "median_min_protected_damage_for_1sd_gain": 0.09286465613404149,
+      "minimum_min_protected_damage_for_1sd_gain": 0.05846163245332667
+    },
+    "erase": {
+      "gate_passes": 0,
+      "total_glasses": 10,
+      "minimum_protected_damage_among_1sd_movers": 0.15535285806368884,
+      "competitor_softness_change_sd_median": -1.1862220981643459
+    },
+    "three_d_sensitivity": {
+      "n_glasses": 3,
+      "all_basin_changed": true,
+      "sheet_minus_blob_movement": {
+        "ci_high": -0.19076280191880723,
+        "ci_low": -0.2877187898080571,
+        "estimate": -0.23238661403458227,
+        "interval": "descriptive percentile bootstrap range, 10000 parent resamples; not a calibrated confidence interval at this n",
+        "left_arm": "sheet",
+        "minimum_attainable_one_sided_p": 0.125,
+        "n_glasses": 3,
+        "n_positive": 0,
+        "parent_differences": {
+          "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45": -0.2877187898080571,
+          "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3": -0.19076280191880723,
+          "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe": -0.2186782503768825
+        },
+        "resampling_unit": "P057 parent hash",
+        "right_arm": "blob",
+        "sign_test_one_sided_p": 1.0,
+        "value": "movement_toward_target"
+      },
+      "not_pooled_primary": true
+    }
+  },
+  "pareto_frontier_cells": [
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phase_wave_d4_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.45,
+      "disturbance": 0.3614251178668817,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phase_wave_d4_reverse",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 0.3674403168915492,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.012530167346443855,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_A0.038_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.2,
+      "disturbance": 0.10640044053851017,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_A0.045_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.25,
+      "disturbance": 0.23884262209993767,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.057475360735044334,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "signed_signed_minus_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": -0.00033863557476965234,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phase_wave_d4_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.45,
+      "disturbance": 0.5577753598675388,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phase_wave_d4_reverse",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 0.6813865064403674,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": -0.019580686646794243,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_A0.040_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.2,
+      "disturbance": 0.22433104708945606,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_A0.045_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.25,
+      "disturbance": 0.43939683517093453,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.03557070097862147,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "signed_signed_plus_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": -0.1,
+      "disturbance": -0.022187699833025487,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d0.5_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d1_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d2_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d4_reverse",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_zero_forward",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_zero_reverse",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.3,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_A0.030_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.3,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.8,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.004",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.012",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.013",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phase_zero_forward",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phase_zero_reverse",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.003506597561375022,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_A0.038_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.2,
+      "disturbance": 0.15282418204465376,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_A0.045_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.25,
+      "disturbance": 0.5529388711504986,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.09094110235,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phase_wave_d4_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 0.3614251178668817,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.012530167346443855,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_A0.038_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.25,
+      "disturbance": 0.10640044053851017,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.057475360735044334,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "signed_signed_minus_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": -0.00033863557476965234,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phase_wave_d4_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 0.5577753598675388,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": -0.019580686646794243,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_A0.040_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.25,
+      "disturbance": 0.22433104708945606,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.03557070097862147,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "signed_signed_plus_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": -0.022187699833025487,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d0.5_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d1_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d2_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d4_forward",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_wave_d4_reverse",
+      "row_role": "intervention",
+      "actuator_family": "coherent_wave",
+      "control": 0.5,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_zero_forward",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phase_zero_reverse",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.3,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_A0.030_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.3,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.8,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.004",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.012",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_minus_tau0.013",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_plus_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_plus_tau0.004",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_plus_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_plus_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_plus_tau0.012",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_signed_plus_tau0.013",
+      "row_role": "intervention",
+      "actuator_family": "signed_conjugate_field",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phase_zero_forward",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phase_zero_reverse",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_A0.028_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.05,
+      "disturbance": 0.003506597561375022,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_A0.036_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.1,
+      "disturbance": 0.08574296025074728,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_A0.038_forward",
+      "row_role": "intervention",
+      "actuator_family": "transverse_phonon",
+      "control": 0.25,
+      "disturbance": 0.15282418204465376,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_single_plane",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_minus_A0.035_reverse",
+      "row_role": "factorial_control",
+      "actuator_family": "transverse_phonon_minus",
+      "control": 0.15,
+      "disturbance": 0.09094110235,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "signed_unsigned_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": -0.0002519430216851859,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "signed_unsigned_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": -0.000543596768306065,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.004",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.012",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.013",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "signed_unsigned_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": -0.1,
+      "disturbance": 9.182165256730382e-11,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "signed_unsigned_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": -0.0002519430216851859,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "signed_unsigned_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": -0.000543596768306065,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.002",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.004",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.008",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.012",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "signed_unsigned_tau0.013",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_external_two_plane_unsigned_control",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "signed_unsigned_tau0.010",
+      "row_role": "intervention",
+      "actuator_family": "unsigned_conjugate_control",
+      "control": 0.0,
+      "disturbance": 9.182165256730382e-11,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v1_forward",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.0,
+      "disturbance": 0.0498420333151115,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.15,
+      "disturbance": 0.052083713208193494,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.15,
+      "disturbance": 0.039238771330348365,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.15,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.15,
+      "disturbance": 0.08000598758544425,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v1_forward",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.05,
+      "disturbance": 0.0498420333151115,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.1,
+      "disturbance": 0.052083713208193494,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.1,
+      "disturbance": 0.039238771330348365,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.1,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_inline_metrology_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_metrology_v1_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v1",
+      "control": 0.1,
+      "disturbance": 0.08000598758544425,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "capacity_M16",
+      "row_role": "intervention",
+      "actuator_family": "distributed_stripe",
+      "control": 0.0,
+      "disturbance": -0.0015951013408475045,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "capacity_M4",
+      "row_role": "intervention",
+      "actuator_family": "distributed_stripe",
+      "control": 0.05,
+      "disturbance": 0.0021818133389429617,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "capacity_M4",
+      "row_role": "intervention",
+      "actuator_family": "distributed_stripe",
+      "control": 0.05,
+      "disturbance": -0.05162681470655128,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "capacity_M4",
+      "row_role": "intervention",
+      "actuator_family": "distributed_stripe",
+      "control": 0.05,
+      "disturbance": 0.35,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "capacity_natural",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "capacity_M4",
+      "row_role": "intervention",
+      "actuator_family": "distributed_stripe",
+      "control": 0.05,
+      "disturbance": 1.1715159435473243e-10,
+      "pareto": true
+    },
+    {
+      "target_scope": "blind_structural_plane_projection",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "capacity_natural",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.26666666666666666,
+      "disturbance": 0.08894603347652752,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_high_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_high",
+      "control": 0.13333333333333333,
+      "disturbance": 0.05638020431956281,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_high_softness_plane_d1.4",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_high",
+      "control": 0.16666666666666666,
+      "disturbance": 0.06898473873457611,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d0.35",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.0,
+      "disturbance": -0.0016015883563098576,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.06666666666666667,
+      "disturbance": 0.048711565392534295,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d1.4",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.23333333333333334,
+      "disturbance": 0.07126451973368353,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.26666666666666666,
+      "disturbance": 0.031876198874872586,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "hitrate_t007_high_softness_plane_d1.4",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_high",
+      "control": 0.16666666666666666,
+      "disturbance": 0.02878812493448224,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d0.35",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.0,
+      "disturbance": -0.0042828908379781705,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.26666666666666666,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d2.8",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.26666666666666666,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_t007_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_t007_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_deep_t0035_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_deep_t0035_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_t007_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_t007_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.23333333333333334,
+      "disturbance": 0.08894603347652752,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_high_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_high",
+      "control": 0.1,
+      "disturbance": 0.05638020431956281,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d0.35",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.0,
+      "disturbance": -0.0016015883563098576,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.06666666666666667,
+      "disturbance": 0.048711565392534295,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d1.4",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.13333333333333333,
+      "disturbance": 0.07126451973368353,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.23333333333333334,
+      "disturbance": 0.031876198874872586,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "hitrate_t007_high_softness_plane_d1.4",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_high",
+      "control": 0.1,
+      "disturbance": 0.02878812493448224,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "hitrate_t007_low_softness_plane_d0.35",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.0,
+      "disturbance": -0.0042828908379781705,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_low_softness_plane_d0.7",
+      "row_role": "intervention",
+      "actuator_family": "localized_shell_low",
+      "control": 0.23333333333333334,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_deep_t0035_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_t007_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "hitrate_t007_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_deep_t0035_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_deep_t0035_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_t007_natural_high_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_conditioned_family_blind_offset",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "hitrate_t007_natural_low_softness_plane",
+      "row_role": "control",
+      "actuator_family": "natural_zero",
+      "control": 0.0,
+      "disturbance": 0.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v2_forward",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.05,
+      "disturbance": 0.06331210288036215,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.4,
+      "disturbance": 0.07172789669573665,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.4,
+      "disturbance": 0.09020173996977676,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.4,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_metrology_v2_forward",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.05,
+      "disturbance": 0.08808553394356958,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_projected",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.4,
+      "disturbance": 0.0880855339435696,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v2_forward",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.1,
+      "disturbance": 0.06331210288036215,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "peak_loss_mean",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.3,
+      "disturbance": 0.07172789669573665,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "overshoot_loss_mean",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.3,
+      "disturbance": 0.09020173996977676,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "basin_change_rate",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.3,
+      "disturbance": 1.0,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_metrology_v2_forward",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.1,
+      "disturbance": 0.08808553394356958,
+      "pareto": true
+    },
+    {
+      "target_scope": "outcome_informed_policy",
+      "endpoint": "capture_lift_joint",
+      "cost": "structural_rms_median",
+      "cell_id": "phonon_metrology_v2_reverse",
+      "row_role": "policy_reuse",
+      "actuator_family": "phonon_metrology_v2",
+      "control": 0.3,
+      "disturbance": 0.0880855339435696,
+      "pareto": true
+    }
+  ],
+  "strongest_honest_law": "Across the tested 2D actuators, basin exit is an empirical gate for resolved location control, not a sufficient cause and not by itself the disturbance price. No zero-basin cell beats its matched natural state; among blind targets not naturally captured, the glass/family-balanced new-capture rate is 0.000 without exit versus 0.222 [0.136, 0.312] with exit, with 0/36 no-exit glasses showing any new capture (exact 95% upper bound 0.097), and every one of 52 raw new captures exits. The blind threshold model estimates 0.0000 without versus 0.172 with exit; leave-one-glass-out log loss is 0.266/0.250/0.472 for basin-threshold/monotone-damage/actuator-family. Exit is not sufficient: 100%-exit cells span strict projected capture 0.050 to 0.550; after conditioning on exit, null/damage/family held-out losses are 0.542/0.494/0.844. The only fully blind actuator/dose resolving strict capture is the coherent 4x softness wave in both directions: forward lift 0.450 [0.200, 0.700], reverse 0.500 [0.300, 0.700], with forward peak/overshoot losses 0.361/0.558. The lower-cost joint lift 0.233 [0.067, 0.400] at peak loss 0.089 is outcome-conditioned on the natural family and therefore is not a blind-frontier win. Spatial form changes the tradeoff but supplies no universal efficiency coordinate: wave-minus-phonon-0.035 matched lift is 0.450 [0.250, 0.650], while spreading a fixed capacity norm from one to four sites lowers basin-exit rate by 0.650 but changes target improvement by -0.591 [-3.206, 1.989]. There are 0 primary resolved cells retaining both peak at least 0.95 and overshoot at least 0.90.",
+  "theorem_status": "empirical law over the tested actuator set, not a theorem",
+  "outputs": {
+    "result": "/tmp/control_price/result.json",
+    "merged": "/tmp/control_price/merged.parquet",
+    "merged_data_compatibility_alias": "/tmp/control_price/merged_data.parquet",
+    "candidate_frontiers": "/tmp/control_price/candidate_frontiers.parquet",
+    "cell_summary": "/tmp/control_price/cell_summary.csv",
+    "pareto_frontiers": "/tmp/control_price/pareto_frontiers.csv",
+    "model_predictions": "/tmp/control_price/model_predictions.csv",
+    "source_audit": "/tmp/control_price/source_audit.json",
+    "validation_script": "/tmp/control_price/validate.py",
+    "test_results": "/tmp/control_price/test_results.json",
+    "figures": [
+      "/tmp/control_price/fig_control_vs_strength_loss.png",
+      "/tmp/control_price/fig_control_vs_basin_structure.png",
+      "/tmp/control_price/fig_models_and_damage.png",
+      "/tmp/control_price/fig_structural_gate_frontiers.png",
+      "/tmp/control_price/fig_3d_sensitivity.png"
+    ]
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "kind": "a071_prl_release_design_constants",
+  "schema_version": "1.0.0",
+  "statement": "Design constants and protocol metadata of the manuscript. These are inputs to the analysis, not results of it: a system size, a parent count, a slab tolerance, a random seed, a resample or permutation count, a candidate count, a confidence level, a degrees-of-freedom count, a nested-observation count or a perturbation amplitude is fixed by code or configuration before any number is computed. They are therefore recorded here with the code or configuration that fixes them, and they are deliberately NOT listed in verify/expected_values.json, which holds only quantities that a producer recomputes from banked data. Every entry that can be machine-checked carries a verification block, and verify/reproduce_letter_values.py checks all of them and fails closed on any mismatch.",
+  "separation_rule": "a value belongs here if changing it would change what was measured, and in verify/expected_values.json if changing it would only change what the measurement returned",
+  "n_constants": 19,
+  "constants": [
+    {
+      "id": "META-TOLERANCE",
+      "value": 1.5,
+      "unit": "particle diameters",
+      "kind": "geometric_tolerance",
+      "description": "half-width of the closed plane slab, and the capture tolerance on the absolute placement error",
+      "fixed_by": {
+        "path": "src/codimension/selectors/planesel.py",
+        "symbol": "DEFAULT_HALFWIDTH",
+        "note": "frozen; codimension.audit.geomplane raises if a caller passes any other half-width"
+      },
+      "verification": {"mode": "python_assignment", "path": "src/codimension/selectors/planesel.py", "symbol": "DEFAULT_HALFWIDTH"}
+    },
+    {
+      "id": "META-CANDIDATES",
+      "value": 32,
+      "unit": "offset cells",
+      "kind": "candidate_count",
+      "description": "number of candidate offset cells in one band period, the choice set of the softmax selection law",
+      "fixed_by": {
+        "path": "src/codimension/selectors/planesel.py",
+        "symbol": "N_OFFSETS",
+        "note": "the frozen offset grid also fixes OFFSET_GRID_PHASE = 0.5"
+      },
+      "verification": {"mode": "python_assignment", "path": "src/codimension/selectors/planesel.py", "symbol": "N_OFFSETS"}
+    },
+    {
+      "id": "META-NESTED-GRID-SITES",
+      "value": 256,
+      "unit": "score-grid sites per parent glass",
+      "kind": "nested_observation_count",
+      "description": "score-grid sites per parent glass; nested inside the parent and never an independent unit",
+      "fixed_by": {
+        "path": "src/codimension/perturb/controllability.py",
+        "symbol": "DEFAULT_N_SCORE_SITES"
+      },
+      "verification": {"mode": "python_assignment", "path": "src/codimension/perturb/controllability.py", "symbol": "DEFAULT_N_SCORE_SITES"}
+    },
+    {
+      "id": "META-NESTED-INTERVENTIONS",
+      "value": 36,
+      "unit": "intervention tiles per parent glass",
+      "kind": "nested_observation_count",
+      "description": "intervention tiles scored inside one glass; nested inside the parent and never an independent unit",
+      "fixed_by": {
+        "path": "src/codimension/perturb/controllability.py",
+        "symbol": "controllability_map default argument n_tiles"
+      },
+      "verification": {"mode": "source_literal", "path": "src/codimension/perturb/controllability.py", "literal": "n_tiles: int = 36"}
+    },
+    {
+      "id": "META-CONFIDENCE",
+      "value": 95,
+      "unit": "percent",
+      "kind": "confidence_level",
+      "description": "confidence level of every percentile parent-bootstrap interval in the manuscript",
+      "fixed_by": {
+        "path": "src/codimension/audit/geomplane.py",
+        "symbol": "bootstrap_parent_mean percentile bounds 2.5 and 97.5"
+      },
+      "derivation": "97.5 - 2.5",
+      "verification": {"mode": "source_literal", "path": "src/codimension/audit/geomplane.py", "literal": "np.percentile(draws, [2.5, 97.5])"}
+    },
+    {
+      "id": "META-BOOTSTRAPS",
+      "value": 5000,
+      "unit": "resamples",
+      "kind": "resample_count",
+      "description": "parent-bootstrap resamples, drawn once into a shared matrix so every read and contrast uses the same resamples",
+      "fixed_by": {
+        "path": "producers/panels/recompute_matched_volume_blob.py",
+        "symbol": "BOOTSTRAP_RESAMPLES"
+      },
+      "verification": {"mode": "python_assignment", "path": "producers/panels/recompute_matched_volume_blob.py", "symbol": "BOOTSTRAP_RESAMPLES"}
+    },
+    {
+      "id": "META-BLOB-SEED",
+      "value": 20260728,
+      "unit": "seed",
+      "kind": "random_seed",
+      "description": "seed of the shared parent-bootstrap resample matrix",
+      "fixed_by": {
+        "path": "producers/panels/recompute_matched_volume_blob.py",
+        "symbol": "BOOTSTRAP_SEED"
+      },
+      "verification": {"mode": "python_assignment", "path": "producers/panels/recompute_matched_volume_blob.py", "symbol": "BOOTSTRAP_SEED"}
+    },
+    {
+      "id": "META-PERMUTATIONS",
+      "value": 10000,
+      "unit": "draws",
+      "kind": "permutation_count",
+      "description": "draws of the primary within-parent choice-label permutation null",
+      "fixed_by": {
+        "path": "producers/pooled_softmax/pooled_softmax_producer.py",
+        "symbol": "N_PERMUTATIONS"
+      },
+      "verification": {"mode": "python_assignment", "path": "producers/pooled_softmax/pooled_softmax_producer.py", "symbol": "N_PERMUTATIONS"}
+    },
+    {
+      "id": "META-PERMUTATION-SEED",
+      "value": 20260805,
+      "unit": "seed",
+      "kind": "random_seed",
+      "description": "seed of the primary permutation null; the secondary between-parent pairing null uses 20260905",
+      "fixed_by": {
+        "path": "producers/pooled_softmax/pooled_softmax_producer.py",
+        "symbol": "PERMUTATION_SEED"
+      },
+      "verification": {"mode": "python_assignment", "path": "producers/pooled_softmax/pooled_softmax_producer.py", "symbol": "PERMUTATION_SEED"}
+    },
+    {
+      "id": "META-N256",
+      "value": 256,
+      "unit": "particles",
+      "kind": "system_size",
+      "description": "smallest system size of the three-size comparison",
+      "fixed_by": {
+        "path": "scripts/scaleup_campaign.py",
+        "symbol": "CONDITIONS['size_n256']['n']"
+      },
+      "verification": {"mode": "json_pointer", "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json", "pointer": "/payload/reconciliation_against_receipted_betas/per_condition/size_n256/N"}
+    },
+    {
+      "id": "META-N1024",
+      "value": 1024,
+      "unit": "particles",
+      "kind": "system_size",
+      "description": "base system size, used by the base condition and by every annealing-depth rung",
+      "fixed_by": {
+        "path": "scripts/scaleup_campaign.py",
+        "symbol": "CONDITIONS['base_n1024_t007']['n']"
+      },
+      "verification": {"mode": "json_pointer", "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json", "pointer": "/payload/reconciliation_against_receipted_betas/per_condition/base_n1024_t007/N"}
+    },
+    {
+      "id": "META-N4096",
+      "value": 4096,
+      "unit": "particles",
+      "kind": "system_size",
+      "description": "largest system size of the three-size comparison",
+      "fixed_by": {
+        "path": "scripts/scaleup_campaign.py",
+        "symbol": "CONDITIONS['size_n4096']['n']"
+      },
+      "verification": {"mode": "json_pointer", "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json", "pointer": "/payload/reconciliation_against_receipted_betas/per_condition/size_n4096/N"}
+    },
+    {
+      "id": "META-CONDITIONS",
+      "value": 7,
+      "unit": "preparation conditions",
+      "kind": "design_size",
+      "description": "banked preparation conditions pooled by the selection law, three sizes and five depths sharing one base condition",
+      "fixed_by": {
+        "path": "scripts/scaleup_campaign.py",
+        "symbol": "ALL_KEYS"
+      },
+      "verification": {"mode": "json_pointer", "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json", "pointer": "/payload/units/n_conditions"}
+    },
+    {
+      "id": "META-DF6",
+      "value": 6,
+      "unit": "degrees of freedom",
+      "kind": "degrees_of_freedom",
+      "description": "degrees of freedom of the seven-condition homogeneity tests",
+      "fixed_by": {
+        "path": "producers/pooled_softmax/pooled_softmax_producer.py",
+        "symbol": "one fewer than the seven pooled conditions"
+      },
+      "derivation": "7 - 1",
+      "verification": {"mode": "json_pointer", "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json", "pointer": "/payload/common_beta_across_all_conditions/lr_df"}
+    },
+    {
+      "id": "META-SIZE-PARENTS",
+      "value": 180,
+      "unit": "parent glasses",
+      "kind": "parent_count",
+      "description": "parent glasses in the three-size comparison, sixty per size",
+      "fixed_by": {
+        "path": "scripts/scaleup_campaign.py",
+        "symbol": "N_PARENTS times the three entries of SIZE_KEYS"
+      },
+      "derivation": "3 * 60",
+      "verification": {"mode": "json_pointer", "path": "results/reference/pooled_softmax/run1_pooled_softmax_result.json", "pointer": "/payload/common_beta_across_system_sizes/n_units"}
+    },
+    {
+      "id": "META-U1-PARENTS",
+      "value": 300,
+      "unit": "parent glasses",
+      "kind": "parent_count",
+      "description": "parent glasses of the U1 closure cohort",
+      "fixed_by": {
+        "path": "scripts/a071_u1_stage0.py",
+        "symbol": "_N_GLASSES"
+      },
+      "verification": {"mode": "python_assignment", "path": "scripts/a071_u1_stage0.py", "symbol": "_N_GLASSES"}
+    },
+    {
+      "id": "META-DOSE-070",
+      "value": 0.7,
+      "unit": "dose amplitude",
+      "kind": "perturbation_amplitude",
+      "description": "operating perturbation amplitude of the campaign, second rung of the dose ladder",
+      "fixed_by": {
+        "path": "src/codimension/selectors/hitrate.py",
+        "symbol": "DOSE_GRID[1]"
+      },
+      "verification": {"mode": "python_assignment", "path": "src/codimension/selectors/hitrate.py", "symbol": "DOSE_GRID", "index": 1}
+    },
+    {
+      "id": "META-DOSE-140",
+      "value": 1.4,
+      "unit": "dose amplitude",
+      "kind": "perturbation_amplitude",
+      "description": "third rung of the dose ladder",
+      "fixed_by": {
+        "path": "src/codimension/selectors/hitrate.py",
+        "symbol": "DOSE_GRID[2]"
+      },
+      "verification": {"mode": "python_assignment", "path": "src/codimension/selectors/hitrate.py", "symbol": "DOSE_GRID", "index": 2}
+    },
+    {
+      "id": "META-DOSE-280",
+      "value": 2.8,
+      "unit": "dose amplitude",
+      "kind": "perturbation_amplitude",
+      "description": "largest rung of the dose ladder",
+      "fixed_by": {
+        "path": "src/codimension/selectors/hitrate.py",
+        "symbol": "DOSE_GRID[3]"
+      },
+      "verification": {"mode": "python_assignment", "path": "src/codimension/selectors/hitrate.py", "symbol": "DOSE_GRID", "index": 3}
+    }
+  ]
+}

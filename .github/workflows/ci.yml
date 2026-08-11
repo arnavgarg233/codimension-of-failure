@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: macos-14
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      VECLIB_MAXIMUM_THREADS: 1
+      NUMEXPR_NUM_THREADS: 1
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13.14"
+      # The interpreter and the pinned libraries are built under the runner
+      # temp directory, outside the checkout. A virtualenv inside the checkout
+      # is unlisted contamination: MANIFEST.sha256 covers every shipped byte,
+      # so the contract tests and the self-audit flag it, and they are right to.
+      - name: Install the pinned environment
+        run: |
+          uv venv --python 3.13.14 "${RUNNER_TEMP}/venv-ci"
+          uv pip install --python "${RUNNER_TEMP}/venv-ci/bin/python" -r pyproject.toml
+          uv pip install --python "${RUNNER_TEMP}/venv-ci/bin/python" pytest==9.1.0
+      - name: Release contract tests
+        run: |
+          "${RUNNER_TEMP}/venv-ci/bin/python" -B -m pytest -q
+      - name: Reproduce the 173 frozen values
+        run: |
+          PYTHON="${RUNNER_TEMP}/venv-ci/bin/python" ./reproduce.sh values
+      - name: Repository self-audit
+        run: |
+          PYTHON="${RUNNER_TEMP}/venv-ci/bin/python" ./reproduce.sh audit

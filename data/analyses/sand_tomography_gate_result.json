@@ -1,0 +1,393 @@
+{
+ "task": "cheapest public 3D tomography rough-surface gate, n=1",
+ "date_utc": "2026-08-01",
+ "verdict": "FAIL - gate not passed; clean boundary reported",
+ "1_audit": {
+  "zenodo_7063172": {
+   "title": "Micromechanics and Strain Localization in Sand in the Ductile Regime",
+   "doi_dataset": "10.5281/zenodo.7063172",
+   "doi_paper": "10.1029/2022JB024983",
+   "license": "CC-BY-4.0 (verified via Zenodo API)",
+   "files": 2,
+   "structure": "single Data.zip 16.567 GB + Data Description.pdf",
+   "specimens": 7,
+   "scans": 51,
+   "specimen_independence": "7 separately prepared Ottawa-sand specimens: OS300 at 10/20/30 MPa and OS175 at 15/25/35/45 MPa (2 grain sizes x confining pressure). Independent.",
+   "initial_scan": "Red0.tif = 0% axial strain in every specimen (per Data Description)",
+   "final_scan": "every directory EXCEPT OS175-35M contains an end-of-test image; for OS175-15M and OS175-45M the last file is a higher-resolution scan (resolution not comparable) - both caveats matter for the campaign",
+   "range_download": "VERIFIED. Zenodo returns HTTP 206 with accept-ranges: bytes. Remote zip central directory read and single members extracted without downloading the 16.6 GB archive (work/remotezip.py)."
+  },
+  "zenodo_7582286": {
+   "doi_dataset": "10.5281/zenodo.7582286",
+   "doi_paper": "10.1073/pnas.2301607120",
+   "license": "CC-BY-4.0 (verified)",
+   "files": 5,
+   "total_GB": 3.08,
+   "contents": "tomo_20/30/35mpa.zip (raw + segmented 16-bit XRCT, 4.688 um/px), 3dxrd_all.zip (grain stresses)",
+   "range_download": "VERIFIED (HTTP 206)",
+   "not_used_because": "record 7063172 offers a cheaper complete initial+final pair (385.5 MB vs ~400 MB) AND is the 7-specimen set the campaign targets"
+  }
+ },
+ "2_download": {
+  "specimen": "OS300-10M (Ottawa sand, 300 um, 10 MPa confining) - cheapest complete pair of all 7",
+  "files": [
+   {
+    "name": "OS300-10M/Images/Red0.tif",
+    "dest": "/tmp/tomography_gate/data/OS300-10M_Images_Red0.tif",
+    "csize": 188757180,
+    "usize": 203556370,
+    "md5_uncompressed": "42d5be1ba717cb21e0d96ff9d4e219ac",
+    "seconds": 300.8
+   },
+   {
+    "name": "OS300-10M/Images/Red7.tif",
+    "dest": "/tmp/tomography_gate/data/OS300-10M_Images_Red7.tif",
+    "csize": 196772755,
+    "usize": 211724820,
+    "md5_uncompressed": "ccc1b4247b352f09c1ccab7ab48944fa",
+    "seconds": 99.4
+   }
+  ],
+  "bytes_transferred": 385529935,
+  "MB_transferred": 385.5,
+  "voxel_um": 12.0,
+  "shape": [
+   812,
+   500,
+   500
+  ],
+  "dtype": "uint16"
+ },
+ "3_band": {
+  "method": "blinded derivation with receipt (published figures paywalled: Wiley returned HTTP 403)",
+  "segmentation": {
+   "block_voxels": 16,
+   "voxel_um": 12.0,
+   "specimen_mask_rule": "coarse mean intensity > 0.30 x median(nonzero); largest 3D CC; per-slice hole fill; erode 1",
+   "platen_rule": "coarse solid fraction > 0.85 excluded",
+   "threshold_rule": "Otsu on full-res voxels inside specimen mask",
+   "initial": {
+    "path": "data/OS300-10M_Images_Red0.tif",
+    "shape": [
+     812,
+     500,
+     500
+    ],
+    "coarse_shape": [
+     50,
+     31,
+     31
+    ],
+    "otsu_threshold": 29055.556640625,
+    "specimen_coarse_voxels": 20680,
+    "platen_coarse_voxels": 74,
+    "mean_porosity": 0.4042089581489563,
+    "geom": {
+     "z0": 1,
+     "z1": 48,
+     "n_axial_coarse": 48
+    }
+   },
+   "final": {
+    "path": "data/OS300-10M_Images_Red7.tif",
+    "shape": [
+     812,
+     500,
+     500
+    ],
+    "coarse_shape": [
+     50,
+     31,
+     31
+    ],
+    "otsu_threshold": 32127.509765625,
+    "specimen_coarse_voxels": 20544,
+    "platen_coarse_voxels": 3291,
+    "mean_porosity": 0.41761571168899536,
+    "geom": {
+     "z0": 1,
+     "z1": 43,
+     "n_axial_coarse": 43
+    }
+   },
+   "normalized_grid": {
+    "n_axial": 48,
+    "n_lateral": 40,
+    "u_range": [
+     0.03,
+     0.97
+    ],
+    "xy_range": [
+     -0.88,
+     0.88
+    ]
+   }
+  },
+  "dvc": {
+   "template_edge_ds": 24,
+   "template_edge_mm": 1.1520000000000001,
+   "quality_rule": "NCC peak z-ratio over search field >= 5.0",
+   "voxel_um_ds": 48.0,
+   "stageA": {
+    "n": 110,
+    "n_ok": 103,
+    "n_affine_inliers": 102,
+    "zratio_pct": [
+     5.5,
+     12.8,
+     29.8
+    ],
+    "affine_M": [
+     [
+      -0.1588,
+      0.0314,
+      -0.0292
+     ],
+     [
+      -0.0041,
+      0.0341,
+      0.0278
+     ],
+     [
+      0.0783,
+      -0.0224,
+      0.0862
+     ]
+    ],
+    "affine_b": [
+     2.93,
+     -1.64,
+     -2.97
+    ],
+    "axial_strain_pct": 15.879029960076233,
+    "resid_rms_ds": 3.5994504577522792
+   },
+   "stageB": {
+    "stride_ds": 6,
+    "search_radius_ds": 10,
+    "n_points": 3513,
+    "n_ok": 2732,
+    "grid_shape": [
+     30,
+     17,
+     17
+    ],
+    "zratio_pct": [
+     0.0,
+     11.6,
+     21.8
+    ]
+   }
+  },
+  "band": {
+   "volume_cells": 291,
+   "volume_frac_of_specimen": 0.0828,
+   "cell_um": 288,
+   "inclination_from_horizontal_deg": 58.3,
+   "normal_zyx": [
+    0.525,
+    -0.275,
+    0.805
+   ],
+   "pca_eigs": [
+    287.03,
+    348.5,
+    701.08
+   ],
+   "planarity_lam0_over_lam2": 0.4094,
+   "rms_roughness_cells": 2.46,
+   "rms_roughness_mm": 0.709,
+   "corr_length_bins": 2.0,
+   "n_surface_bins": 52,
+   "edev_threshold": 1.2403,
+   "edev_in_band": 1.5896,
+   "edev_outside": 0.4075
+  },
+  "threshold_sensitivity": {
+   "q=0.08": {
+    "V": 22,
+    "frac_largest_CC": 0.078,
+    "incl_deg": 90.0,
+    "band_porosity": 0.43808,
+    "z_vs_specimen": 4.65
+   },
+   "q=0.1": {
+    "V": 71,
+    "frac_largest_CC": 0.202,
+    "incl_deg": 85.0,
+    "band_porosity": 0.44125,
+    "z_vs_specimen": 9.02
+   },
+   "q=0.12": {
+    "V": 136,
+    "frac_largest_CC": 0.322,
+    "incl_deg": 76.0,
+    "band_porosity": 0.42886,
+    "z_vs_specimen": 8.88
+   },
+   "q=0.15": {
+    "V": 291,
+    "frac_largest_CC": 0.552,
+    "incl_deg": 58.3,
+    "band_porosity": 0.42587,
+    "z_vs_specimen": 11.72
+   },
+   "q=0.2": {
+    "V": 475,
+    "frac_largest_CC": 0.676,
+    "incl_deg": 70.3,
+    "band_porosity": 0.41922,
+    "z_vs_specimen": 11.37
+   },
+   "q=0.25": {
+    "V": 795,
+    "frac_largest_CC": 0.904,
+    "incl_deg": 70.0,
+    "band_porosity": 0.41068,
+    "z_vs_specimen": 8.71
+   }
+  },
+  "dvc_validation": "NCC implementation self-tested: recovers a known [7,-4,3] shift exactly on 100% of blocks at NCC=1.0. Cross-scan matches are 7-24 sigma above the search-field background; raw NCC is low (0.07-0.26) because granular texture at 48 um decorrelates, so match quality is scored by peak significance, not raw NCC.",
+  "band_reality": "deviatoric strain 1.590 inside vs 0.408 outside (3.90x); global affine fit gives 15.9% axial strain, consistent with the 10.4% specimen shortening measured independently from the masks"
+ },
+ "4_5_gate": {
+  "weakness_field": "local porosity of the initial (0% strain) scan at 288 um, direction pre-stated (higher porosity = weaker)",
+  "primary": {
+   "weakness": "local porosity, initial scan (higher = weaker), pre-stated",
+   "band_mean_porosity": 0.42587,
+   "specimen_mean_porosity": 0.39828,
+   "specimen_sd_porosity": 0.04015,
+   "band_z_vs_specimen": 11.72,
+   "plane": {
+    "n": 400,
+    "max": 0.43366,
+    "median": 0.39853,
+    "rank_of_band": 0.84
+   },
+   "blob": {
+    "n": 1500,
+    "max": 0.43703,
+    "median": 0.39084,
+    "rank_of_band": 0.9453333333333334
+   },
+   "rough": {
+    "n": 2000,
+    "max": 0.43992,
+    "median": 0.39573,
+    "rank_of_band": 0.9
+   },
+   "point_max": {
+    "porosity": 0.56221,
+    "in_band": false,
+    "dist_to_band_mm": 0.288
+   }
+  },
+  "gate": {
+   "rank_rough": 0.9,
+   "rank_plane": 0.84,
+   "rank_blob": 0.9453333333333334,
+   "gain_vs_plane": 0.06,
+   "gain_vs_blob": -0.045,
+   "G1_rough_top20pct": true,
+   "G2_gain_plane_ge_015": false,
+   "G2_gain_blob_ge_015": false,
+   "PASS": false
+  },
+  "prediction_overlap": {
+   "chance_IoU": 0.0432,
+   "chance_band_captured": 0.0828,
+   "true_band_score": 0.42587,
+   "V_cells": 291,
+   "best_plane": {
+    "IoU": 0.2278,
+    "band_captured": 0.3711,
+    "score": 0.43366
+   },
+   "best_blob": {
+    "IoU": 0.2543,
+    "band_captured": 0.4055,
+    "score": 0.43703
+   },
+   "best_rough_ICM": {
+    "IoU": 0.164,
+    "band_captured": 0.2818,
+    "score": 0.41971
+   },
+   "optimiser_note": "greedy slope-constrained ICM sweeps, 8 restarts - approximate, not exact min-cut"
+  },
+  "technical_null": {
+   "n_reps": 200,
+   "note": "within-specimen phase randomisation; technical gate only, not population evidence",
+   "null_rank_mean": 0.491,
+   "null_rank_p95": 0.942,
+   "p_observed_ge_null": 0.09
+  },
+  "robustness_platen_trim": {
+   "trim_0.0": {
+    "n_cells": 3293,
+    "V": 291,
+    "incl_deg": 78.9,
+    "band_porosity": 0.41893,
+    "specimen_porosity": 0.39539,
+    "z_vs_specimen": 10.45,
+    "rank_rough": 0.965,
+    "rank_plane": 0.865,
+    "rank_blob": 0.967,
+    "gain_vs_plane": 0.1,
+    "gain_vs_blob": -0.002,
+    "PASS": false
+   },
+   "trim_0.15": {
+    "n_cells": 2858,
+    "V": 200,
+    "incl_deg": 80.9,
+    "band_porosity": 0.42363,
+    "specimen_porosity": 0.39513,
+    "z_vs_specimen": 10.44,
+    "rank_rough": 0.965,
+    "rank_plane": 0.882,
+    "rank_blob": 0.97,
+    "gain_vs_plane": 0.083,
+    "gain_vs_blob": -0.005,
+    "PASS": false
+   },
+   "trim_0.25": {
+    "n_cells": 2542,
+    "V": 162,
+    "incl_deg": 77.8,
+    "band_porosity": 0.4262,
+    "specimen_porosity": 0.39659,
+    "z_vs_specimen": 9.6,
+    "rank_rough": 0.911,
+    "rank_plane": 0.868,
+    "rank_blob": 0.973,
+    "gain_vs_plane": 0.043,
+    "gain_vs_blob": -0.062,
+    "PASS": false
+   }
+  }
+ },
+ "6_next": {
+  "gate_passed": false,
+  "campaign_manifest_if_it_had_passed": "sources/campaign_manifest.json",
+  "campaign_cost_GB": {
+   "n_specimens": 7,
+   "initial_plus_final_all_7_GB": 4.51,
+   "all_51_scans_GB": 16.57,
+   "n_scans_total": 51,
+   "already_downloaded_GB": 0.386,
+   "remaining_6_specimens_GB": 4.13
+  },
+  "decision": "STOP at n=1 as instructed. Do not spend the remaining 4.13 GB / 6 specimens on the rough-surface hypothesis as specified."
+ },
+ "sources_fetched": [
+  "https://zenodo.org/api/records/7063172 -> sources/rec7063172.json",
+  "https://zenodo.org/api/records/7582286 -> sources/rec7582286.json",
+  "https://zenodo.org/api/records/7063172/files/Data%20Description.pdf/content -> sources/desc_7063172.pdf",
+  "https://zenodo.org/api/records/7582286/files/Data_Description.pdf/content -> sources/desc_7582286.pdf",
+  "https://zenodo.org/api/records/7063172/files/Data.zip/content (HTTP range, central directory + 2 members)",
+  "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2022JB024983 (HTTP 403, full text not obtained)",
+  "https://par.nsf.gov/biblio/10407704-micromechanics-strain-localization-sand-ductile-regime (metadata only, no accepted manuscript)",
+  "https://www.ghassanshahin.com/selected-publications/micromechanics-and-strain-localization-in-sand-in-the-ductile-regime (abstract only)"
+ ]
+}

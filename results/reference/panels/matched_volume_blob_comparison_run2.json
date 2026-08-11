@@ -1,0 +1,504 @@
+{
+  "checks": {
+    "blob_given_plane_legacy_value_reproduced": true,
+    "blob_legacy_value_reproduced": true,
+    "blob_site_count_matches_each_plane": true,
+    "map_has_1080_nested_rows": true,
+    "map_has_30_parents": true,
+    "map_has_36_rows_per_parent": true,
+    "matched_counts_are_16_or_32": true,
+    "plane_advantage_survives_volume_matching": true,
+    "plane_minus_blob_legacy_value_reproduced": true,
+    "plane_safe_value_unchanged": true,
+    "point_safe_value_unchanged": true,
+    "scores_have_1080_tile_rows": true,
+    "scores_have_256_grid_sites_per_parent": true,
+    "scores_have_7680_grid_rows": true,
+    "scores_have_8760_rows": true
+  },
+  "discrepancies": [],
+  "independent_unit": "parent glass",
+  "input_files": {
+    "controllability_incumbent_scores": {
+      "path": "/Users/arnavgarg/BrittleDuct/results/controllability_incumbent_scores.parquet",
+      "sha256": "751d0b5aac9177a15e3c036f7c117d367b469b7128871774bdc48020e0795f77",
+      "size_bytes": 355402
+    },
+    "controllability_map": {
+      "path": "/Users/arnavgarg/BrittleDuct/results/controllability_map.parquet",
+      "sha256": "4544b9a42e0be24394abd864a89b15bd41f88012a45e232ed76f9a05ebb22608",
+      "size_bytes": 302414
+    }
+  },
+  "legacy_recompute_reconciliation": {
+    "blob": {
+      "legacy_reported": {
+        "ci_high": 0.175,
+        "ci_low": 0.031,
+        "rho": 0.105
+      },
+      "matches_legacy_three_decimal_rounding": true,
+      "recomputed_exact": {
+        "ci_high": 0.1753781638781637,
+        "ci_low": 0.030758687258687255,
+        "rho": 0.10526812526812529
+      }
+    },
+    "blob_given_plane": {
+      "legacy_reported": {
+        "ci_high": 0.068,
+        "ci_low": -0.066,
+        "rho": 0.003
+      },
+      "matches_legacy_three_decimal_rounding": true,
+      "recomputed_exact": {
+        "ci_high": 0.06792885934147898,
+        "ci_low": -0.06620743834572118,
+        "rho": 0.002528175005843028
+      }
+    },
+    "plane_minus_blob": {
+      "legacy_reported": {
+        "ci_high": 0.21,
+        "ci_low": 0.059,
+        "rho": 0.133
+      },
+      "matches_legacy_three_decimal_rounding": true,
+      "recomputed_exact": {
+        "ci_high": 0.21017900929977332,
+        "ci_low": 0.05924626109718448,
+        "rho": 0.1332408817113931
+      }
+    }
+  },
+  "method": {
+    "blob": "same k score-grid sites nearest the tile centre in the physical sheared frame, with k equal to that row's slab site count",
+    "blob_tie_break": "ascending score-grid site_index after distance_squared",
+    "bootstrap": {
+      "interval": "percentile 95 percent",
+      "n_resamples": 5000,
+      "seed": 20260728,
+      "shared_resample_matrix_for_all_reads_and_contrasts": true,
+      "unit": "parent glass"
+    },
+    "conditional_statistic": "partial Spearman after within-parent rank residualization",
+    "outcome": "chi",
+    "plane": "mean score-grid propensity within a closed 1.5-diameter reference-normal slab through each tile centre",
+    "read_statistic": "Spearman within each parent, then mean over parents"
+  },
+  "nested_rows_not_independent": true,
+  "output_sha256": {
+    "payload_sha256": "778a3164a738c88f1516b3d55812d374b4663207d31f376ce3788fd1164c4649",
+    "scope": "canonical JSON of this object with output_sha256 omitted"
+  },
+  "panel": "matched_volume_blob_comparison",
+  "parent_coefficients": [
+    {
+      "blob_given_plane_partial_rho": 0.10650365476152236,
+      "blob_rho": 0.08108108108108109,
+      "parent_id": "N1024_T0.0700_s800000",
+      "parent_index": 0,
+      "plane_given_blob_partial_rho": -0.09225601928625189,
+      "plane_minus_blob": -0.14214356208021378,
+      "plane_rho": -0.06106248099913271,
+      "point_rho": 0.04581724581724582
+    },
+    {
+      "blob_given_plane_partial_rho": -0.12057596651424154,
+      "blob_rho": 0.23346203346203348,
+      "parent_id": "N1024_T0.0700_s801013",
+      "parent_index": 1,
+      "plane_given_blob_partial_rho": 0.5357498353157617,
+      "plane_minus_blob": 0.3286259326581881,
+      "plane_rho": 0.5620879661202216,
+      "point_rho": -0.0030888030888030892
+    },
+    {
+      "blob_given_plane_partial_rho": 0.12879887892745104,
+      "blob_rho": 0.25945945945945953,
+      "parent_id": "N1024_T0.0700_s802026",
+      "parent_index": 2,
+      "plane_given_blob_partial_rho": 0.20466649858501157,
+      "plane_minus_blob": 0.04272153625419717,
+      "plane_rho": 0.3021809957136567,
+      "point_rho": 0.0900900900900901
+    },
+    {
+      "blob_given_plane_partial_rho": -0.2044034131052226,
+      "blob_rho": -0.21621621621621626,
+      "parent_id": "N1024_T0.0700_s803039",
+      "parent_index": 3,
+      "plane_given_blob_partial_rho": -0.001376004314310926,
+      "plane_minus_blob": 0.14419380273005972,
+      "plane_rho": -0.07202241348615653,
+      "point_rho": -0.022393822393822396
+    },
+    {
+      "blob_given_plane_partial_rho": -0.24129744129118744,
+      "blob_rho": -0.17837837837837842,
+      "parent_id": "N1024_T0.0700_s804052",
+      "parent_index": 4,
+      "plane_given_blob_partial_rho": 0.28952708056400944,
+      "plane_minus_blob": 0.4194968930929024,
+      "plane_rho": 0.241118514714524,
+      "point_rho": -0.19794079794079797
+    },
+    {
+      "blob_given_plane_partial_rho": 0.24240617477392265,
+      "blob_rho": 0.3776061776061776,
+      "parent_id": "N1024_T0.0700_s805065",
+      "parent_index": 5,
+      "plane_given_blob_partial_rho": 0.35854639544148714,
+      "plane_minus_blob": 0.07644816828480921,
+      "plane_rho": 0.4540543458909868,
+      "point_rho": 0.1093951093951094
+    },
+    {
+      "blob_given_plane_partial_rho": -0.20168913643213007,
+      "blob_rho": 0.08288288288288288,
+      "parent_id": "N1024_T0.0700_s806078",
+      "parent_index": 6,
+      "plane_given_blob_partial_rho": 0.578057770642555,
+      "plane_minus_blob": 0.47450796931432854,
+      "plane_rho": 0.5573908521972114,
+      "point_rho": 0.023423423423423427
+    },
+    {
+      "blob_given_plane_partial_rho": -0.003895151840016019,
+      "blob_rho": 0.032175032175032175,
+      "parent_id": "N1024_T0.0700_s807091",
+      "parent_index": 7,
+      "plane_given_blob_partial_rho": 0.1517560269961334,
+      "plane_minus_blob": 0.12282972728430472,
+      "plane_rho": 0.1550047594593369,
+      "point_rho": -0.06023166023166024
+    },
+    {
+      "blob_given_plane_partial_rho": -0.06370892949763514,
+      "blob_rho": 0.037065637065637064,
+      "parent_id": "N1024_T0.0700_s808104",
+      "parent_index": 8,
+      "plane_given_blob_partial_rho": 0.39277370372150444,
+      "plane_minus_blob": 0.35279481854421024,
+      "plane_rho": 0.3898604556098473,
+      "point_rho": 0.013642213642213644
+    },
+    {
+      "blob_given_plane_partial_rho": -0.296316862075981,
+      "blob_rho": -0.2839124839124839,
+      "parent_id": "N1024_T0.0700_s809117",
+      "parent_index": 9,
+      "plane_given_blob_partial_rho": 0.09236514618557301,
+      "plane_minus_blob": 0.2572955050154261,
+      "plane_rho": -0.026616978897057848,
+      "point_rho": -0.2676962676962677
+    },
+    {
+      "blob_given_plane_partial_rho": 0.2351384004253641,
+      "blob_rho": 0.5001287001287001,
+      "parent_id": "N1024_T0.0700_s810130",
+      "parent_index": 10,
+      "plane_given_blob_partial_rho": 0.3347236072966213,
+      "plane_minus_blob": 0.043170810299480555,
+      "plane_rho": 0.5432995104281807,
+      "point_rho": 0.01595881595881596
+    },
+    {
+      "blob_given_plane_partial_rho": 0.030816522019629766,
+      "blob_rho": 0.040154440154440155,
+      "parent_id": "N1024_T0.0700_s811143",
+      "parent_index": 11,
+      "plane_given_blob_partial_rho": 0.0672820924418734,
+      "plane_minus_blob": 0.03186797333171637,
+      "plane_rho": 0.07202241348615653,
+      "point_rho": 0.1904761904761905
+    },
+    {
+      "blob_given_plane_partial_rho": 0.11837004362912674,
+      "blob_rho": 0.3827541827541828,
+      "parent_id": "N1024_T0.0700_s812156",
+      "parent_index": 12,
+      "plane_given_blob_partial_rho": 0.2645349514498697,
+      "plane_minus_blob": 0.05877452600877675,
+      "plane_rho": 0.4415287087629596,
+      "point_rho": 0.14002574002574003
+    },
+    {
+      "blob_given_plane_partial_rho": 0.2690958611320693,
+      "blob_rho": 0.2908622908622909,
+      "parent_id": "N1024_T0.0700_s813169",
+      "parent_index": 13,
+      "plane_given_blob_partial_rho": 0.16355689041784283,
+      "plane_minus_blob": -0.09201780145485874,
+      "plane_rho": 0.19884448940743213,
+      "point_rho": 0.23088803088803087
+    },
+    {
+      "blob_given_plane_partial_rho": -0.32523439363953366,
+      "blob_rho": -0.030373230373230378,
+      "parent_id": "N1024_T0.0700_s814182",
+      "parent_index": 14,
+      "plane_given_blob_partial_rho": 0.5753599081539725,
+      "plane_minus_blob": 0.5329644201353226,
+      "plane_rho": 0.5025911897620923,
+      "point_rho": 0.12226512226512229
+    },
+    {
+      "blob_given_plane_partial_rho": -0.17859051536661272,
+      "blob_rho": 0.19742599742599745,
+      "parent_id": "N1024_T0.0700_s815195",
+      "parent_index": 15,
+      "plane_given_blob_partial_rho": 0.453964503607937,
+      "plane_minus_blob": 0.26289116702900295,
+      "plane_rho": 0.4603171644550004,
+      "point_rho": 0.15752895752895751
+    },
+    {
+      "blob_given_plane_partial_rho": -0.09351602860921536,
+      "blob_rho": -0.15675675675675677,
+      "parent_id": "N1024_T0.0700_s816208",
+      "parent_index": 16,
+      "plane_given_blob_partial_rho": -0.26974487775192313,
+      "plane_minus_blob": -0.13916142039288637,
+      "plane_rho": -0.29591817714964314,
+      "point_rho": -0.06280566280566281
+    },
+    {
+      "blob_given_plane_partial_rho": 0.3957309661130069,
+      "blob_rho": 0.41235521235521244,
+      "parent_id": "N1024_T0.0700_s817221",
+      "parent_index": 17,
+      "plane_given_blob_partial_rho": 0.0631818273129009,
+      "plane_minus_blob": -0.27144179466490614,
+      "plane_rho": 0.14091341769030627,
+      "point_rho": 0.13153153153153155
+    },
+    {
+      "blob_given_plane_partial_rho": -0.08957917794828799,
+      "blob_rho": -0.01312741312741313,
+      "parent_id": "N1024_T0.0700_s818234",
+      "parent_index": 18,
+      "plane_given_blob_partial_rho": 0.46699171544135953,
+      "plane_minus_blob": 0.47344457758241354,
+      "plane_rho": 0.4603171644550004,
+      "point_rho": -0.09240669240669241
+    },
+    {
+      "blob_given_plane_partial_rho": 0.1509928921221202,
+      "blob_rho": 0.17837837837837842,
+      "parent_id": "N1024_T0.0700_s819247",
+      "parent_index": 19,
+      "plane_given_blob_partial_rho": 0.1397978907527987,
+      "plane_minus_blob": -0.009282277150010926,
+      "plane_rho": 0.1690961012283675,
+      "point_rho": 0.17812097812097816
+    },
+    {
+      "blob_given_plane_partial_rho": 0.18618602701067594,
+      "blob_rho": 0.3505791505791506,
+      "parent_id": "N1024_T0.0700_s820260",
+      "parent_index": 20,
+      "plane_given_blob_partial_rho": 0.43753291125807914,
+      "plane_minus_blob": 0.16453767631096888,
+      "plane_rho": 0.5151168268901195,
+      "point_rho": 0.380952380952381
+    },
+    {
+      "blob_given_plane_partial_rho": 0.13877512616656068,
+      "blob_rho": -0.062033462033462036,
+      "parent_id": "N1024_T0.0700_s821273",
+      "parent_index": 21,
+      "plane_given_blob_partial_rho": -0.3901033706578912,
+      "plane_minus_blob": -0.3106042425253478,
+      "plane_rho": -0.37263770455880985,
+      "point_rho": -0.11274131274131274
+    },
+    {
+      "blob_given_plane_partial_rho": 0.18356576442737915,
+      "blob_rho": 0.32406692406692406,
+      "parent_id": "N1024_T0.0700_s822286",
+      "parent_index": 22,
+      "plane_given_blob_partial_rho": 0.31719054348133247,
+      "plane_minus_blob": 0.08458198723496402,
+      "plane_rho": 0.4086489113018881,
+      "point_rho": 0.2738738738738739
+    },
+    {
+      "blob_given_plane_partial_rho": 0.12427132097956534,
+      "blob_rho": 0.2967824967824968,
+      "parent_id": "N1024_T0.0700_s823299",
+      "parent_index": 23,
+      "plane_given_blob_partial_rho": 0.20936060279860097,
+      "plane_minus_blob": 0.041409705674238184,
+      "plane_rho": 0.338192202456735,
+      "point_rho": 0.036036036036036036
+    },
+    {
+      "blob_given_plane_partial_rho": -0.23284131031794375,
+      "blob_rho": -0.1366795366795367,
+      "parent_id": "N1024_T0.0700_s824312",
+      "parent_index": 24,
+      "plane_given_blob_partial_rho": 0.2682442539605788,
+      "plane_minus_blob": 0.32926120752295523,
+      "plane_rho": 0.19258167084341854,
+      "point_rho": -0.31093951093951094
+    },
+    {
+      "blob_given_plane_partial_rho": -0.029031596853565614,
+      "blob_rho": -0.018532818532818532,
+      "parent_id": "N1024_T0.0700_s825325",
+      "parent_index": 25,
+      "plane_given_blob_partial_rho": 0.04105410749819375,
+      "plane_minus_blob": 0.05297832063489339,
+      "plane_rho": 0.03444550210207486,
+      "point_rho": -0.18404118404118405
+    },
+    {
+      "blob_given_plane_partial_rho": 0.10670460413591881,
+      "blob_rho": 0.22471042471042474,
+      "parent_id": "N1024_T0.0700_s826338",
+      "parent_index": 26,
+      "plane_given_blob_partial_rho": 0.332822936754467,
+      "plane_minus_blob": 0.15732150769440556,
+      "plane_rho": 0.3820319324048303,
+      "point_rho": 0.2
+    },
+    {
+      "blob_given_plane_partial_rho": -0.06414703459533488,
+      "blob_rho": -0.03268983268983269,
+      "parent_id": "N1024_T0.0700_s827351",
+      "parent_index": 27,
+      "plane_given_blob_partial_rho": 0.08699625996477975,
+      "plane_minus_blob": 0.100015132252979,
+      "plane_rho": 0.06732529956314631,
+      "point_rho": -0.004890604890604891
+    },
+    {
+      "blob_given_plane_partial_rho": -0.021826397695361356,
+      "blob_rho": 0.0015444015444015446,
+      "parent_id": "N1024_T0.0700_s828364",
+      "parent_index": 28,
+      "plane_given_blob_partial_rho": 0.05034564372056666,
+      "plane_minus_blob": 0.043861033044697136,
+      "plane_rho": 0.04540543458909868,
+      "point_rho": -0.043243243243243246
+    },
+    {
+      "blob_given_plane_partial_rho": -0.1748576306667531,
+      "blob_rho": -0.01673101673101673,
+      "parent_id": "N1024_T0.0700_s829377",
+      "parent_index": 29,
+      "plane_given_blob_partial_rho": 0.38537866431824114,
+      "plane_minus_blob": 0.36588315167477553,
+      "plane_rho": 0.3491521349437588,
+      "point_rho": 0.007207207207207207
+    }
+  ],
+  "producer": {
+    "path": "/private/tmp/a071_recompute_panels_20260805/recompute_matched_volume_blob.py",
+    "sha256": "d052ce42242951a1f9c4b1b1a05f1bb791924d37b810c1b7e3394f3ffbb98e01"
+  },
+  "results": {
+    "blob_given_plane": {
+      "ci_high": 0.06792885934147898,
+      "ci_low": -0.06620743834572118,
+      "interval": "percentile parent bootstrap, 2.5 to 97.5 percent",
+      "n_parent_glasses": 30,
+      "n_resamples": 5000,
+      "rho": 0.002528175005843028,
+      "seed": 20260728
+    },
+    "matched_volume_blob_read": {
+      "ci_high": 0.1753781638781637,
+      "ci_low": 0.030758687258687255,
+      "interval": "percentile parent bootstrap, 2.5 to 97.5 percent",
+      "n_parent_glasses": 30,
+      "n_resamples": 5000,
+      "rho": 0.10526812526812529,
+      "seed": 20260728
+    },
+    "paired_plane_minus_blob": {
+      "ci_high": 0.21017900929977332,
+      "ci_low": 0.05924626109718448,
+      "interval": "percentile parent bootstrap, 2.5 to 97.5 percent",
+      "n_parent_glasses": 30,
+      "n_resamples": 5000,
+      "parents_with_positive_contrast": 24,
+      "rho": 0.1332408817113931,
+      "seed": 20260728
+    },
+    "plane_advantage_survives_volume_matching": true,
+    "plane_given_blob_corollary": {
+      "ci_high": 0.29509355189574954,
+      "ci_low": 0.1350670458380865,
+      "interval": "percentile parent bootstrap, 2.5 to 97.5 percent",
+      "n_parent_glasses": 30,
+      "n_resamples": 5000,
+      "rho": 0.21694271653572247,
+      "seed": 20260728
+    },
+    "plane_safe_read": {
+      "ci_high": 0.3227465261732364,
+      "ci_low": 0.1484248857055201,
+      "interval": "percentile parent bootstrap, 2.5 to 97.5 percent",
+      "n_parent_glasses": 30,
+      "n_resamples": 5000,
+      "rho": 0.23850900697951832,
+      "seed": 20260728
+    },
+    "point_safe_read": {
+      "ci_high": 0.08814328614328612,
+      "ci_low": -0.02382797082797083,
+      "interval": "percentile parent bootstrap, 2.5 to 97.5 percent",
+      "n_parent_glasses": 30,
+      "n_resamples": 5000,
+      "rho": 0.032827112827112835,
+      "seed": 20260728
+    }
+  },
+  "safe_reconciliation": {
+    "plane": {
+      "matches_safe_rounding": true,
+      "recomputed_exact": {
+        "ci_high": 0.3227465261732364,
+        "ci_low": 0.1484248857055201,
+        "rho": 0.23850900697951832
+      },
+      "safe_reported": {
+        "ci_high": 0.3227,
+        "ci_low": 0.1484,
+        "decimals": 4,
+        "rho": 0.2385
+      }
+    },
+    "point": {
+      "matches_safe_rounding": true,
+      "recomputed_exact": {
+        "ci_high": 0.08814328614328612,
+        "ci_low": -0.02382797082797083,
+        "rho": 0.032827112827112835
+      },
+      "safe_reported": {
+        "ci_high": 0.0881,
+        "ci_low": -0.0238,
+        "decimals": 4,
+        "rho": 0.0328
+      }
+    }
+  },
+  "schema_version": 1,
+  "status": "VERIFIED",
+  "unit_counts": {
+    "map_rows_nested": 1080,
+    "map_rows_per_parent": 36,
+    "matched_blob_site_count_distribution_over_map_rows": {
+      "16": 708,
+      "32": 372
+    },
+    "matched_blob_site_count_mean": 21.511111111111113,
+    "n_parent_glasses": 30,
+    "score_grid_rows_nested": 7680,
+    "score_grid_rows_per_parent": 256,
+    "tile_center_rows_nested": 1080
+  }
+}

@@ -1,0 +1,3894 @@
+{
+  "artifact_root": "/tmp/volterra_3d_gate",
+  "cache_receipts": {
+    "compact_eshelby_inclusion": {
+      "dispatchers": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "fresh_cache_required": true,
+      "passed": true,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      }
+    },
+    "displaced_volterra": {
+      "dispatchers": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "fresh_cache_required": true,
+      "passed": true,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      }
+    },
+    "ladder": {
+      "dispatchers": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "fresh_cache_required": true,
+      "passed": true,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      }
+    },
+    "phase_scrambled_tangential": {
+      "dispatchers": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "fresh_cache_required": true,
+      "passed": true,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      }
+    },
+    "unedited": {
+      "dispatchers": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "fresh_cache_required": true,
+      "passed": true,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      }
+    }
+  },
+  "counts": {
+    "matched_control_target_transitions_by_arm": {
+      "compact_eshelby_inclusion": 0,
+      "displaced_volterra": 0,
+      "phase_scrambled_tangential": 0
+    },
+    "matched_edited_control_rows_total": 18,
+    "matched_edited_control_target_transitions_total": 0,
+    "unedited_target_transitions": 0,
+    "volterra_target_transitions": 0,
+    "volterra_total": 6
+  },
+  "design_sha256": "ddb5dba37cd833317544e8a00e9e42c7dd989935f34221ba7a7c3d25adc11438",
+  "exact_verdict": "WRITE_ONLY_GATE_FAIL",
+  "forward_decision_gate": {
+    "production_run": false,
+    "status": "not_run_write_only_gate_failed"
+  },
+  "gates": {
+    "all_fresh_numba_cache_receipts_pass": true,
+    "all_selected_minimizations_converged": true,
+    "all_selected_rows_finite": true,
+    "each_matched_control_arm_at_most_1_of_6": true,
+    "matched_edited_controls_at_most_1_total_of_18": true,
+    "volterra_at_least_5_of_6": false
+  },
+  "limitations": [
+    "The six configurations are not six independent glasses: they are two branch snapshots from each of three P057 parent hashes.",
+    "Affine Born modulus is a zero-strain analytic diagnostic, not the relaxed nonaffine modulus; this preserves the no-shear stopping rule.",
+    "The matched-control factor is chosen from a finite frozen registry, so matching is closest available rather than exact."
+  ],
+  "matching_summary": {
+    "compact_eshelby_inclusion": {
+      "factors": {
+        "c0_b0": 0.85,
+        "c0_b1": 1.2,
+        "c1_b0": 0.7,
+        "c1_b1": 0.85,
+        "c2_b0": 1.5,
+        "c2_b1": 0.7
+      },
+      "match_distances": {
+        "c0_b0": 0.028064610640774368,
+        "c0_b1": 2.7342358038697128e-11,
+        "c1_b0": 9.941171726149358e-12,
+        "c1_b1": 7.513237128601057e-11,
+        "c2_b0": 3.44352801448772e-10,
+        "c2_b1": 4.1799132178514826e-10
+      }
+    },
+    "displaced_volterra": {
+      "factors": {
+        "c0_b0": 2.0,
+        "c0_b1": 2.0,
+        "c1_b0": 0.7,
+        "c1_b1": 0.5,
+        "c2_b0": 1.5,
+        "c2_b1": 0.85
+      },
+      "match_distances": {
+        "c0_b0": 0.3251308208766397,
+        "c0_b1": 0.33775099556184673,
+        "c1_b0": 2.983731820748112e-11,
+        "c1_b1": 4.4311439040046673e-11,
+        "c2_b0": 1.0848676752983867e-09,
+        "c2_b1": 3.20441350456395e-10
+      }
+    },
+    "phase_scrambled_tangential": {
+      "factors": {
+        "c0_b0": 1.0,
+        "c0_b1": 1.5,
+        "c1_b0": 1.2,
+        "c1_b1": 0.5,
+        "c2_b0": 1.5,
+        "c2_b1": 2.0
+      },
+      "match_distances": {
+        "c0_b0": 8.744809812899735e-11,
+        "c0_b1": 0.26868296327624686,
+        "c1_b0": 6.5097334528661105e-12,
+        "c1_b1": 7.698696756590623e-11,
+        "c2_b0": 2.586836417083733e-10,
+        "c2_b1": 1.9149377930380627e-10
+      }
+    },
+    "unedited": {
+      "factors": {
+        "c0_b0": 0.0,
+        "c0_b1": 0.0,
+        "c1_b0": 0.0,
+        "c1_b1": 0.0,
+        "c2_b0": 0.0,
+        "c2_b1": 0.0
+      },
+      "match_distances": {
+        "c0_b0": 0.4646590009838025,
+        "c0_b1": 0.46491812914730307,
+        "c1_b0": 3.85082854464269e-10,
+        "c1_b1": 3.084621460006571e-10,
+        "c2_b0": 3.2133612063566007e-09,
+        "c2_b1": 3.6079263832648173e-09
+      }
+    }
+  },
+  "rows": [
+    {
+      "affine_born_modulus": 7.59492595128475,
+      "affine_born_modulus_change": 0.009917127389345914,
+      "affine_born_modulus_ratio": 1.001307464186212,
+      "arm": "volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b0__volterra__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.585008823895404,
+      "base_fmax": 9.876680029385909e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.32,
+        "analytic_rms_strain": 0.10831314874999638,
+        "antipode_strain": -0.07332336370086777,
+        "command_com_norm": 1.2221705129415265e-17,
+        "command_max": 0.23649553420444014,
+        "command_norm": 6.300513180682732,
+        "command_rms_particle": 0.16267855080896362,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.08883339790894,
+        "target_y": 11.089419394731522,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c0_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -1.677945049380014e-05,
+      "displaced_y": 5.36584809422493,
+      "factor": 1.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.5743127946624,
+        "fmax": 8.528466821644543e-11,
+        "steps": 1125
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 8.528466821644543e-11,
+      "pressure_change": -0.0005984379501300374,
+      "raw_dU_per_particle": 0.04378763830382354,
+      "raw_pressure_change": 0.22291491593678514,
+      "raw_residual_stress_change": 0.024008875435273903,
+      "residual_stress_change": -0.00391808801099108,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b0.npz",
+      "source_inherent_sha256": "cddeffa6065d8f9cdf13ffce23c5c43de8c72a5fdaae682ffed0d8205686d44d",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.5718908697631827,
+        "activity_threshold": 0.035424377040808225,
+        "basin_exit": true,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.5321956589901169,
+        "residual_n_gt_0p1": 6,
+        "residual_rms_component": 0.0127329014238963,
+        "residual_rms_particle": 0.022054032193954493,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b0__volterra__eps0.32_w0.85__f1.00",
+      "wall_seconds": 9.651895124930888
+    },
+    {
+      "affine_born_modulus": 7.6032167720922965,
+      "affine_born_modulus_change": 0.010566987449631249,
+      "affine_born_modulus_ratio": 1.001391739083107,
+      "arm": "volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b1__volterra__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.592649784642665,
+      "base_fmax": 7.119371758790294e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.32,
+        "analytic_rms_strain": 0.10831314874999638,
+        "antipode_strain": -0.07332336370086777,
+        "command_com_norm": 1.338743930527168e-17,
+        "command_max": 0.23646224077188466,
+        "command_norm": 6.3000299013203005,
+        "command_rms_particle": 0.16266607258948187,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.08883339790894,
+        "target_y": 11.089419394731522,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c0_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -1.8929444974219223e-05,
+      "displaced_y": 5.36584809422493,
+      "factor": 1.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.5399092180269,
+        "fmax": 8.439071663701725e-11,
+        "steps": 1098
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 8.439071663701725e-11,
+      "pressure_change": -0.0005733813190869075,
+      "raw_dU_per_particle": 0.04373064610020159,
+      "raw_pressure_change": 0.22256472791841597,
+      "raw_residual_stress_change": 0.022862122963716543,
+      "residual_stress_change": -0.0028422646175169826,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b1.npz",
+      "source_inherent_sha256": "462d208d5eb067182345290666a1e7d2459f26c308fa9a5dbe11e443f4757874",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.5194155497391251,
+        "activity_threshold": 0.0319945277651838,
+        "basin_exit": true,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.4907857653289982,
+        "residual_n_gt_0p1": 6,
+        "residual_rms_component": 0.011660373631022534,
+        "residual_rms_particle": 0.020196359564167425,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b1__volterra__eps0.32_w0.85__f1.00",
+      "wall_seconds": 9.932760833064094
+    },
+    {
+      "affine_born_modulus": 7.524107769990262,
+      "affine_born_modulus_change": -2.476241434123949e-12,
+      "affine_born_modulus_ratio": 0.9999999999996709,
+      "arm": "volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b0__volterra__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.524107769992738,
+      "base_fmax": 9.655107269246344e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.32,
+        "analytic_rms_strain": 0.10831314874999638,
+        "antipode_strain": -0.07332336370086777,
+        "command_com_norm": 5.403085386509095e-18,
+        "command_max": 0.23553931249753615,
+        "command_norm": 6.295832732822261,
+        "command_rms_particle": 0.16255770216485432,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.08883339790894,
+        "target_y": 4.650401681661606,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c1_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 4.547473508864641e-16,
+      "displaced_y": 10.373972982168198,
+      "factor": 1.0,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.78320549596197,
+        "fmax": 8.473277635090426e-11,
+        "steps": 1259
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 8.473277635090426e-11,
+      "pressure_change": -7.438494264988549e-14,
+      "raw_dU_per_particle": 0.04285789159360172,
+      "raw_pressure_change": 0.2184896033563346,
+      "raw_residual_stress_change": 0.017700143028359552,
+      "residual_stress_change": 1.5650328255567558e-13,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b0.npz",
+      "source_inherent_sha256": "3db9e8bcf90bafc978fa4dfadda254870ee162b6949b1bcacfedd4b9e4c20f1f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.045897345680121e-10,
+        "activity_threshold": 4.480030187314214e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 3,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.7848600779412288e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 9.84015161156308e-12,
+        "residual_rms_particle": 1.7043642545408024e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b0__volterra__eps0.32_w0.85__f1.00",
+      "wall_seconds": 10.59253904200159
+    },
+    {
+      "affine_born_modulus": 7.538915963836504,
+      "affine_born_modulus_change": 6.841638366950065e-12,
+      "affine_born_modulus_ratio": 1.0000000000009075,
+      "arm": "volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b1__volterra__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.538915963829663,
+      "base_fmax": 8.612342783376192e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.32,
+        "analytic_rms_strain": 0.10831314874999638,
+        "antipode_strain": -0.07332336370086777,
+        "command_com_norm": 5.144033347429892e-18,
+        "command_max": 0.23550303422139818,
+        "command_norm": 6.296418242610034,
+        "command_rms_particle": 0.16257281996256825,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.08883339790894,
+        "target_y": 4.650401681661606,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c1_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -9.852859269206722e-16,
+      "displaced_y": 10.373972982168198,
+      "factor": 1.0,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.6850933534651,
+        "fmax": 7.869016549477692e-11,
+        "steps": 1105
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 7.869016549477692e-11,
+      "pressure_change": -4.156675004196586e-13,
+      "raw_dU_per_particle": 0.04291002244036273,
+      "raw_pressure_change": 0.21883587599381737,
+      "raw_residual_stress_change": 0.018516044989575875,
+      "residual_stress_change": -9.692247004977617e-14,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b1.npz",
+      "source_inherent_sha256": "513aa9d9ebb7ec257c33935540e76a7ba9c23ec66c17b4579885693b5d36517f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 1.1311324150928757e-10,
+        "activity_threshold": 3.582167028927674e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 2,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.0688351862385841e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 7.722497770785172e-12,
+        "residual_rms_particle": 1.3375758500337313e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b1__volterra__eps0.32_w0.85__f1.00",
+      "wall_seconds": 9.862746082944795
+    },
+    {
+      "affine_born_modulus": 7.552838264329873,
+      "affine_born_modulus_change": -1.5143530873729105e-10,
+      "affine_born_modulus_ratio": 0.9999999999799499,
+      "arm": "volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b0__volterra__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.552838264481308,
+      "base_fmax": 9.916600873793868e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.32,
+        "analytic_rms_strain": 0.10831314874999638,
+        "antipode_strain": -0.07332336370086777,
+        "command_com_norm": 1.4802973661668755e-18,
+        "command_max": 0.23523652808871373,
+        "command_norm": 6.287456892901252,
+        "command_rms_particle": 0.16234143890802386,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.08883339790894,
+        "target_y": 3.219508856534958,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c2_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -1.8947806286936006e-16,
+      "displaced_y": 8.94308015704155,
+      "factor": 1.0,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.4870580345699,
+        "fmax": 9.835654513068448e-11,
+        "steps": 1109
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.835654513068448e-11,
+      "pressure_change": -4.919842311323919e-12,
+      "raw_dU_per_particle": 0.04606403630196788,
+      "raw_pressure_change": 0.2342330100487966,
+      "raw_residual_stress_change": 0.05962910883063467,
+      "residual_stress_change": 3.5904654249740986e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b0.npz",
+      "source_inherent_sha256": "f67f2f5bc033883dbe039c53c8b985e41c36d587a77ae2ee176174da1943ef4c",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.236331990495045e-09,
+        "activity_threshold": 3.779355576757932e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 2,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.4238206447197825e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 7.997714853373285e-11,
+        "residual_rms_particle": 1.3852448470490802e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b0__volterra__eps0.32_w0.85__f1.00",
+      "wall_seconds": 11.801574333105236
+    },
+    {
+      "affine_born_modulus": 7.542543519262093,
+      "affine_born_modulus_change": -1.6212009512628356e-10,
+      "affine_born_modulus_ratio": 0.9999999999785059,
+      "arm": "volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b1__volterra__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.542543519424213,
+      "base_fmax": 9.978506909646967e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.32,
+        "analytic_rms_strain": 0.10831314874999638,
+        "antipode_strain": -0.07332336370086777,
+        "command_com_norm": 2.498001805406602e-18,
+        "command_max": 0.23527030048786335,
+        "command_norm": 6.288161714781602,
+        "command_rms_particle": 0.16235963733072145,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.08883339790894,
+        "target_y": 3.219508856534958,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c2_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 1.1368683772161603e-16,
+      "displaced_y": 8.94308015704155,
+      "factor": 1.0,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.6027007785564,
+        "fmax": 6.127609530892641e-11,
+        "steps": 1173
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_ladder_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 6.127609530892641e-11,
+      "pressure_change": -5.749622999928761e-12,
+      "raw_dU_per_particle": 0.04594629632455655,
+      "raw_pressure_change": 0.23353555629116118,
+      "raw_residual_stress_change": 0.058918381495608615,
+      "residual_stress_change": 4.077133942959055e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_ladder_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b1.npz",
+      "source_inherent_sha256": "5d0271f90c11696c1af3a598daf29aa198df70c970dc2ec0b86f0163412903f5",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.732101730052851e-09,
+        "activity_threshold": 3.7129225837322794e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.6655701134324372e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 8.974167339676257e-11,
+        "residual_rms_particle": 1.5543713787944501e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b1__volterra__eps0.32_w0.85__f1.00",
+      "wall_seconds": 13.839374749921262
+    },
+    {
+      "affine_born_modulus": 7.59492595129331,
+      "affine_born_modulus_change": 0.009917127397906178,
+      "affine_born_modulus_ratio": 1.0013074641873407,
+      "arm": "phase_scrambled_tangential",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b0__phase_scrambled_tangential__eps0.32_w0.85__f1.00.npz",
+      "base_affine_born_modulus": 7.585008823895404,
+      "base_fmax": 9.876680029385909e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 5.0931481254679055e-18,
+        "command_norm": 6.302060621750312,
+        "command_rms_particle": 0.16271850556552345,
+        "core_width_power_spectrum": 0.85,
+        "harmonics": 64,
+        "operator": "phase_scrambled_tangential_field",
+        "phase_seed_key": "c0_b0",
+        "slip_scale": 1.08883339790894,
+        "target_reference_only": 11.089419394731522,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c0_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -1.6779450494027515e-05,
+      "displaced_y": 5.36584809422493,
+      "factor": 1.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.57431279466203,
+        "fmax": 9.208217521816664e-11,
+        "steps": 1091
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 9.208217521816664e-11,
+      "post_min_match_distance": 8.744809812899735e-11,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 1.284039541360471e-12,
+        "dU_per_particle": 5.684353405728884e-14,
+        "pressure_change": 1.1267653476920714e-11,
+        "residual_rms_particle": 7.483956157665888e-11
+      },
+      "pressure_change": -0.0005984379508812143,
+      "raw_dU_per_particle": 0.04338933001941033,
+      "raw_pressure_change": 0.22298803557917668,
+      "raw_residual_stress_change": 0.010466336559981575,
+      "residual_stress_change": -0.0039180880123447955,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.08883339790894,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b0.npz",
+      "source_inherent_sha256": "cddeffa6065d8f9cdf13ffce23c5c43de8c72a5fdaae682ffed0d8205686d44d",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.5718908697781885,
+        "activity_threshold": 0.03542437704674044,
+        "basin_exit": true,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.5321956589985355,
+        "residual_n_gt_0p1": 6,
+        "residual_rms_component": 0.01273290142601391,
+        "residual_rms_particle": 0.0220540321976223,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b0__phase_scrambled_tangential__eps0.32_w0.85__f1.00",
+      "wall_seconds": 6.6993547501042485
+    },
+    {
+      "affine_born_modulus": 7.592376533963127,
+      "affine_born_modulus_change": -0.0002732506795384282,
+      "affine_born_modulus_ratio": 0.9999640111571996,
+      "arm": "phase_scrambled_tangential",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b1__phase_scrambled_tangential__eps0.32_w0.85__f1.50.npz",
+      "base_affine_born_modulus": 7.592649784642665,
+      "base_fmax": 7.119371758790294e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 5.125529630352806e-18,
+        "command_norm": 9.432317451443664,
+        "command_rms_particle": 0.24354138937055264,
+        "core_width_power_spectrum": 0.85,
+        "harmonics": 64,
+        "operator": "phase_scrambled_tangential_field",
+        "phase_seed_key": "c0_b1",
+        "slip_scale": 1.63325009686341,
+        "target_reference_only": 11.089419394731522,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c0_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -8.261641618105386e-06,
+      "displaced_y": 5.36584809422493,
+      "factor": 1.5,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.55591092306105,
+        "fmax": 9.264067291070432e-11,
+        "steps": 1299
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 9.264067291070432e-11,
+      "post_min_match_distance": 0.26868296327624686,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 0.0016260357193754514,
+        "dU_per_particle": 0.002666950839028459,
+        "pressure_change": 0.010924201676058008,
+        "residual_rms_particle": 0.2534657750417849
+      },
+      "pressure_change": 0.00015489879265029316,
+      "raw_dU_per_particle": 0.10258747510438505,
+      "raw_pressure_change": 0.521224690452815,
+      "raw_residual_stress_change": 0.01193861143003292,
+      "residual_stress_change": -0.0007534842188474111,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.63325009686341,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b1.npz",
+      "source_inherent_sha256": "462d208d5eb067182345290666a1e7d2459f26c308fa9a5dbe11e443f4757874",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.2547884639996829,
+        "activity_threshold": 0.012436932520173104,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 2,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.23905896051552966,
+        "residual_n_gt_0p1": 2,
+        "residual_rms_component": 0.005092583320658272,
+        "residual_rms_particle": 0.008820613053157955,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b1__phase_scrambled_tangential__eps0.32_w0.85__f1.50",
+      "wall_seconds": 9.095964750042185
+    },
+    {
+      "affine_born_modulus": 7.524107769986856,
+      "affine_born_modulus_change": -5.881517495254229e-12,
+      "affine_born_modulus_ratio": 0.9999999999992183,
+      "arm": "phase_scrambled_tangential",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b0__phase_scrambled_tangential__eps0.32_w0.85__f1.20.npz",
+      "base_affine_born_modulus": 7.524107769992738,
+      "base_fmax": 9.655107269246344e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 3.6729878398015595e-18,
+        "command_norm": 7.58414370905351,
+        "command_rms_particle": 0.1958217485360533,
+        "core_width_power_spectrum": 0.85,
+        "harmonics": 64,
+        "operator": "phase_scrambled_tangential_field",
+        "phase_seed_key": "c1_b0",
+        "slip_scale": 1.3066000774907278,
+        "target_reference_only": 4.650401681661606,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c1_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -7.579122514774402e-17,
+      "displaced_y": 10.373972982168198,
+      "factor": 1.2,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.78320549596117,
+        "fmax": 6.974695820893828e-11,
+        "steps": 1092
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 6.974695820893828e-11,
+      "post_min_match_distance": 6.5097334528661105e-12,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 5.10791409169542e-13,
+        "dU_per_particle": 1.3263464400855204e-13,
+        "pressure_change": 2.3647750424515834e-13,
+        "residual_rms_particle": 5.629829895442858e-12
+      },
+      "pressure_change": -9.015010959956271e-14,
+      "raw_dU_per_particle": 0.06379846872715977,
+      "raw_pressure_change": 0.325354618640175,
+      "raw_residual_stress_change": 0.042008520131951034,
+      "residual_stress_change": -8.228435294244107e-13,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.3066000774907278,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b0.npz",
+      "source_inherent_sha256": "3db9e8bcf90bafc978fa4dfadda254870ee162b6949b1bcacfedd4b9e4c20f1f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 1.9953276299791016e-10,
+        "activity_threshold": 5.3373396228958095e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 5,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.7427525218522e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 9.695690109090828e-12,
+        "residual_rms_particle": 1.679342788338834e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b0__phase_scrambled_tangential__eps0.32_w0.85__f1.20",
+      "wall_seconds": 7.417999374913052
+    },
+    {
+      "affine_born_modulus": 7.53891596383559,
+      "affine_born_modulus_change": 5.927702773078636e-12,
+      "affine_born_modulus_ratio": 1.0000000000007863,
+      "arm": "phase_scrambled_tangential",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b1__phase_scrambled_tangential__eps0.32_w0.85__f0.50.npz",
+      "base_affine_born_modulus": 7.538915963829663,
+      "base_fmax": 8.612342783376192e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 5.921189464667501e-19,
+        "command_norm": 3.1485654365868196,
+        "command_rms_particle": 0.08129561000230025,
+        "core_width_power_spectrum": 0.85,
+        "harmonics": 64,
+        "operator": "phase_scrambled_tangential_field",
+        "phase_seed_key": "c1_b1",
+        "slip_scale": 0.54441669895447,
+        "target_reference_only": 4.650401681661606,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c1_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -1.5158245029548803e-16,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.5,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.68509335346636,
+        "fmax": 9.96451809953669e-11,
+        "steps": 741
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 9.96451809953669e-11,
+      "post_min_match_distance": 7.698696756590623e-11,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 1.3709033908071432e-13,
+        "dU_per_particle": 2.0842586915629605e-13,
+        "pressure_change": 3.517186542012496e-12,
+        "residual_rms_particle": 7.312426481565673e-11
+      },
+      "pressure_change": -1.8118839761882555e-13,
+      "raw_dU_per_particle": 0.010937062476221589,
+      "raw_pressure_change": 0.057301730035224985,
+      "raw_residual_stress_change": 0.0008130204211923356,
+      "residual_stress_change": -1.0187996279942269e-12,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.54441669895447,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b1.npz",
+      "source_inherent_sha256": "513aa9d9ebb7ec257c33935540e76a7ba9c23ec66c17b4579885693b5d36517f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.0252576617185574e-10,
+        "activity_threshold": 4.883528831880509e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 3,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.8435587346348916e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 9.598867280812411e-12,
+        "residual_rms_particle": 1.6625725825477612e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b1__phase_scrambled_tangential__eps0.32_w0.85__f0.50",
+      "wall_seconds": 5.333058916032314
+    },
+    {
+      "affine_born_modulus": 7.552838264334793,
+      "affine_born_modulus_change": -1.4651568847057206e-10,
+      "affine_born_modulus_ratio": 0.9999999999806013,
+      "arm": "phase_scrambled_tangential",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b0__phase_scrambled_tangential__eps0.32_w0.85__f1.50.npz",
+      "base_affine_born_modulus": 7.552838264481308,
+      "base_fmax": 9.916600873793868e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 1.5173048003210473e-18,
+        "command_norm": 9.41936071661182,
+        "command_rms_particle": 0.24320684791571962,
+        "core_width_power_spectrum": 0.85,
+        "harmonics": 64,
+        "operator": "phase_scrambled_tangential_field",
+        "phase_seed_key": "c2_b0",
+        "slip_scale": 1.63325009686341,
+        "target_reference_only": 3.219508856534958,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c2_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 3.789561257387201e-17,
+      "displaced_y": 8.94308015704155,
+      "factor": 1.5,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.4870580345702,
+        "fmax": 9.843947879062398e-11,
+        "steps": 1646
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.843947879062398e-11,
+      "post_min_match_distance": 2.586836417083733e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 7.379430400078491e-13,
+        "dU_per_particle": 5.684341886080802e-14,
+        "pressure_change": 8.46989145486532e-12,
+        "residual_rms_particle": 2.4941896379463933e-10
+      },
+      "pressure_change": -4.355182880999564e-12,
+      "raw_dU_per_particle": 0.11179464430110174,
+      "raw_pressure_change": 0.5545175820110848,
+      "raw_residual_stress_change": 0.16987466063881745,
+      "residual_stress_change": 3.030319918606583e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.63325009686341,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b0.npz",
+      "source_inherent_sha256": "f67f2f5bc033883dbe039c53c8b985e41c36d587a77ae2ee176174da1943ef4c",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.096525632968206e-09,
+        "activity_threshold": 3.284211339851196e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.342471542684246e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 7.357705493871806e-11,
+        "residual_rms_particle": 1.2743919742514627e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b0__phase_scrambled_tangential__eps0.32_w0.85__f1.50",
+      "wall_seconds": 11.42631654208526
+    },
+    {
+      "affine_born_modulus": 7.542543519279337,
+      "affine_born_modulus_change": -1.4487611110780563e-10,
+      "affine_born_modulus_ratio": 0.9999999999807921,
+      "arm": "phase_scrambled_tangential",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b1__phase_scrambled_tangential__eps0.32_w0.85__f2.00.npz",
+      "base_affine_born_modulus": 7.542543519424213,
+      "base_fmax": 9.978506909646967e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 12.611913656366832,
+        "command_rms_particle": 0.3256382103660975,
+        "core_width_power_spectrum": 0.85,
+        "harmonics": 64,
+        "operator": "phase_scrambled_tangential_field",
+        "phase_seed_key": "c2_b1",
+        "slip_scale": 2.17766679581788,
+        "target_reference_only": 3.219508856534958,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c2_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -4.547473508864641e-16,
+      "displaced_y": 8.94308015704155,
+      "factor": 2.0,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.6027007785556,
+        "fmax": 9.684697488410166e-11,
+        "steps": 2190
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_phase_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.684697488410166e-11,
+      "post_min_match_distance": 1.9149377930380627e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 2.5865976027716897e-12,
+        "dU_per_particle": 1.4210854715202004e-13,
+        "pressure_change": 6.281641873329135e-12,
+        "residual_rms_particle": 1.8248343128055342e-10
+      },
+      "pressure_change": -6.16839912481737e-12,
+      "raw_dU_per_particle": 0.19189830528134802,
+      "raw_pressure_change": 0.9499685344378193,
+      "raw_residual_stress_change": 0.13335895504213097,
+      "residual_stress_change": 3.969145498383675e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_phase_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 2.17766679581788,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b1.npz",
+      "source_inherent_sha256": "5d0271f90c11696c1af3a598daf29aa198df70c970dc2ec0b86f0163412903f5",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.609426408805854e-09,
+        "activity_threshold": 3.4242039796181024e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.5896111401866452e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 8.505914636687482e-11,
+        "residual_rms_particle": 1.4732676315586486e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b1__phase_scrambled_tangential__eps0.32_w0.85__f2.00",
+      "wall_seconds": 14.49878083402291
+    },
+    {
+      "affine_born_modulus": 7.598508532472201,
+      "affine_born_modulus_change": 0.013499708576797609,
+      "affine_born_modulus_ratio": 1.001779788117618,
+      "arm": "compact_eshelby_inclusion",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b0__compact_eshelby_inclusion__eps0.32_w0.85__f0.85.npz",
+      "base_affine_born_modulus": 7.585008823895404,
+      "base_fmax": 9.876680029385909e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "center": [
+          6.297900651933334,
+          11.089419394731522,
+          7.211040881374504
+        ],
+        "command_com_norm": 1.995686380884945e-18,
+        "command_norm": 5.3554362035803225,
+        "command_rms_particle": 0.13827676818761908,
+        "compact_3d": true,
+        "operator": "compact_eshelby_like_inclusion",
+        "radius": 1.75
+      },
+      "config_id": "c0_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -5.157230220167245e-05,
+      "displaced_y": 5.36584809422493,
+      "factor": 0.85,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.52212351710057,
+        "fmax": 8.843639189015651e-11,
+        "steps": 1638
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 8.843639189015651e-11,
+      "post_min_match_distance": 0.028064610640774368,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 0.0005373871781177541,
+        "dU_per_particle": 0.008698212926968077,
+        "pressure_change": 0.00328930059546928,
+        "residual_rms_particle": 0.015539709940219257
+      },
+      "pressure_change": -0.0008177246564946561,
+      "raw_dU_per_particle": 0.3706143315657842,
+      "raw_pressure_change": 1.608775978360235,
+      "raw_residual_stress_change": 1.2371665303426858,
+      "residual_stress_change": -0.0015310458179952045,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.925508388222599,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b0.npz",
+      "source_inherent_sha256": "cddeffa6065d8f9cdf13ffce23c5c43de8c72a5fdaae682ffed0d8205686d44d",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.5647440925364161,
+        "activity_threshold": 0.03975806125645696,
+        "basin_exit": true,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.5080726283258301,
+        "residual_n_gt_0p1": 6,
+        "residual_rms_component": 0.013172602745729085,
+        "residual_rms_particle": 0.02281561722352407,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b0__compact_eshelby_inclusion__eps0.32_w0.85__f0.85",
+      "wall_seconds": 9.576835291925818
+    },
+    {
+      "affine_born_modulus": 7.603216772090779,
+      "affine_born_modulus_change": 0.010566987448113352,
+      "affine_born_modulus_ratio": 1.001391739082907,
+      "arm": "compact_eshelby_inclusion",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b1__compact_eshelby_inclusion__eps0.32_w0.85__f1.20.npz",
+      "base_affine_born_modulus": 7.592649784642665,
+      "base_fmax": 7.119371758790294e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "center": [
+          6.302450107334477,
+          11.089419394731522,
+          7.211995354089267
+        ],
+        "command_com_norm": 2.0092455768331123e-17,
+        "command_norm": 7.560035881584362,
+        "command_rms_particle": 0.19519928710737827,
+        "compact_3d": true,
+        "operator": "compact_eshelby_like_inclusion",
+        "radius": 1.75
+      },
+      "config_id": "c0_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -1.892944497501503e-05,
+      "displaced_y": 5.36584809422493,
+      "factor": 1.2,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.5399092180257,
+        "fmax": 8.517103688987504e-11,
+        "steps": 2235
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 8.517103688987504e-11,
+      "post_min_match_distance": 2.7342358038697128e-11,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 2.2768453789012707e-13,
+        "dU_per_particle": 1.9895194568403732e-13,
+        "pressure_change": 6.384892614619275e-12,
+        "residual_rms_particle": 2.053082894050369e-11
+      },
+      "pressure_change": -0.000573381318661248,
+      "raw_dU_per_particle": 8.781250511994637,
+      "raw_pressure_change": 35.35164929745002,
+      "raw_residual_stress_change": 34.863476469068814,
+      "residual_stress_change": -0.0028422646187096865,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.3066000774907278,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b1.npz",
+      "source_inherent_sha256": "462d208d5eb067182345290666a1e7d2459f26c308fa9a5dbe11e443f4757874",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.5194155497559755,
+        "activity_threshold": 0.031994527769026,
+        "basin_exit": true,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.4907857653439216,
+        "residual_n_gt_0p1": 6,
+        "residual_rms_component": 0.01166037363049054,
+        "residual_rms_particle": 0.020196359563245985,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b1__compact_eshelby_inclusion__eps0.32_w0.85__f1.20",
+      "wall_seconds": 15.766057708999142
+    },
+    {
+      "affine_born_modulus": 7.524107769994977,
+      "affine_born_modulus_change": 2.2390977960640157e-12,
+      "affine_born_modulus_ratio": 1.0000000000002975,
+      "arm": "compact_eshelby_inclusion",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b0__compact_eshelby_inclusion__eps0.32_w0.85__f0.70.npz",
+      "base_affine_born_modulus": 7.524107769992738,
+      "base_fmax": 9.655107269246344e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "center": [
+          10.601178208261011,
+          4.650401681661606,
+          8.904975233837852
+        ],
+        "command_com_norm": 3.484952415292493e-18,
+        "command_norm": 4.407082912975583,
+        "command_rms_particle": 0.11379039151539803,
+        "compact_3d": true,
+        "operator": "compact_eshelby_like_inclusion",
+        "radius": 1.75
+      },
+      "config_id": "c1_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -7.579122514774402e-16,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.7,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.78320549596015,
+        "fmax": 8.464451362044656e-11,
+        "steps": 1571
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 8.464451362044656e-11,
+      "post_min_match_distance": 9.941171726149358e-12,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 7.073008845281947e-13,
+        "dU_per_particle": 3.031649005909761e-13,
+        "pressure_change": 7.613909502879324e-12,
+        "residual_rms_particle": 1.3167964381508645e-12
+      },
+      "pressure_change": 4.332090242087361e-13,
+      "raw_dU_per_particle": 0.1417805441330071,
+      "raw_pressure_change": 0.661520236801699,
+      "raw_residual_stress_change": 0.3182592352513848,
+      "residual_stress_change": -6.761050053150086e-13,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.762183378536258,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b0.npz",
+      "source_inherent_sha256": "3db9e8bcf90bafc978fa4dfadda254870ee162b6949b1bcacfedd4b9e4c20f1f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.049625543080959e-10,
+        "activity_threshold": 5.346408927304104e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 3,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.5718191678866252e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 9.873940623920162e-12,
+        "residual_rms_particle": 1.7102166831548063e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b0__compact_eshelby_inclusion__eps0.32_w0.85__f0.70",
+      "wall_seconds": 10.932290500029922
+    },
+    {
+      "affine_born_modulus": 7.538915963842508,
+      "affine_born_modulus_change": 1.2845724484122911e-11,
+      "affine_born_modulus_ratio": 1.000000000001704,
+      "arm": "compact_eshelby_inclusion",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b1__compact_eshelby_inclusion__eps0.32_w0.85__f0.85.npz",
+      "base_affine_born_modulus": 7.538915963829663,
+      "base_fmax": 8.612342783376192e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "center": [
+          10.591683804816281,
+          4.650401681661606,
+          8.90739861491071
+        ],
+        "command_com_norm": 2.0546683914335097e-18,
+        "command_norm": 5.35195550621853,
+        "command_rms_particle": 0.13818689696818298,
+        "compact_3d": true,
+        "operator": "compact_eshelby_like_inclusion",
+        "radius": 1.75
+      },
+      "config_id": "c1_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 7.200166389035682e-16,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.85,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.68509335346766,
+        "fmax": 8.662948136617388e-11,
+        "steps": 1688
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 8.662948136617388e-11,
+      "post_min_match_distance": 7.513237128601057e-11,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 9.00612917575927e-13,
+        "dU_per_particle": 4.263256414560601e-13,
+        "pressure_change": 7.730482920464965e-12,
+        "residual_rms_particle": 6.607494980651361e-11
+      },
+      "pressure_change": 9.969802761133906e-14,
+      "raw_dU_per_particle": 0.35557589425774083,
+      "raw_pressure_change": 1.5541982987679628,
+      "raw_residual_stress_change": 1.1547270739459394,
+      "residual_stress_change": -1.1246333725400959e-12,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.925508388222599,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b1.npz",
+      "source_inherent_sha256": "513aa9d9ebb7ec257c33935540e76a7ba9c23ec66c17b4579885693b5d36517f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.387457053050143e-10,
+        "activity_threshold": 4.407237505506861e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 3,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 2.2016890628572465e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 9.417981773339912e-12,
+        "residual_rms_particle": 1.6312422936182362e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b1__compact_eshelby_inclusion__eps0.32_w0.85__f0.85",
+      "wall_seconds": 10.902719459030777
+    },
+    {
+      "affine_born_modulus": 7.5528382643555005,
+      "affine_born_modulus_change": -1.2580780861526364e-10,
+      "affine_born_modulus_ratio": 0.999999999983343,
+      "arm": "compact_eshelby_inclusion",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b0__compact_eshelby_inclusion__eps0.32_w0.85__f1.50.npz",
+      "base_affine_born_modulus": 7.552838264481308,
+      "base_fmax": 9.916600873793868e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "center": [
+          4.325384952469175,
+          3.219508856534958,
+          0.1198044024088165
+        ],
+        "command_com_norm": 3.981338525286279e-18,
+        "command_norm": 9.43118533935188,
+        "command_rms_particle": 0.24351215836203582,
+        "compact_3d": true,
+        "operator": "compact_eshelby_like_inclusion",
+        "radius": 1.75
+      },
+      "config_id": "c2_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -9.852859269206722e-16,
+      "displaced_y": 8.94308015704155,
+      "factor": 1.5,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.4870580345687,
+        "fmax": 9.022815827819386e-11,
+        "steps": 3051
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.022815827819386e-11,
+      "post_min_match_distance": 3.44352801448772e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 3.8441250183041115e-12,
+        "dU_per_particle": 1.9895196601282803e-13,
+        "pressure_change": 1.5104584250025255e-11,
+        "residual_rms_particle": 3.2520514021442984e-10
+      },
+      "pressure_change": -3.912870027988902e-12,
+      "raw_dU_per_particle": 1859.1350720371859,
+      "raw_pressure_change": 7436.880564354714,
+      "raw_residual_stress_change": 9192.152373385445,
+      "residual_stress_change": 3.160088163367547e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.63325009686341,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b0.npz",
+      "source_inherent_sha256": "f67f2f5bc033883dbe039c53c8b985e41c36d587a77ae2ee176174da1943ef4c",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.001194666873382e-09,
+        "activity_threshold": 3.2624176424640554e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.2687585136384586e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 7.163238074508169e-11,
+        "residual_rms_particle": 1.2407092291760003e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b0__compact_eshelby_inclusion__eps0.32_w0.85__f1.50",
+      "wall_seconds": 18.715388915967196
+    },
+    {
+      "affine_born_modulus": 7.542543519244959,
+      "affine_born_modulus_change": -1.7925394502071867e-10,
+      "affine_born_modulus_ratio": 0.9999999999762342,
+      "arm": "compact_eshelby_inclusion",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b1__compact_eshelby_inclusion__eps0.32_w0.85__f0.70.npz",
+      "base_affine_born_modulus": 7.542543519424213,
+      "base_fmax": 9.978506909646967e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "center": [
+          4.325160955496006,
+          3.219508856534958,
+          0.12135746045002369
+        ],
+        "command_com_norm": 2.517018406797963e-18,
+        "command_norm": 4.401713200347122,
+        "command_rms_particle": 0.11365174613150501,
+        "compact_3d": true,
+        "operator": "compact_eshelby_like_inclusion",
+        "radius": 1.75
+      },
+      "config_id": "c2_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 1.8947806286936006e-16,
+      "displaced_y": 8.94308015704155,
+      "factor": 0.7,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.60270077855654,
+        "fmax": 1.554262274439111e-11,
+        "steps": 1586
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 1.554262274439111e-11,
+      "post_min_match_distance": 4.1799132178514826e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 2.5700774841652675e-12,
+        "dU_per_particle": 1.8947806286936007e-14,
+        "pressure_change": 1.0141887329950805e-11,
+        "residual_rms_particle": 4.0526040916474525e-10
+      },
+      "pressure_change": -6.425748821925481e-12,
+      "raw_dU_per_particle": 0.1751023148444398,
+      "raw_pressure_change": 0.7942115002058514,
+      "raw_residual_stress_change": 0.5064908954516524,
+      "residual_stress_change": 4.681079135426813e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_eshelby_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.762183378536258,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b1.npz",
+      "source_inherent_sha256": "5d0271f90c11696c1af3a598daf29aa198df70c970dc2ec0b86f0163412903f5",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 3.015563389459333e-09,
+        "activity_threshold": 4.1629509198050437e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.8416199489147627e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 1.0014066034445872e-10,
+        "residual_rms_particle": 1.7344871162010036e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b1__compact_eshelby_inclusion__eps0.32_w0.85__f0.70",
+      "wall_seconds": 10.13242495781742
+    },
+    {
+      "affine_born_modulus": 7.583886228409802,
+      "affine_born_modulus_change": -0.001122595485601785,
+      "affine_born_modulus_ratio": 0.999851998130567,
+      "arm": "displaced_volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b0__displaced_volterra__eps0.32_w0.85__f2.00.npz",
+      "base_affine_born_modulus": 7.585008823895404,
+      "base_fmax": 9.876680029385909e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.64,
+        "analytic_rms_strain": 0.21662629749999276,
+        "antipode_strain": -0.14664672740173554,
+        "command_com_norm": 8.31279489688086e-18,
+        "command_max": 0.47249114750691074,
+        "command_norm": 12.584446082806142,
+        "command_rms_particle": 0.32492900066635566,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 2.17766679581788,
+        "target_y": 5.36584809422493,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c0_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 5.240518017709898e-06,
+      "displaced_y": 5.36584809422493,
+      "factor": 2.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.60734274742964,
+        "fmax": 9.760992014662406e-11,
+        "steps": 2274
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 9.760992014662406e-11,
+      "post_min_match_distance": 0.3251308208766397,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 0.001655958431242155,
+        "dU_per_particle": 0.00550499212787751,
+        "pressure_change": 0.0076235906959232205,
+        "residual_rms_particle": 0.31034627962159683
+      },
+      "pressure_change": -9.019857040182266e-05,
+      "raw_dU_per_particle": 0.2208871413306866,
+      "raw_pressure_change": 1.037280719744419,
+      "raw_residual_stress_change": 0.4132181763303558,
+      "residual_stress_change": 0.0004625636771016933,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 2.17766679581788,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b0.npz",
+      "source_inherent_sha256": "cddeffa6065d8f9cdf13ffce23c5c43de8c72a5fdaae682ffed0d8205686d44d",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.2580897950070922,
+        "activity_threshold": 0.005953299917554165,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.24377515862072963,
+        "residual_n_gt_0p1": 1,
+        "residual_rms_component": 0.0039515490112413025,
+        "residual_rms_particle": 0.006844283656068495,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b0__displaced_volterra__eps0.32_w0.85__f2.00",
+      "wall_seconds": 15.32839766703546
+    },
+    {
+      "affine_born_modulus": 7.5914382747866345,
+      "affine_born_modulus_change": -0.0012115098560308013,
+      "affine_born_modulus_ratio": 0.9998404364891844,
+      "arm": "displaced_volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b1__displaced_volterra__eps0.32_w0.85__f2.00.npz",
+      "base_affine_born_modulus": 7.592649784642665,
+      "base_fmax": 7.119371758790294e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.64,
+        "analytic_rms_strain": 0.21662629749999276,
+        "antipode_strain": -0.14664672740173554,
+        "command_com_norm": 1.0061396160665481e-17,
+        "command_max": 0.472426649156968,
+        "command_norm": 12.583595135688155,
+        "command_rms_particle": 0.32490702930624593,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 2.17766679581788,
+        "target_y": 5.36584809422493,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c0_b1",
+      "core_width": 0.85,
+      "dU_per_particle": -2.768043772448436e-06,
+      "displaced_y": 5.36584809422493,
+      "factor": 2.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.56415131982953,
+        "fmax": 9.727684630034261e-11,
+        "steps": 2157
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 9.727684630034261e-11,
+      "post_min_match_distance": 0.33775099556184673,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 0.0017667745958493074,
+        "dU_per_particle": 0.004040350300442697,
+        "pressure_change": 0.009614809515386957,
+        "residual_rms_particle": 0.3223290611501678
+      },
+      "pressure_change": 6.760598193888967e-05,
+      "raw_dU_per_particle": 0.22265430998729055,
+      "raw_pressure_change": 1.0445280404125161,
+      "raw_residual_stress_change": 0.4244788482416599,
+      "residual_stress_change": -0.00022279304350692093,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 2.17766679581788,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b1.npz",
+      "source_inherent_sha256": "462d208d5eb067182345290666a1e7d2459f26c308fa9a5dbe11e443f4757874",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.17635682012881013,
+        "activity_threshold": 0.008434122057763185,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.1625467311398526,
+        "residual_n_gt_0p1": 1,
+        "residual_rms_component": 0.003308201886249942,
+        "residual_rms_particle": 0.0057299737486800955,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b1__displaced_volterra__eps0.32_w0.85__f2.00",
+      "wall_seconds": 14.569601750001311
+    },
+    {
+      "affine_born_modulus": 7.524107769990927,
+      "affine_born_modulus_change": -1.8109957977685553e-12,
+      "affine_born_modulus_ratio": 0.9999999999997593,
+      "arm": "displaced_volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b0__displaced_volterra__eps0.32_w0.85__f0.70.npz",
+      "base_affine_born_modulus": 7.524107769992738,
+      "base_fmax": 9.655107269246344e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.22399999999999998,
+        "analytic_rms_strain": 0.07581920412499746,
+        "antipode_strain": -0.05132635459060744,
+        "command_com_norm": 2.868076146948321e-19,
+        "command_max": 0.16487569205177893,
+        "command_norm": 4.423451846057026,
+        "command_rms_particle": 0.11421303555019546,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 0.762183378536258,
+        "target_y": 10.373972982168198,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c1_b0",
+      "core_width": 0.85,
+      "dU_per_particle": -7.579122514774402e-17,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.7,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.78320549596117,
+        "fmax": 9.874925877007001e-11,
+        "steps": 859
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 9.874925877007001e-11,
+      "post_min_match_distance": 2.983731820748112e-11,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 9.978684545330906e-14,
+        "dU_per_particle": 1.3263464400855204e-13,
+        "pressure_change": 3.860245456621669e-12,
+        "residual_rms_particle": 2.5744651261397587e-11
+      },
+      "pressure_change": 1.829647544582258e-13,
+      "raw_dU_per_particle": 0.021431206000806925,
+      "raw_pressure_change": 0.10889439396056178,
+      "raw_residual_stress_change": 0.017249955877820525,
+      "residual_stress_change": 6.318383316550324e-14,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.762183378536258,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b0.npz",
+      "source_inherent_sha256": "3db9e8bcf90bafc978fa4dfadda254870ee162b6949b1bcacfedd4b9e4c20f1f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.447404722324095e-10,
+        "activity_threshold": 5.14412074898168e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 3,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 2.2023156595946767e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 1.0500759670939122e-11,
+        "residual_rms_particle": 1.8187849268136806e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b0__displaced_volterra__eps0.32_w0.85__f0.70",
+      "wall_seconds": 5.570964999962598
+    },
+    {
+      "affine_born_modulus": 7.538915963832789,
+      "affine_born_modulus_change": 3.126388037344441e-12,
+      "affine_born_modulus_ratio": 1.0000000000004148,
+      "arm": "displaced_volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b1__displaced_volterra__eps0.32_w0.85__f0.50.npz",
+      "base_affine_born_modulus": 7.538915963829663,
+      "base_fmax": 8.612342783376192e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.16,
+        "analytic_rms_strain": 0.05415657437499819,
+        "antipode_strain": -0.036661681850433885,
+        "command_com_norm": 3.0438614591806374e-18,
+        "command_max": 0.11775332190174462,
+        "command_norm": 3.1598675690266385,
+        "command_rms_particle": 0.0815874298070739,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 0.54441669895447,
+        "target_y": 10.373972982168198,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c1_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 5.684341886080802e-16,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.5,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.68509335346744,
+        "fmax": 5.947842218745336e-11,
+        "steps": 682
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 5.947842218745336e-11,
+      "post_min_match_distance": 4.4311439040046673e-11,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 5.572875494408435e-13,
+        "dU_per_particle": 3.884300288821881e-13,
+        "pressure_change": 3.2507330161024584e-12,
+        "residual_rms_particle": 4.0114988445621184e-11
+      },
+      "pressure_change": -1.9895196601282805e-13,
+      "raw_dU_per_particle": 0.01078626108775749,
+      "raw_pressure_change": 0.05479427975629125,
+      "raw_residual_stress_change": 0.0072256633721595395,
+      "residual_stress_change": -1.0094182434361443e-13,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.54441669895447,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b1.npz",
+      "source_inherent_sha256": "513aa9d9ebb7ec257c33935540e76a7ba9c23ec66c17b4579885693b5d36517f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 1.754634063806022e-10,
+        "activity_threshold": 3.499797680315679e-11,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.4482170151612634e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 6.6931466873354784e-12,
+        "residual_rms_particle": 1.1592870124976371e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b1__displaced_volterra__eps0.32_w0.85__f0.50",
+      "wall_seconds": 5.767347584012896
+    },
+    {
+      "affine_born_modulus": 7.552838264380158,
+      "affine_born_modulus_change": -1.0115019932754876e-10,
+      "affine_born_modulus_ratio": 0.9999999999866076,
+      "arm": "displaced_volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b0__displaced_volterra__eps0.32_w0.85__f1.50.npz",
+      "base_affine_born_modulus": 7.552838264481308,
+      "base_fmax": 9.916600873793868e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.48000000000000004,
+        "analytic_rms_strain": 0.16246972312499455,
+        "antipode_strain": -0.10998504555130167,
+        "command_com_norm": 2.275957200481571e-18,
+        "command_max": 0.35290791971586233,
+        "command_norm": 9.450841384217131,
+        "command_rms_particle": 0.24401967525813867,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 1.63325009686341,
+        "target_y": 8.94308015704155,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c2_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 3.789561257387201e-17,
+      "displaced_y": 8.94308015704155,
+      "factor": 1.5,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.4870580345702,
+        "fmax": 9.013856328010661e-11,
+        "steps": 1642
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.013856328010661e-11,
+      "post_min_match_distance": 1.0848676752983867e-09,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 7.542766411461343e-12,
+        "dU_per_particle": 5.684341886080802e-14,
+        "pressure_change": 3.1991076454573886e-11,
+        "residual_rms_particle": 1.0452769890134907e-09
+      },
+      "pressure_change": -2.787103881018993e-12,
+      "raw_dU_per_particle": 0.10042152154568286,
+      "raw_pressure_change": 0.4993980796846884,
+      "raw_residual_stress_change": 0.06266821091070462,
+      "residual_stress_change": 2.2975447933060167e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 1.63325009686341,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b0.npz",
+      "source_inherent_sha256": "f67f2f5bc033883dbe039c53c8b985e41c36d587a77ae2ee176174da1943ef4c",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 1.4111635557507606e-09,
+        "activity_threshold": 2.7412036636542177e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 2,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 9.041434720026206e-10,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 5.3155328489970165e-11,
+        "residual_rms_particle": 9.206772963764176e-11,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b0__displaced_volterra__eps0.32_w0.85__f1.50",
+      "wall_seconds": 11.519331499934196
+    },
+    {
+      "affine_born_modulus": 7.542543519276089,
+      "affine_born_modulus_change": -1.4812417958864899e-10,
+      "affine_born_modulus_ratio": 0.9999999999803615,
+      "arm": "displaced_volterra",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b1__displaced_volterra__eps0.32_w0.85__f0.85.npz",
+      "base_affine_born_modulus": 7.542543519424213,
+      "base_fmax": 9.978506909646967e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "analytic_peak_strain": 0.27199999999999996,
+        "analytic_rms_strain": 0.09206617643749691,
+        "antipode_strain": -0.062324859145737606,
+        "command_com_norm": 8.25265781638033e-18,
+        "command_max": 0.19996896773872633,
+        "command_norm": 5.355928953855437,
+        "command_rms_particle": 0.1382894909450148,
+        "core_width": 0.85,
+        "formula": "u_x=(b/pi) atan2(r sin(theta),1-r cos(theta)); r=exp(-2pi w/L)",
+        "localized_positive_strain_cores": 1,
+        "operator": "periodic_volterra_sheet",
+        "poisson_r": 0.6271598869136489,
+        "slip": 0.925508388222599,
+        "target_y": 8.94308015704155,
+        "uniform_over_x_z": true
+      },
+      "config_id": "c2_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 1.1368683772161603e-16,
+      "displaced_y": 8.94308015704155,
+      "factor": 0.85,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.6027007785564,
+        "fmax": 9.895462227405005e-11,
+        "steps": 1140
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_displaced_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.895462227405005e-11,
+      "post_min_match_distance": 3.20441350456395e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 2.099387330645186e-12,
+        "dU_per_particle": 0.0,
+        "pressure_change": 2.6868507418953413e-11,
+        "residual_rms_particle": 2.914734557067964e-10
+      },
+      "pressure_change": -3.958389171998533e-12,
+      "raw_dU_per_particle": 0.030017193070213465,
+      "raw_pressure_change": 0.15488270606470667,
+      "raw_residual_stress_change": -0.006577106271995094,
+      "residual_stress_change": 3.625989786204542e-11,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_displaced_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.925508388222599,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b1.npz",
+      "source_inherent_sha256": "5d0271f90c11696c1af3a598daf29aa198df70c970dc2ec0b86f0163412903f5",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 2.2700475108015875e-09,
+        "activity_threshold": 3.631734091984878e-10,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 1,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 1.386473936777164e-09,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 8.226246103614259e-11,
+        "residual_rms_particle": 1.4248276207025407e-10,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b1__displaced_volterra__eps0.32_w0.85__f0.85",
+      "wall_seconds": 7.701430167071521
+    },
+    {
+      "affine_born_modulus": 7.585008823895404,
+      "affine_born_modulus_change": 0.0,
+      "affine_born_modulus_ratio": 1.0,
+      "arm": "unedited",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b0__unedited__eps0.32_w0.85__f0.00.npz",
+      "base_affine_born_modulus": 7.585008823895404,
+      "base_fmax": 9.876680029385909e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 0.0,
+        "command_rms_particle": 0.0,
+        "operator": "unedited"
+      },
+      "config_id": "c0_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 0.0,
+      "displaced_y": 5.36584809422493,
+      "factor": 0.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.5994819704031,
+        "fmax": 9.876680029385909e-11,
+        "steps": 0
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 9.876680029385909e-11,
+      "post_min_match_distance": 0.4646590009838025,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 0.001487569108401887,
+        "dU_per_particle": 0.004194862623450035,
+        "pressure_change": 0.008976569251950561,
+        "residual_rms_particle": 0.45
+      },
+      "pressure_change": 0.0,
+      "raw_dU_per_particle": 0.0,
+      "raw_pressure_change": 0.0,
+      "raw_residual_stress_change": 0.0,
+      "residual_stress_change": 0.0,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.0,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b0.npz",
+      "source_inherent_sha256": "cddeffa6065d8f9cdf13ffce23c5c43de8c72a5fdaae682ffed0d8205686d44d",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.0,
+        "activity_threshold": 0.0,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 35,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.0,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 0.0,
+        "residual_rms_particle": 0.0,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b0__unedited__eps0.32_w0.85__f0.00",
+      "wall_seconds": 9.326007666997612
+    },
+    {
+      "affine_born_modulus": 7.592649784642665,
+      "affine_born_modulus_change": 0.0,
+      "affine_born_modulus_ratio": 1.0,
+      "arm": "unedited",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c0_b1__unedited__eps0.32_w0.85__f0.00.npz",
+      "base_affine_born_modulus": 7.592649784642665,
+      "base_fmax": 7.119371758790294e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 0.0,
+        "command_rms_particle": 0.0,
+        "operator": "unedited"
+      },
+      "config_id": "c0_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 0.0,
+      "displaced_y": 5.36584809422493,
+      "factor": 0.0,
+      "glass_id": "c0",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 279.5683033854882,
+        "fmax": 7.119371758790294e-11,
+        "steps": 0
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "f69c956fc9421d3afce8a4a901829b4b910cc9d7bae390cefc8746b0e35f09fe",
+      "peak_strain": 0.32,
+      "post_fmax": 7.119371758790294e-11,
+      "post_min_match_distance": 0.46491812914730307,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 0.0015850481174446874,
+        "dU_per_particle": 0.004732361243554806,
+        "pressure_change": 0.00860071978630361,
+        "residual_rms_particle": 0.44999999999999996
+      },
+      "pressure_change": 0.0,
+      "raw_dU_per_particle": 0.0,
+      "raw_pressure_change": 0.0,
+      "raw_residual_stress_change": 0.0,
+      "residual_stress_change": 0.0,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.0,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c0_b1.npz",
+      "source_inherent_sha256": "462d208d5eb067182345290666a1e7d2459f26c308fa9a5dbe11e443f4757874",
+      "target_y": 11.089419394731522,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.0,
+        "activity_threshold": 0.0,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 36,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.0,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 0.0,
+        "residual_rms_particle": 0.0,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c0_b1__unedited__eps0.32_w0.85__f0.00",
+      "wall_seconds": 0.21041670790873468
+    },
+    {
+      "affine_born_modulus": 7.524107769992738,
+      "affine_born_modulus_change": 0.0,
+      "affine_born_modulus_ratio": 1.0,
+      "arm": "unedited",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b0__unedited__eps0.32_w0.85__f0.00.npz",
+      "base_affine_born_modulus": 7.524107769992738,
+      "base_fmax": 9.655107269246344e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 0.0,
+        "command_rms_particle": 0.0,
+        "operator": "unedited"
+      },
+      "config_id": "c1_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 0.0,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.0,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.7832054959613,
+        "fmax": 9.655107269246344e-11,
+        "steps": 0
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 9.655107269246344e-11,
+      "post_min_match_distance": 3.85082854464269e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 3.7143621511859236e-13,
+        "dU_per_particle": 1.1368683772161603e-13,
+        "pressure_change": 1.1157741397482823e-12,
+        "residual_rms_particle": 3.834819572716805e-10
+      },
+      "pressure_change": 0.0,
+      "raw_dU_per_particle": 0.0,
+      "raw_pressure_change": 0.0,
+      "raw_residual_stress_change": 0.0,
+      "residual_stress_change": 0.0,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.0,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b0.npz",
+      "source_inherent_sha256": "3db9e8bcf90bafc978fa4dfadda254870ee162b6949b1bcacfedd4b9e4c20f1f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.0,
+        "activity_threshold": 0.0,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 43,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.0,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 0.0,
+        "residual_rms_particle": 0.0,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b0__unedited__eps0.32_w0.85__f0.00",
+      "wall_seconds": 0.18713141698390245
+    },
+    {
+      "affine_born_modulus": 7.538915963829663,
+      "affine_born_modulus_change": 0.0,
+      "affine_born_modulus_ratio": 1.0,
+      "arm": "unedited",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c1_b1__unedited__eps0.32_w0.85__f0.00.npz",
+      "base_affine_born_modulus": 7.538915963829663,
+      "base_fmax": 8.612342783376192e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 0.0,
+        "command_rms_particle": 0.0,
+        "operator": "unedited"
+      },
+      "config_id": "c1_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 0.0,
+      "displaced_y": 10.373972982168198,
+      "factor": 0.0,
+      "glass_id": "c1",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 271.6850933534666,
+        "fmax": 8.612342783376192e-11,
+        "steps": 0
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "55fe0168990f4e5ebdf9fa88d18a0b6badfb1d84e40de1557706b10f38c44ea3",
+      "peak_strain": 0.32,
+      "post_fmax": 8.612342783376192e-11,
+      "post_min_match_distance": 3.084621460006571e-10,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 1.0262457550425097e-12,
+        "dU_per_particle": 2.4632148173016805e-13,
+        "pressure_change": 6.235012506294879e-12,
+        "residual_rms_particle": 3.0095456625758957e-10
+      },
+      "pressure_change": 0.0,
+      "raw_dU_per_particle": 0.0,
+      "raw_pressure_change": 0.0,
+      "raw_residual_stress_change": 0.0,
+      "residual_stress_change": 0.0,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.0,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c1_b1.npz",
+      "source_inherent_sha256": "513aa9d9ebb7ec257c33935540e76a7ba9c23ec66c17b4579885693b5d36517f",
+      "target_y": 4.650401681661606,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.0,
+        "activity_threshold": 0.0,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 43,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.0,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 0.0,
+        "residual_rms_particle": 0.0,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c1_b1__unedited__eps0.32_w0.85__f0.00",
+      "wall_seconds": 0.2572343749925494
+    },
+    {
+      "affine_born_modulus": 7.552838264481308,
+      "affine_born_modulus_change": 0.0,
+      "affine_born_modulus_ratio": 1.0,
+      "arm": "unedited",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b0__unedited__eps0.32_w0.85__f0.00.npz",
+      "base_affine_born_modulus": 7.552838264481308,
+      "base_fmax": 9.916600873793868e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 0.0,
+        "command_rms_particle": 0.0,
+        "operator": "unedited"
+      },
+      "config_id": "c2_b0",
+      "core_width": 0.85,
+      "dU_per_particle": 0.0,
+      "displaced_y": 8.94308015704155,
+      "factor": 0.0,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.48705803457017,
+        "fmax": 9.916600873793868e-11,
+        "steps": 0
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.916600873793868e-11,
+      "post_min_match_distance": 3.2133612063566007e-09,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 2.2715296310593656e-11,
+        "dU_per_particle": 4.7369515717340014e-14,
+        "pressure_change": 7.379763466985877e-11,
+        "residual_rms_particle": 3.116800905860431e-09
+      },
+      "pressure_change": 0.0,
+      "raw_dU_per_particle": 0.0,
+      "raw_pressure_change": 0.0,
+      "raw_residual_stress_change": 0.0,
+      "residual_stress_change": 0.0,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.0,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b0.npz",
+      "source_inherent_sha256": "f67f2f5bc033883dbe039c53c8b985e41c36d587a77ae2ee176174da1943ef4c",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.0,
+        "activity_threshold": 0.0,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 32,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.0,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 0.0,
+        "residual_rms_particle": 0.0,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b0__unedited__eps0.32_w0.85__f0.00",
+      "wall_seconds": 0.20151933399029076
+    },
+    {
+      "affine_born_modulus": 7.542543519424213,
+      "affine_born_modulus_change": 0.0,
+      "affine_born_modulus_ratio": 1.0,
+      "arm": "unedited",
+      "artifact": "/tmp/volterra_3d_gate/artifacts/c2_b1__unedited__eps0.32_w0.85__f0.00.npz",
+      "base_affine_born_modulus": 7.542543519424213,
+      "base_fmax": 9.978506909646967e-11,
+      "candidate_id": "eps0.32_w0.85",
+      "command": {
+        "command_com_norm": 0.0,
+        "command_norm": 0.0,
+        "command_rms_particle": 0.0,
+        "operator": "unedited"
+      },
+      "config_id": "c2_b1",
+      "core_width": 0.85,
+      "dU_per_particle": 0.0,
+      "displaced_y": 8.94308015704155,
+      "factor": 0.0,
+      "glass_id": "c2",
+      "length": 11.447142601013184,
+      "minimization": {
+        "attempts": 1,
+        "best_attempt": 1,
+        "converged": true,
+        "energy": 272.60270077855625,
+        "fmax": 9.978506909646967e-11,
+        "steps": 0
+      },
+      "n": 1500,
+      "numba_cache": {
+        "_fire_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, float64, int64, float64, float64, float64): 1}))"
+        },
+        "_pair_loop_3d": {
+          "cache_hits": 0,
+          "cache_misses": 2,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, Literal[bool](False), Array(int64, 2, 'C', False, aligned=True)): 1, (Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64, bool, Array(int64, 2, 'C', False, aligned=True)): 1}))"
+        },
+        "energy_forces_stress_3d": {
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "cache_path": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8",
+          "raw": "_CompileStats(cache_path='/tmp/volterra_3d_gate/numba_cache_control_unedited_202602/engine_b8611df9ef267c51f7936fa11fc9a5f01748d1b8', cache_hits=Counter(), cache_misses=Counter({(Array(float64, 2, 'C', False, aligned=True), Array(float64, 1, 'C', False, aligned=True), float64, float64): 1}))"
+        }
+      },
+      "parent_hash": "0c370e21299ea97bc8d95c13a9964de175d3fa4fb872537e27bfaf8f81b33e45",
+      "peak_strain": 0.32,
+      "post_fmax": 9.978506909646967e-11,
+      "post_min_match_distance": 3.6079263832648173e-09,
+      "post_min_match_terms": {
+        "affine_born_modulus_change": 2.4318014268942532e-11,
+        "dU_per_particle": 2.842170943040401e-14,
+        "pressure_change": 8.624434499893141e-11,
+        "residual_rms_particle": 3.497335602287513e-09
+      },
+      "pressure_change": 0.0,
+      "raw_dU_per_particle": 0.0,
+      "raw_pressure_change": 0.0,
+      "raw_residual_stress_change": 0.0,
+      "residual_stress_change": 0.0,
+      "runtime": {
+        "numba_cache_dir": "/private/tmp/volterra_3d_gate/numba_cache_control_unedited_202602",
+        "python_dont_write_bytecode": "1",
+        "thread_environment": {
+          "MKL_NUM_THREADS": "1",
+          "NUMBA_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        }
+      },
+      "slip": 0.0,
+      "source_inherent_artifact": "/tmp/three_d_intervention/artifacts/inherent_c2_b1.npz",
+      "source_inherent_sha256": "5d0271f90c11696c1af3a598daf29aa198df70c970dc2ec0b86f0163412903f5",
+      "target_y": 3.219508856534958,
+      "topology": {
+        "absence_of_second_wrapping_sheet": true,
+        "active_count": 180,
+        "active_fraction": 0.12,
+        "activity_max": 0.0,
+        "activity_threshold": 0.0,
+        "basin_exit": false,
+        "link_cutoff": 1.7,
+        "max_sheet_width": 3.0,
+        "n_components": 32,
+        "n_target_xz_wrapping_components": 0,
+        "n_xz_wrapping_components": 0,
+        "neighbor_cutoff": 1.6,
+        "one_target_confined_xz_wrapping_transition": false,
+        "residual_max": 0.0,
+        "residual_n_gt_0p1": 0,
+        "residual_rms_component": 0.0,
+        "residual_rms_particle": 0.0,
+        "target_tolerance": 1.5,
+        "wrapping_components": []
+      },
+      "uid": "c2_b1__unedited__eps0.32_w0.85__f0.00",
+      "wall_seconds": 0.17326466622762382
+    }
+  ],
+  "schema_version": 1,
+  "selected_candidate": {
+    "analytic_rms_strain": 0.10831314874999638,
+    "candidate_id": "eps0.32_w0.85",
+    "core_width": 0.85,
+    "peak_strain": 0.32,
+    "slip": 1.08883339790894
+  },
+  "selection_receipt": {
+    "candidate_summary": [
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.04208662030773738,
+          "candidate_id": "eps0.18_w0.40",
+          "core_width": 0.4,
+          "peak_strain": 0.18,
+          "slip": 0.25294727483451024
+        },
+        "order_index": 0
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.05141729243317477,
+          "candidate_id": "eps0.18_w0.60",
+          "core_width": 0.6,
+          "peak_strain": 0.18,
+          "slip": 0.4018352672579776
+        },
+        "order_index": 1
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.06092614617187295,
+          "candidate_id": "eps0.18_w0.85",
+          "core_width": 0.85,
+          "peak_strain": 0.18,
+          "slip": 0.6124687863237787
+        },
+        "order_index": 2
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.05611549374364985,
+          "candidate_id": "eps0.24_w0.40",
+          "core_width": 0.4,
+          "peak_strain": 0.24,
+          "slip": 0.33726303311268035
+        },
+        "order_index": 3
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.0685563899108997,
+          "candidate_id": "eps0.24_w0.60",
+          "core_width": 0.6,
+          "peak_strain": 0.24,
+          "slip": 0.5357803563439701
+        },
+        "order_index": 4
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.08123486156249726,
+          "candidate_id": "eps0.24_w0.85",
+          "core_width": 0.85,
+          "peak_strain": 0.24,
+          "slip": 0.8166250484317048
+        },
+        "order_index": 5
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.07482065832486647,
+          "candidate_id": "eps0.32_w0.40",
+          "core_width": 0.4,
+          "peak_strain": 0.32,
+          "slip": 0.4496840441502405
+        },
+        "order_index": 6
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.0914085198811996,
+          "candidate_id": "eps0.32_w0.60",
+          "core_width": 0.6,
+          "peak_strain": 0.32,
+          "slip": 0.7143738084586269
+        },
+        "order_index": 7
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.10831314874999638,
+          "candidate_id": "eps0.32_w0.85",
+          "core_width": 0.85,
+          "peak_strain": 0.32,
+          "slip": 1.08883339790894
+        },
+        "order_index": 8
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 0,
+        "candidate": {
+          "analytic_rms_strain": 0.09820211405138723,
+          "candidate_id": "eps0.42_w0.40",
+          "core_width": 0.4,
+          "peak_strain": 0.42,
+          "slip": 0.5902103079471906
+        },
+        "order_index": 9
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.11997368234407448,
+          "candidate_id": "eps0.42_w0.60",
+          "core_width": 0.6,
+          "peak_strain": 0.42,
+          "slip": 0.9376156236019477
+        },
+        "order_index": 10
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.14216100773437026,
+          "candidate_id": "eps0.42_w0.85",
+          "core_width": 0.85,
+          "peak_strain": 0.42,
+          "slip": 1.4290938347554838
+        },
+        "order_index": 11
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.12859800649586423,
+          "candidate_id": "eps0.55_w0.40",
+          "core_width": 0.4,
+          "peak_strain": 0.55,
+          "slip": 0.7728944508832258
+        },
+        "order_index": 12
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.15710839354581185,
+          "candidate_id": "eps0.55_w0.60",
+          "core_width": 0.6,
+          "peak_strain": 0.55,
+          "slip": 1.227829983288265
+        },
+        "order_index": 13
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.18616322441405628,
+          "candidate_id": "eps0.55_w0.85",
+          "core_width": 0.85,
+          "peak_strain": 0.55,
+          "slip": 1.8714324026559905
+        },
+        "order_index": 14
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.1636701900856454,
+          "candidate_id": "eps0.70_w0.40",
+          "core_width": 0.4,
+          "peak_strain": 0.7,
+          "slip": 0.9836838465786509
+        },
+        "order_index": 15
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.19995613724012415,
+          "candidate_id": "eps0.70_w0.60",
+          "core_width": 0.6,
+          "peak_strain": 0.7,
+          "slip": 1.5626927060032463
+        },
+        "order_index": 16
+      },
+      {
+        "all_converged": true,
+        "basin_exits": 2,
+        "candidate": {
+          "analytic_rms_strain": 0.23693501289061705,
+          "candidate_id": "eps0.70_w0.85",
+          "core_width": 0.85,
+          "peak_strain": 0.7,
+          "slip": 2.3818230579258057
+        },
+        "order_index": 17
+      }
+    ],
+    "chosen": {
+      "all_converged": true,
+      "basin_exits": 2,
+      "candidate": {
+        "analytic_rms_strain": 0.10831314874999638,
+        "candidate_id": "eps0.32_w0.85",
+        "core_width": 0.85,
+        "peak_strain": 0.32,
+        "slip": 1.08883339790894
+      },
+      "order_index": 8
+    },
+    "design_sha256": "ddb5dba37cd833317544e8a00e9e42c7dd989935f34221ba7a7c3d25adc11438",
+    "reason": "no candidate reached 5/6 basin exits; maximum exits then frozen order",
+    "selection_forbidden_and_not_read": [
+      "topology.one_target_confined_xz_wrapping_transition",
+      "topology.n_xz_wrapping_components",
+      "control outcomes",
+      "AQS outcomes"
+    ],
+    "selection_reads_only": [
+      "minimization.converged",
+      "topology.basin_exit"
+    ]
+  },
+  "verdict_text": "FAIL: the preregistered write-only Volterra/control gate did not pass; no shear is permitted",
+  "write_only_gate_passed": false
+}
