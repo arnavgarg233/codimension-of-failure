@@ -17,9 +17,9 @@
     "engine_source": 32,
     "generation_driver": 8,
     "reference_receipt": 8,
-    "release_authored": 19,
+    "release_authored": 20,
     "self_referential_without_recorded_digest": 2,
-    "total_records": 214
+    "total_records": 215
   },
   "files": [
     {
@@ -36,7 +36,7 @@
       "origin": "authored for this release",
       "path": ".github/workflows/ci.yml",
       "role": "continuous integration: builds the pinned interpreter and libraries outside the checkout, runs the release contract tests, reproduces the 173 frozen values and runs the repository self-audit",
-      "sha256": "e5e9d37fdefc8b3acd141f9615981bb916c477c229ba58cce257b089ea755d18"
+      "sha256": "afa1788b1deafc0623137d52dbd0690ebdba98d7a7936df3f2b4fdbbbc4cfffe"
     },
     {
       "bytes": 616,
@@ -81,12 +81,12 @@
       "sha256": null
     },
     {
-      "bytes": 1377,
+      "bytes": 1547,
       "class": "release_authored",
       "origin": "authored for this release",
       "path": "README.md",
       "role": "release overview: the headline results, the reproduce command, the repository map and the licence terms",
-      "sha256": "4a15e102545a62c299c361810d3c95e405cfbf48914e3272c5b7103409eba307"
+      "sha256": "f87edd5e9acbd57bac1040733b70699207401ea60d4aed6070939b69a0318f36"
     },
     {
       "bytes": 19204,
@@ -1761,6 +1761,14 @@
       "path": "reproduce.sh",
       "role": "single entry point for reproduction and self-audit",
       "sha256": "91d1efd05b7f29c77fc4adb17af2cc37a6dff09381fb4b11b3582effd58b16b9"
+    },
+    {
+      "bytes": 180531,
+      "class": "release_authored",
+      "origin": "authored for this release",
+      "path": "results/figures/readme_fig1.png",
+      "role": "README overview figure: Figure 1 of the manuscript, rendered from the submitted PDF",
+      "sha256": "849a3bc19994465c58b86d451f12b57046046566727e27d1c67a187b840c6ff8"
     },
     {
       "bytes": 11484,
